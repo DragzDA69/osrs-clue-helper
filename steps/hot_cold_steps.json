@@ -1,0 +1,842 @@
+[
+  {
+    "location": "Inside the wheat field next to Draynor Village",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Draynor_Village_wheat_field.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Draynor_Village_wheat_field_map.png",
+    "combat_type": null
+  },
+  {
+    "location": "Atop Ice Mountain",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Ice_Mountain.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Ice_Mountain_map.png",
+    "combat_type": null
+  },
+  {
+    "location": "Cow field north of Lumbridge",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lumbridge_cow_field.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lumbridge_cow_field_map.png",
+    "combat_type": null
+  },
+  {
+    "location": "Patch of mushrooms just north-west of Draynor Manor",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Draynor_Manor.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Draynor_Manor_map.png",
+    "combat_type": null
+  },
+  {
+    "location": "North-east of Al Kharid Mine",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Al_Kharid_Mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Al_Kharid_Mine_map.png",
+    "combat_type": null
+  },
+  {
+    "location": "North of the Warriors' Guild in Burthorpe.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_Warriors_Guild.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_Warriors_Guild_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "East of Jatix's Herblore Shop in Taverley.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_Taverley_herb_shop.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_Taverley_herb_shop_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of Barbarian Village.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Barbarian_Village.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Barbarian_Village_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North of Miazrqa 's tower, outside Goblin Village.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_Miazrqa's_tower.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_Miazrqa's_tower_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "In the cow pen north of Sarah's Farming Shop.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_farming_shop.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_farming_shop_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "Outside the Falador Party Room.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_outside_party_room.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_outside_party_room_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Outside the Crafting Guild cow pen.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_outside_Crafting_Guild.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_outside_Crafting_Guild_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "In the centre of the Rimmington mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_rimmington_mine_centre.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_rimmington_mine_centre_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Mudskipper Point, on the starfish in the south-west corner.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_mudskipper_point.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_mudskipper_point_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "The Troll arena, where the player fights Dad during the Troll Stronghold quest. Bring climbing boots.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_troll_arena.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_troll_arena_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of Nardah genie cave.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Genie_cave.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Genie_cave_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of Al Kharid mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Al_Kharid_Mines.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Al_Kharid_Mines_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North of Menaphos gate.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Menaphos.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Menaphos_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Bedabin Camp, dig around the north tent.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Bedabin_Camp.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Bedabin_Camp_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of the Ruins of Uzer.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_West_of_Uzer.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_West_of_Uzer_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of Pollnivneach.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Pollnivneach.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Pollnivneach_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Next to Mage Training Arena.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mage_Training_Arena.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mage_Training_Arena_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-west of Shantay Pass.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Shantay_Pass.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Shantay_Pass_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of Ruins of Ullek.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Ruins_of_Ullek.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Ruins_of_Ullek_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of Jiggig, east of the fairy ring B K P.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_jiggig.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_jiggig_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of the south-easternmost lake in Feldip Hills. Clue Helper Location: Feldip Hills (SE)",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_feldip_south-eastern_lake.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_feldip_south-eastern_lake_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "East of the gnome glider (Lemantolly Undri).",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_feldip_gnome_glider.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_feldip_gnome_glider_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of Rantz, six steps west of the empty glass bottles.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Rantz.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Rantz_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of Jiggig.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_jiggig.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_jiggig_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Outside the red chinchompa hunting ground entrance, south of the Hunting expert 's hut. Clue Helper Location: Feldip Hills (red chinchompas)",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_hunting_expert.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_hunting_expert_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-east of the ∩-shaped lake, near the icon.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_hunting_icon.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_hunting_icon_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Directly west of the Castle Wars balloon.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_castle_wars.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_castle_wars_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "At the Mountain Camp.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mountain_Camp.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mountain_Camp_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "At the Rellekka Hunter area, near the icon.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Polar_Hunter_area.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Polar_Hunter_area_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of the Keldagrim entrance mine. Clue Helper Location: Fremennik Province mine Rellekka (SW)",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_Keldagrim_entrance_mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_Keldagrim_entrance_mine_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Outside the fence in the south-western corner of Rellekka.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_outside_Rellekka_fence.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_outside_Rellekka_fence_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-east of the Lighthouse.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-east_of_lighthouse.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-east_of_lighthouse_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Inside Etceteria 's castle, in the southern staircase.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Etceteria.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Etceteria_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Outside Miscellania 's courtyard.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Miscellania.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Miscellania_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Central Fremennik Isles mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_neit_rune_rock.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_neit_rune_rock_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "West Fremennik Isles mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_West_Fremennik_Isles_mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_West_Fremennik_Isles_mine_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "West of the Jatizso mine entrance.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Jatizso.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Jatizso_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Pirates' Cove",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Pirates'_Cove.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Pirates'_Cove_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "Astral Altar",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Astral_Altar.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Astral_Altar_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "Lunar Isle, inside the village.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lunar_Isle.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lunar_Isle_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "Lunar Isle, north of the village.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lunar_Isle_north.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lunar_Isle_north_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "Next to the bank in the Lovakengj blast mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_blast_mine_bank_chest.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_blast_mine_bank_chest_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Northern part of the Lovakengj blast mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_blast_mine_north.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_blast_mine_north_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Next to the lovakite furnace in Lovakengj.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lovakengj_lovakite_furnace.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lovakengj_lovakite_furnace_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Next to mithril rock in the Lovakengj mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lovakengj_mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lovakengj_mine_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Western entrance in Lovakengj 's sulphur mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_sulphur_mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_sulphur_mine_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-east of the War Tent in the Shayzien Encampment.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-east_of_Shayzien_war_tent.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-east_of_Shayzien_war_tent_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Overpass between Lovakengj and Shayzien.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_between_Lovakengj_and_Shayzien.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_between_Lovakengj_and_Shayzien_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Within Lizardman Canyon, east of the ladder.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lizardman_Canyon.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lizardman_Canyon_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "Shayzien, east of the Combat Ring.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_the_Combat_Ring.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_the_Combat_Ring_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North of the bank, north of the Graveyard of Heroes, in Shayzien.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north-west_of_Shayzien_bank.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north-west_of_Shayzien_bank_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North-west of the Arceuus Library.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north-west_of_Arceuus_library.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north-west_of_Arceuus_library_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "By the entrance to the Arceuus church.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Arceuus_church.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Arceuus_church_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "West of the Dark Altar.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Dark_Altar.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Dark_Altar_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "By the southern entrance to Arceuus.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Arceuus_entrance.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Arceuus_entrance_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North-east of the dense essence mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_dense_essence_mine_NE.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_dense_essence_mine_NE_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of the Piscarilius mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Piscarilius_mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Piscarilius_mine_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "South of the gravestone in Kingstown.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Kingstown_gravestone.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Kingstown_gravestone_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "East of Mess hall.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_Mess_hall.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_Mess_hall_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "East of Watson 's house.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_Watson's_house.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_Watson's_house_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North of the Tithe Farm.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_Tithe_Farm.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_Tithe_Farm_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North-west of the Sinclair Mansion, near the log balance shortcut.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_Sinclair_Mansion.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_Sinclair_Mansion_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Catherby, between the bank and the beehives, near small rock formation.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Catherby.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Catherby_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Grand Tree, just east of the terrorchick gnome enclosure.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Grand_Tree.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Grand_Tree_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Between the Seers' Village bank and Camelot.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_Seers'_bank.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_Seers'_bank_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "McGrubor's Wood",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_mcgrubors_woods.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_mcgrubors_woods_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of Fishing Guild",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Fishing_Guild.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Fishing_Guild_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Outside Witchaven, west of Jeb, Holgart, and Caroline.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_Witchaven.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_near_Witchaven_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "ground floor [ UK ] 1 st floor [ US ] inside the Necromancer's Tower. Easily accessed by using fairy ring code D J P.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Necromancer_Tower.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Necromancer_Tower_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "South of the Fight Arena, north-west of the Nightmare Zone.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north-west_of_NMZ.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north-west_of_NMZ_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Tree Gnome Village, near the icon.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Tree_Gnome_Village.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Tree_Gnome_Village_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Grave of Scorpius",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Grave_of_Scorpius.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Grave_of_Scorpius_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Khazard Battlefield, in the small ruins south of tracker gnome 2.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Khazard_Battlefield.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Khazard_Battlefield_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West Ardougne, near the staircase outside the Civic Office.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_West_Ardougne.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_West_Ardougne_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-west Tree Gnome Stronghold",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-west_Tree_Gnome_Stronghold.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-west_Tree_Gnome_Stronghold_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of the Tree Gnome Stronghold, north-east of the Outpost.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_the_Tree_Gnome_Stronghold.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_the_Tree_Gnome_Stronghold_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-east of Almera 's house on Baxtorian Falls.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-east_of_Almera's_house.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-east_of_Almera's_house_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Inside the Barbarian Agility Course. Completion of Alfred Grimhand's Barcrawl is required.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Barbarian_agility_course.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Barbarian_agility_course_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "On the Isle of Souls, by the entrance to the mine.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Isle_of_Souls_mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Isle_of_Souls_mine_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Musa Point, banana plantation.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Musa_Point.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Musa_Point_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Brimhaven, east of the fruit tree patch.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Brimhaven_docks.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Brimhaven_docks_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of Brimhaven.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_West_of_Brimhaven.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_West_of_Brimhaven_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of the gnome glider.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Karamja_gnome_glider.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Karamja_gnome_glider_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North-eastern part of Kharazi Jungle.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north-western_Kharazi_Jungle.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north-western_Kharazi_Jungle_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-western part of Kharazi Jungle.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-western_Kharazi_Jungle.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-western_Kharazi_Jungle_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "Northern part of Crash Island.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Crash_Island.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Crash_Island_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of the Battlefront.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Battlefront.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Battlefront_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of the Farming Guild.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Farming_Guild.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Farming_Guild_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-west corner of the Kebos Swamp.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-west_Kebos_Swamp.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-west_Kebos_Swamp_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of the stone circle near Varrock 's entrance.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_varrock.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_varrock_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Just north-west of the Lumbridge Fishing tutor.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lumbridge_Swamp.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lumbridge_Swamp_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North of the pond between Lumbridge and Draynor Village.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lumbridge_pond.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lumbridge_pond_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North-east of Gertrude 's house west of Varrock.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Gertrude_house.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Gertrude_house_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of Draynor Village bank.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Draynor_bank.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Draynor_bank_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of Lumber Yard, east of Assistant Serf.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Lumber_Yard.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Lumber_Yard_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "In the north-east area of Burgh de Rott, by the reverse-L-shaped ruins.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Burgh_de_Rott.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Burgh_de_Rott_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of Port Phasmatys, south-east of fairy ring.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Haunted_Woods.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Haunted_Woods_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Inside The Hollows, south of the bridge which was repaired in a quest.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_The_Hollows_bridge.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_The_Hollows_bridge_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Inside the Mort Myre Swamp, north-west of the Nature Grotto.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mort_Myre_Swamp.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mort_Myre_Swamp_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "At Haunted Mine quest start.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Haunted_Mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Haunted_Mine_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of the Mausoleum.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mausoleum.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mausoleum_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North-east of Slepe.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Slepe.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Slepe_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Northern area of Mos Le'Harmless, between the lakes.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_northern_Mos_Le'Harmless.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_northern_Mos_Le'Harmless_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Near Mos Le'Harmless southern bar.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mos_Le'Harmless_southern_bar.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Mos_Le'Harmless_southern_bar_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Northern part of Dragontooth Island.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_Dragontooth_Island.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_Dragontooth_Island_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Southern part of Dragontooth Island.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_Dragontooth_Island.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_Dragontooth_Island_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-western part of Darkmeyer.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Darkmeyer.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Darkmeyer_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Amongst the trees at the Locus Oasis.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Locus_Oasis.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Locus_Oasis_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "In the centre of the Bazaar in Civitas illa Fortis.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Fortis_Bazaar.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Fortis_Bazaar_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Overlooking the Sunset Coast.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Sunset_Coast.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Sunset_Coast_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "On the Villa Lucens theatre stage in Aldarin. Completion of Death on the Isle is required.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Villa_Lucens_theatre_stage.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Villa_Lucens_theatre_stage_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Directly north-east of the pit in the Tlati Rainforest",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_Cold_clue_-_Tlati_Rainforest.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_Cold_clue_-_Tlati_Rainforest_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North-west of Eagles' Peak.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Eagles'_Peak.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Eagles'_Peak_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Piscatoris Fishing Colony",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Piscatoris_Fishing_Colony.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Piscatoris_Fishing_Colony_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "Eastern part of Piscatoris Hunter area, south-west of the Piscatoris falconry area.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_SW_of_Falconer.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_SW_of_Falconer_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South-west of the crystal gate to Arandar. Note: This area is on a single/multi-combat border. It is recommended to dig in the single combat area, so you get the Brassican Mage instead of the Ancient Wizards.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Arandar.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Arandar_map.png",
+    "combat_type": null
+  },
+  {
+    "location": "East of Iorwerth Camp.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_East_of_Iorwerth_Camp.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_East_of_Iorwerth_Camp_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North-west of Iorwerth Camp.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_North-west_of_Iorwerth_Camp.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_North-west_of_Iorwerth_Camp_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "In Lletya.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lletya.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Lletya_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Near Tyras Camp.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Tyras_Camp.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Tyras_Camp_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "The northern house at Zul-Andra.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Zul-Andra.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Zul-Andra_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "Inside the eastern ruins north of the Graveyard of Shadows, level 27 Wilderness. Clue Helper Location: Wildy (Graveyard of Shadows (N))",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_eastern_ruins.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_eastern_ruins_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "North of the Grand Exchange, level 5 Wilderness. Clue Helper Location: Wildy (Air Obelisk)",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_GE.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_north_of_GE_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "South-east of the Dark Warriors' Fortress, level 12 Wilderness.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_SE_of_Dark_Warriors'_Fortress.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_SE_of_Dark_Warriors'_Fortress_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "East of the Corporeal Beast's Lair, level 20 Wilderness.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_corp_cave_entrance.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_corp_cave_entrance_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "South of the Silk Chasm, level 32 Wilderness.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Silk_Chasm.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Silk_Chasm_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "South-east of the Silk Chasm, level 28 Wilderness.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-east_of_Silk_Chasm.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south-east_of_Silk_Chasm_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "East of the Wilderness canoe exit, level 35 Wilderness. Note: This area is on a single/multi-combat border. It is recommended to dig in the single combat area, so you get the Brassican Mage instead of the Ancient Wizards.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_wilderness_canoe_exit.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_east_of_wilderness_canoe_exit_map.png",
+    "combat_type": null
+  },
+  {
+    "location": "South-east of the Chaos Temple, level 37 Wilderness.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_SE_of_Chaos_Temple.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_SE_of_Chaos_Temple_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "South of Callisto's Den, level 38 Wilderness.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Callisto's_Den.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Callisto's_Den_map.png",
+    "combat_type": "Multi"
+  },
+  {
+    "location": "South-west of the Deserted Keep, level 49 Wilderness.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_SW_of_Deserted_Keep.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_SW_of_Deserted_Keep_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "West of the Wilderness Agility Course, level 54 Wilderness.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_west_of_Wilderness_Agility_Course.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_south_of_Wilderness_Agility_Course_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "At the southern part of Buccaneers' Haven. Note - requires 76 Sailing to disembark on the island.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Buccaneers'_Haven.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Buccaneers'_Haven_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "In the Cape Conch mine at the south-eastern part of the Great Conch.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Cape_Conch_mine.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Cape_Conch_mine_map.png",
+    "combat_type": "Single"
+  },
+  {
+    "location": "At the northern part of Drumstick Isle.",
+    "image": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Drumstick_Isle.png",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Hot_cold_clue_-_Drumstick_Isle_map.png",
+    "combat_type": "Single"
+  }
+]
