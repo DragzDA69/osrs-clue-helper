@@ -1,0 +1,1201 @@
+[
+  {
+    "clue": "Blow a raspberry at Aris in her tent.",
+    "items": [
+      "Gold ring",
+      "Gold necklace"
+    ],
+    "notes": "Aris can be found in her tent at Varrock Square.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_raspberry_gypsy_aris.png"
+  },
+  {
+    "clue": "Bow to Brugsen Bursen at the Grand Exchange.",
+    "items": [],
+    "notes": "Brugsen Bursen is found inside the Grand Exchange.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_Brugsen_Bursen.png"
+  },
+  {
+    "clue": "Cheer at Iffie Nitter.",
+    "items": [
+      "Chef's hat",
+      "Red cape"
+    ],
+    "notes": "Iffie can be found in Thessalia's Fine Clothes store in Varrock.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_iffie_nitter.png"
+  },
+  {
+    "clue": "Clap at Bob's Brilliant Axes.",
+    "items": [
+      "Bronze axe",
+      "Leather boots"
+    ],
+    "notes": "Bob's Brilliant Axes is located in south Lumbridge, right outside Lumbridge Castle.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_clap_bobs_brilliant_axes.png"
+  },
+  {
+    "clue": "Panic at Al Kharid mine.",
+    "items": [],
+    "notes": "Al Kharid mine is located just north of Al Kharid. The area is quite large, so the step can also be completed at the southern entrance of the mine or standing in the north-western corner outside the mine.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_al_kharid_mine.png"
+  },
+  {
+    "clue": "Spin at Flynn's Mace Shop.",
+    "items": [],
+    "notes": "Flynn's Mace Market is located near the north entrance of Falador.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_spin_mace_market.png"
+  },
+  {
+    "clue": "Blow a raspberry at the monkey cage in Ardougne Zoo.",
+    "items": [
+      "Studded body",
+      "Bronze platelegs",
+      "Staff"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_raspberry_monkey_cage_zoo.png"
+  },
+  {
+    "clue": "Blow raspberries outside the entrance to Keep Le Faye.",
+    "items": [
+      "Coif",
+      "Iron platebody",
+      "Leather gloves"
+    ],
+    "notes": "Keep Le Faye can be found south of Seers' Village, and can be easily reached by using Camelot Teleport then running south, or by using fairy ring code B L R",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_raspberry_keep_le_faye.png"
+  },
+  {
+    "clue": "Bow in the office of the Emir's Arena.",
+    "items": [
+      "Iron chainbody",
+      "Leather chaps",
+      "Coif"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_ticket_office_duel_arena.png"
+  },
+  {
+    "clue": "Bow outside the entrance to the Legends' Guild.",
+    "items": [
+      "Iron platelegs",
+      "Emerald amulet",
+      "Oak longbow"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_legends_guild.png"
+  },
+  {
+    "clue": "Cheer at the Druids' Circle.",
+    "items": [
+      "Blue wizard hat",
+      "Bronze 2h sword",
+      "Ham boots"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_druid_circle.png"
+  },
+  {
+    "clue": "Cheer at the games room.",
+    "items": [],
+    "notes": "The basement of the Burthorpe Games Room in Burthorpe.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_games_room.png"
+  },
+  {
+    "clue": "Cheer for the monks at Port Sarim.",
+    "items": [
+      "Coif",
+      "Steel plateskirt",
+      "Sapphire necklace"
+    ],
+    "notes": "Requires 20 Ranged for equipping the coif.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_monks_port_sarim.png"
+  },
+  {
+    "clue": "Clap in the main exam room in the Exam Centre.",
+    "items": [
+      "White apron",
+      "Green boots",
+      "Leather gloves"
+    ],
+    "notes": "The Exam Centre is located east of Varrock, just south of the Digsite.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_clap_exam_centre.png"
+  },
+  {
+    "clue": "Clap on the causeway to the Wizards' Tower.",
+    "items": [
+      "Iron med helm",
+      "Emerald ring",
+      "White apron"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_clap_causeway_wizards_tower.png"
+  },
+  {
+    "clue": "Clap on the top level of the mill, north of East Ardougne.",
+    "items": [
+      "Blue robe top",
+      "Ham robe",
+      "Tiara"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_clap_mill_north_ardougne.png"
+  },
+  {
+    "clue": "Dance a jig behind the bar on the Pandemonium.",
+    "items": [
+      "Right eye patch",
+      "Bronze scimitar"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_jig_Pandemonium_bar.png"
+  },
+  {
+    "clue": "Dance a jig by the entrance to the Fishing Guild.",
+    "items": [
+      "Emerald ring",
+      "Sapphire amulet",
+      "Bronze chainbody"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_jig_fishing_guild_entrance.png"
+  },
+  {
+    "clue": "Dance at the crossroads north of Draynor.",
+    "items": [
+      "Iron chainbody",
+      "Sapphire ring",
+      "Longbow"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_draynor_crossroads.png"
+  },
+  {
+    "clue": "Dance at the entrance to the Grand Exchange.",
+    "items": [
+      "Pink skirt",
+      "Pink robe top",
+      "Body tiara"
+    ],
+    "notes": "Important note: Pink skirt from Varrock, Pink robe top from Gnome Stronghold. Be aware of this!",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_ge_entrance.png"
+  },
+  {
+    "clue": "Dance in the Party Room.",
+    "items": [
+      "Steel full helm",
+      "Steel platebody",
+      "Iron plateskirt"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_falador_party_room.png"
+  },
+  {
+    "clue": "Dance in the shack in Lumbridge Swamp.",
+    "items": [
+      "Bronze dagger",
+      "Iron full helm",
+      "Gold ring"
+    ],
+    "notes": "This step provides players who have completed the Lumbridge and Draynor elite diary an option to enter the shed. Those players are otherwise unable to enter without teleporting to Zanaris.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_shack_lumbridge_swamp.png"
+  },
+  {
+    "clue": "Do a jig in Varrock's rune store.",
+    "items": [
+      "Air tiara",
+      "Staff of water"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_jig_varrock_rune_store.png"
+  },
+  {
+    "clue": "Headbang in the mine north of Al Kharid.",
+    "items": [
+      "Desert shirt",
+      "Leather gloves",
+      "Leather boots"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_headbang_al_kharid_mine.png"
+  },
+  {
+    "clue": "Jump for joy at the beehives.",
+    "items": [
+      "Desert shirt",
+      "Green robe bottoms",
+      "Steel axe"
+    ],
+    "notes": "Beehives are located west of Catherby.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_jump_joy_beehives.png"
+  },
+  {
+    "clue": "Laugh at the crossroads south of the Sinclair mansion.",
+    "items": [
+      "Leather cowl",
+      "Iron scimitar",
+      "Blue wizard robe"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_laugh_sinclair_crossroads.png"
+  },
+  {
+    "clue": "Panic in the Limestone Mine.",
+    "items": [
+      "Bronze platelegs",
+      "Steel pickaxe",
+      "Steel med helm"
+    ],
+    "notes": "Located east of the Lumber Yard.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_limestone_mine.png"
+  },
+  {
+    "clue": "Panic on the pier where you catch the Fishing trawler.",
+    "items": [],
+    "notes": "Northernmost dock in Port Khazard, east of the Fight Arena.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_pier_fishing_trawler.png"
+  },
+  {
+    "clue": "Shrug in the mine near Rimmington.",
+    "items": [
+      "Gold necklace",
+      "Gold ring",
+      "Bronze spear"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_shrug_rimmington_mine.png"
+  },
+  {
+    "clue": "Spin at the crossroads north of Rimmington.",
+    "items": [
+      "Green hat",
+      "Cream robe top",
+      "Leather chaps"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_spin_rimmington_crossroads.png"
+  },
+  {
+    "clue": "Spin in Draynor Manor by the fountain.",
+    "items": [
+      "Iron platebody",
+      "Studded chaps",
+      "Bronze full helm"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_spin_draynor_manor_fountain.png"
+  },
+  {
+    "clue": "Spin in the Varrock Castle courtyard.",
+    "items": [
+      "Black axe",
+      "Coif",
+      "Ruby ring"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_spin_varrock_castle_courtyard.png"
+  },
+  {
+    "clue": "Think in middle of the wheat field by the Lumbridge mill.",
+    "items": [
+      "Blue robe top",
+      "Turquoise robe bottoms",
+      "Oak shortbow"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_think_lumbridge_mill_wheat_field.png"
+  },
+  {
+    "clue": "Wave along the south fence of the Lumber Yard.",
+    "items": [
+      "Hardleather body",
+      "Leather chaps",
+      "Bronze axe"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_wave_south_fence_lumber_yard.png"
+  },
+  {
+    "clue": "Wave in the Falador gem store.",
+    "items": [
+      "Mithril pickaxe",
+      "Black platebody",
+      "Iron kiteshield"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_wave_falador_gem_store.png"
+  },
+  {
+    "clue": "Wave on Mudskipper Point.",
+    "items": [
+      "Black cape",
+      "Leather chaps",
+      "Steel mace"
+    ],
+    "notes": "The fairy ring code A I Q teleports you to the correct spot.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_wave_mudskipper_point.png"
+  },
+  {
+    "clue": "Yawn in Draynor Marketplace.",
+    "items": [
+      "Studded chaps",
+      "Iron kiteshield",
+      "Steel longsword"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_yawn_draynor_marketplace.png"
+  },
+  {
+    "clue": "Yawn in the Fortis Grand Museum.",
+    "items": [
+      "Emerald necklace",
+      "Blue skirt",
+      "Turquoise robe top"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_yawn_Grand_Museum.png"
+  },
+  {
+    "clue": "Yawn in the Varrock library.",
+    "items": [
+      "Green robe top",
+      "Ham robe",
+      "Iron warhammer"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_yawn_varrock_library.png"
+  },
+  {
+    "clue": "Beckon in Tai Bwo Wannai. Clap before you talk to me.",
+    "items": [
+      "Green d'hide chaps",
+      "Ring of dueling",
+      "Mithril med helm"
+    ],
+    "notes": "Do the emotes within the barricaded part of Tai Bwo Wannai.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_beckon_tai_bwo_wannai.png"
+  },
+  {
+    "clue": "Beckon in the Digsite, near the eastern winch. Bow before you talk to me.",
+    "items": [
+      "Green hat",
+      "Snakeskin boots",
+      "Iron pickaxe"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_beckon_digsite_winch.png"
+  },
+  {
+    "clue": "Beckon in the Shayzien Combat Ring. Show your anger before you talk to me.",
+    "items": [
+      "Adamant platebody",
+      "Adamant full helm",
+      "Adamant platelegs"
+    ],
+    "notes": "The Combat Ring of Shayzien is located south-east of the bank. Other versions of the adamant platebody and legs do not work.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_beckon_shayzien_ring.png"
+  },
+  {
+    "clue": "Cheer in the Barbarian Agility Arena. Headbang before you talk to me.",
+    "items": [
+      "Steel platebody",
+      "Maple shortbow",
+      "Team cape"
+    ],
+    "notes": "Requires miniquest Alfred Grimhand's Barcrawl and 30 in Ranged (to wield the maple shortbow ) While level 35 Agility is required to enter the arena itself, the clue can be completed without it. Upon entering from the gate, walk into the building located to the south. Inside the building, walk to the most south-eastern corner, and do the emote. The Team cape i, Team cape x and Team cape zero can also be used.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_headbang_barbarian_agility.png"
+  },
+  {
+    "clue": "Cheer in the Edgeville general store. Dance before you talk to me.",
+    "items": [
+      "Brown apron",
+      "Leather boots",
+      "Leather gloves"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_edgeville_general_store.png"
+  },
+  {
+    "clue": "Cheer in the Ogre Pen in the Training Camp. Show you are angry before you talk to me.",
+    "items": [
+      "Green d'hide body",
+      "Green d'hide chaps",
+      "Steel sq shield"
+    ],
+    "notes": "Access to the Combat Training Camp requires completion of the Biohazard quest. Equipping the green d'hide body requires completion of Dragon Slayer I.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_ogre_training_camp.png"
+  },
+  {
+    "clue": "Clap in Seers court house. Spin before you talk to me.",
+    "items": [
+      "Adamant halberd",
+      "Mystic robe bottom",
+      "Diamond ring"
+    ],
+    "notes": "Ironman accounts must start the Regicide quest to purchase an adamant halberd. These can also be obtained as loot from Bull sharks.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_clap_seers_court_house.png"
+  },
+  {
+    "clue": "Clap your hands north of Mount Karuulm. Spin before you talk to me.",
+    "items": [
+      "Adamant warhammer",
+      "Mithril boots",
+      "Ring of life"
+    ],
+    "notes": "Fairy ring code C I R or Battlefront teleport, and run to the northern end of the volcano.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_clap_Mount_Karuulm.png"
+  },
+  {
+    "clue": "Cry in the Catherby Ranging shop. Bow before you talk to me.",
+    "items": [
+      "Blue boots",
+      "Hardleather body",
+      "Silver sickle"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cry_catherby_ranging_shop.png"
+  },
+  {
+    "clue": "Cry in the Draynor Village jail. Jump for joy before you talk to me.",
+    "items": [
+      "Adamant shortsword",
+      "Sapphire amulet",
+      "Adamant plateskirt"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cry_draynor_jail.png"
+  },
+  {
+    "clue": "Cry on the shore of Catherby beach. Laugh before you talk to me.",
+    "items": [
+      "Adamant sq shield",
+      "Bone dagger",
+      "Mithril platebody"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cry_catherby_beach.png"
+  },
+  {
+    "clue": "Cry on top of the western tree in the Gnome Agility Arena. Indicate 'no' before you talk to me.",
+    "items": [
+      "Steel kiteshield",
+      "Ring of forging",
+      "Green d'hide chaps"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cry_gnome_agility_arena.png"
+  },
+  {
+    "clue": "Dance a jig under Shantay's Awning. Bow before you talk to me.",
+    "items": [
+      "Pointed bruise blue snelm",
+      "Staff of air",
+      "Bronze sq shield"
+    ],
+    "notes": "South of Al Kharid, Shantay Pass. Only the pointed blue snelm will work!",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_jig_shantay_awning.png"
+  },
+  {
+    "clue": "Dance in the centre of Canifis. Bow before you talk to me.",
+    "items": [
+      "Green robe top",
+      "Mithril platelegs",
+      "Iron 2h sword"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_centre_canifis.png"
+  },
+  {
+    "clue": "Dance in the dark caves beneath Lumbridge Swamp. Blow a kiss before you talk to me.",
+    "items": [
+      "Staff of air",
+      "Bronze full helm",
+      "Amulet of power"
+    ],
+    "notes": "You need a rope to enter this cave the first time. You always need a light source in the caves, except when you have built the fire of eternal light. If using the Lumbridge Castle basement to access the caves via the northern entrance, you will need to step one square south of the cave entrance as the square next to the entrance does not work when you dance. Two STASH units are provided, one near each of the main entrances. Building one of them will automatically build the other one.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_caves_lumbridge_swamp.png"
+  },
+  {
+    "clue": "Jump for Joy in the mine near the Twilight Temple. Bow before you talk to me.",
+    "items": [
+      "Maple longbow",
+      "Ruby amulet",
+      "Steel platelegs"
+    ],
+    "notes": "Pendant of Ates teleport to Twilight Temple, or Quetzal Transport System to Salvager Overlook and head east towards the East Salvager Overlook mine.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_Jump_for_Joy_Twlight_Temple_mine.png"
+  },
+  {
+    "clue": "Jump for joy in the TzHaar sword shop. Shrug before you talk to me.",
+    "items": [
+      "Steel longsword",
+      "Blue d'hide body",
+      "Mystic gloves"
+    ],
+    "notes": "B L P",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_jump_tzhaar_sword_shop.png"
+  },
+  {
+    "clue": "Jump for joy in Yanille bank. Dance a jig before you talk to me.",
+    "items": [
+      "Brown apron",
+      "Adamant med helm",
+      "Snakeskin chaps"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_jump_joy_yanille_bank.png"
+  },
+  {
+    "clue": "Nod your head where the River Ortus meets the Proudspire. Indicate 'no' before you talk to me.",
+    "items": [
+      "Blue wizard hat",
+      "Blue wizard robe"
+    ],
+    "notes": "Pendant of Ates teleport to Twilight Temple, then run north-west past the Tower of Ascension to the end of the River Ortus.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_Yes_Proudspire.png"
+  },
+  {
+    "clue": "Panic by the mausoleum in Morytania. Wave before you speak to me.",
+    "items": [
+      "Mithril plateskirt",
+      "Maple longbow"
+    ],
+    "notes": "Starting Creature of Fenkenstrain quest is required to access the area. Go through the tombstone south-east of Fenkenstrain's Castle to reach the Experiment cave. If the quest is not completed, kill an Experiment for a key. Go north-west through the gate (unlocked if the quest has been completed) and up the ladder. Remember, no boots. After the quest you can repair the bridge to make a shortcut you can cross if you have 69 Agility.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_mausoleum.png"
+  },
+  {
+    "clue": "Shrug in Catherby bank. Yawn before you talk to me.",
+    "items": [
+      "Maple longbow",
+      "Green d'hide chaps",
+      "Iron med helm"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_shrug_catherby_bank.png"
+  },
+  {
+    "clue": "Spin on the bridge by the Barbarian Village. Salute before you talk to me.",
+    "items": [
+      "Purple gloves",
+      "Steel kiteshield",
+      "Mithril full helm"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_spin_barbarian_village_bridge.png"
+  },
+  {
+    "clue": "Think in the centre of the Observatory. Spin before you talk to me.",
+    "items": [
+      "Mithril chainbody",
+      "Green d'hide chaps",
+      "Ruby amulet"
+    ],
+    "notes": "Players who have completed the Observatory Quest with level 23 Agility, 24 Ranged and 28 Strength may use a shortcut by using the grapple-able rock just outside the observatory; players need only bring a crossbow and grapple for the first trip. Otherwise, players must navigate through the Observatory Dungeon to reach this clue.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_think_centre_observatory.png"
+  },
+  {
+    "clue": "Yawn in the Castle Wars lobby. Shrug before you talk to me.",
+    "items": [
+      "Ruby amulet",
+      "Mithril scimitar",
+      "Team cape"
+    ],
+    "notes": "The Team cape i, Team cape x and Team cape zero can also be used.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_yawn_castle_wars_lobby.png"
+  },
+  {
+    "clue": "Yawn in the centre of Arceuus library. Nod your head before you talk to me.",
+    "items": [
+      "Blue d'hide vambraces",
+      "Adamant boots",
+      "Adamant dagger"
+    ],
+    "notes": "The fairy ring code C I S teleports you north of the library. Use the \"yes\" emote to nod your head. Note: You cannot get this step playing Ironman Mode. [ 1 ]",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_yawn_arceuus_library.png"
+  },
+  {
+    "clue": "Beckon on the east coast of the Kharazi Jungle. Beware of double agents!",
+    "items": [
+      "Rune heraldic armour",
+      "Stole"
+    ],
+    "notes": "Must have started Legends' Quest. Equipping the stole requires level 60 Prayer. The heraldic crest rune kiteshields do not work. Note: An axe and machete are required to enter the Kharazi Jungle, or players may also use two vines on either side of the jungle that require 79 Agility.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_beckon_east_kharazi_coast.png"
+  },
+  {
+    "clue": "Blow a kiss between the tables in Shilo Village bank. Beware of double agents!",
+    "items": [
+      "Mystic hat",
+      "Bone spear",
+      "Rune platebody"
+    ],
+    "notes": "Shilo Village is a village on Karamja. It is only accessible to players that have completed the Shilo Village quest. The gilded and trimmed versions of the rune platebody do not work.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_kiss_shilo_village.png"
+  },
+  {
+    "clue": "Blow a raspberry in the Fishing Guild bank. Beware of double agents!",
+    "items": [
+      "Elemental shield",
+      "Blue d'hide chaps",
+      "Rune warhammer"
+    ],
+    "notes": "Requires Elemental Workshop I and 68 fishing to enter the guild (boost allowed)",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_raspberry_fishing_guild_bank.png"
+  },
+  {
+    "clue": "Bow at the top of the lighthouse. Beware of double agents!",
+    "items": [
+      "Blue d'hide body",
+      "Blue d'hide vambraces"
+    ],
+    "notes": "Must have repaired the Lighthouse lighting mechanism in the Horror from the Deep quest to access. The fairy ring code A L P teleports you right outside the Lighthouse.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_lighthouse.png"
+  },
+  {
+    "clue": "Cheer at the top of the agility pyramid. Beware of double agents!",
+    "items": [
+      "Mystic robe top",
+      "Rune heraldic armour"
+    ],
+    "notes": "Requires 30 Agility to reach the top of the pyramid, 40 Magic and 40 Defence to equip items. The player-made heraldic crest rune kiteshields do not work. Only the blue mystic robe top works!",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_agility_pyramid_top.png"
+  },
+  {
+    "clue": "Dance at the cat-doored pyramid in Sophanem. Beware of double agents!",
+    "items": [
+      "Ring of life",
+      "Amulet of glory",
+      "Adamant 2h sword"
+    ],
+    "notes": "Partial completion of Icthlarin's Little Helper required to access Sophanem. Your amulet of glory must be uncharged in order to work. Amulet of glory (t) does not work for this clue step.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_pyramid_sophanem.png"
+  },
+  {
+    "clue": "Headbang at the exam centre. Beware of double agents!",
+    "items": [
+      "Mystic fire staff",
+      "Diamond bracelet",
+      "Rune boots"
+    ],
+    "notes": "The Digsite Exam Centre is located just south of the Digsite.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_headbang_exam_centre.png"
+  },
+  {
+    "clue": "Jig at Jiggig. Beware of double agents!",
+    "items": [
+      "Rune spear",
+      "Rune platelegs",
+      "Rune heraldic armour"
+    ],
+    "notes": "South of Castle Wars, talk to the quest starter if you haven't started Zogre Flesh Eaters, and he will grant you access to the location in Jiggig; you need to jig. The gilded and trimmed versions of the rune platelegs do not work. Poisoned versions of the Rune Spear do not work. Note: You need to complete Big Chompy Bird Hunting and Jungle Potion to start Zogre Flesh Eaters.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_jig_at_jiggig.png"
+  },
+  {
+    "clue": "Laugh in Jokul's tent in the Mountain Camp. Beware of double agents!",
+    "items": [
+      "Rune full helm",
+      "Blue d'hide chaps",
+      "Fire battlestaff"
+    ],
+    "notes": "Bring rope if you haven't completed the Mountain Daughter quest. Go up the top path, and use on the boulder ( fairy ring code: A J R ).",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_laugh_jokul's_tent_mountain_camp.png"
+  },
+  {
+    "clue": "Panic by the pilot on White Wolf Mountain. Beware of double agents!",
+    "items": [
+      "Mithril platelegs",
+      "Ring of life",
+      "Rune axe"
+    ],
+    "notes": "Panic by Captain Bleemadge on White Wolf Mountain. Be careful of the aggressive level 73 Big Wolf.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_white_wolf_mountain.png"
+  },
+  {
+    "clue": "Panic in the heart of the Haunted Woods. Beware of double agents!",
+    "items": [],
+    "notes": "The location is east of the Fairy ring A L Q in the Haunted Woods. Players should be careful of the Feral Vampyres summoned by the spider roaming around that area.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_haunted_woods.png"
+  },
+  {
+    "clue": "Panic on the Wilderness volcano bridge. Beware of double agents!",
+    "items": [
+      "Headband",
+      "Crozier"
+    ],
+    "notes": "Required: 60 The Blighted Volcano is located in the north-east corner of the Wilderness. Players should be cautious of player killers and dangerous monsters. A Clue Box may also be helpful.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_wilderness_volcano_bridge.png"
+  },
+  {
+    "clue": "Panic outside the Twilight Temple. Beware of double agents!",
+    "items": [
+      "Rune longsword",
+      "Rune platebody",
+      "Rune plateskirt"
+    ],
+    "notes": "Twilight Temple is located in Varlamore, which is accessible upon completion of Children of the Sun. Beware of Twilight Emissaries, ranging from level 34 to 117 (aggressive, multi-combat).",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_outside_the_Twlight_Temple.png"
+  },
+  {
+    "clue": "Salute in the banana plantation. Beware of double agents!",
+    "items": [
+      "Diamond ring",
+      "Amulet of power"
+    ],
+    "notes": "Players can perform the emote near the STASH (if they have built one) within the Musa Point banana plantation.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_salute_banana_plantation.png"
+  },
+  {
+    "clue": "Salute in the centre of the mess hall. Beware of double agents!",
+    "items": [
+      "Rune halberd",
+      "Rune platebody",
+      "Amulet of strength"
+    ],
+    "notes": "Kourend Castle Teleport teleports the player just north of the Mess. Salute in the centre of the kitchen rather than the dining room.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_salute_mess_hall.png"
+  },
+  {
+    "clue": "Shrug in the woods east of the Level 19 Wilderness Obelisk. Beware of double agents!",
+    "items": [
+      "Rune platelegs",
+      "Iron platebody",
+      "Blue d'hide vambraces"
+    ],
+    "notes": "Players should be cautious of player killers. The step location is in level 19 Wilderness. You can bring a teleport as it is below level 20 Wilderness; however, be wary of Tele Block.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_shrug_east_level_19_Wilderness_Obelisk.png"
+  },
+  {
+    "clue": "Yawn in the rogues' general store. Beware of double agents!",
+    "items": [
+      "Adamant sq shield",
+      "Blue d'hide vambraces",
+      "Rune pickaxe"
+    ],
+    "notes": "Bandit Camp general store in level 23 Wilderness, north of the Dark Warriors' Fortress. The burning amulet can take you there, but be wary of player killers and level 130 Bandits.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_yawn_rogues_general_store.png"
+  },
+  {
+    "clue": "Blow a kiss in the heart of the lava maze.",
+    "items": [
+      "Black d'hide chaps",
+      "Spotted cape",
+      "Rolling pin"
+    ],
+    "notes": "Perform the emote at the centre of the Lava Maze, next to entrance of the Lava Maze Dungeon. A slashing weapon or knife is required to navigate the maze.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_kiss_lava_maze.png"
+  },
+  {
+    "clue": "Bow on the ground floor of the Legend's [ sic ] guild.",
+    "items": [
+      "Cape of Legends",
+      "Dragon battleaxe",
+      "Amulet of glory(4)"
+    ],
+    "notes": "Players require completion of Legends' Quest to access the Legends' Guild. An amulet of glory with any amount of charges or an amulet of eternal glory will work.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_inside_legends_guild.png"
+  },
+  {
+    "clue": "Bow upstairs in the Edgeville Monastery.",
+    "items": [
+      "God book"
+    ],
+    "notes": "Players require a Prayer level of 31 to enter the Edgeville Monastery. Any completed god book is usable for this clue.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_edgeville_monastery.png"
+  },
+  {
+    "clue": "Bow within the temple in Civitas illa Fortis.",
+    "items": [
+      "Sunfire fanatic helm",
+      "Sunfire fanatic cuirass",
+      "Sunfire fanatic chausses"
+    ],
+    "notes": "The temple is found near the southern entrance to Civitas illa Fortis.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_fortis_temple.png"
+  },
+  {
+    "clue": "Cheer in the Shadow dungeon.",
+    "items": [
+      "Rune crossbow",
+      "Climbing boots",
+      "Mitre"
+    ],
+    "notes": "Requires partial completion of Desert Treasure I. Bring a ring of visibility or a ring of shadows. The ornamental rune crossbow also works. Climbing boots (g) do not work. The Egg priest mitre does not work.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_shadow_dungeon.png"
+  },
+  {
+    "clue": "Dance on the Fishing Platform.",
+    "items": [
+      "Barrows gloves",
+      "Amulet of glory(4)",
+      "Dragon med helm"
+    ],
+    "notes": "Barrows gloves require full completion of Recipe for Disaster to equip. An amulet of glory with any amount of charges or an amulet of eternal glory will work.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_fish_platform.png"
+  },
+  {
+    "clue": "Do the crab dance by the monument on Wintumber Island.",
+    "items": [
+      "Crab helmet",
+      "Crab claw"
+    ],
+    "notes": "Requires level 63 sailing to reach Wintumber Island.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_crab_dance_Wintumber_Island.png"
+  },
+  {
+    "clue": "Headbang at the top of the Slayer Tower.",
+    "items": [
+      "Seercull",
+      "Combat bracelet",
+      "Helm of Neitiznot"
+    ],
+    "notes": "Equipping the Helm of Neitiznot requires completion of The Fremennik Isles. If taking shortcuts to the top, it is advised to have a nosepeg or Slayer helmet in order to avoid stat draining from aberrant spectres.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_headbang_top_of_slayer_tower.png"
+  },
+  {
+    "clue": "Headbang in the Fight Arena pub.",
+    "items": [
+      "Pirate bandana",
+      "Dragon necklace",
+      "Magic longbow"
+    ],
+    "notes": "Near Nightmare Zone. On the west side of the fight arena.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_headbang_fight_arena_pub.png"
+  },
+  {
+    "clue": "Jump for joy at the Neitiznot rune rock.",
+    "items": [
+      "Rune boots",
+      "Proselyte hauberk",
+      "Dragonstone ring"
+    ],
+    "notes": "Players must complete Fremennik Isles in order to access the Neitiznot runite rock. The Slug Menace must be completed in order to equip the Prostelyte Hauberk.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_jump_neitiznot_rocks.png"
+  },
+  {
+    "clue": "Jump for joy in the Ancient Cavern.",
+    "items": [
+      "Granite shield",
+      "Splitbark body",
+      "Rune heraldic armour"
+    ],
+    "notes": "Players need to have started the Barbarian Training miniquest in order to enter the caverns. The rune heraldic helm is the rune helm from Treasure Trails, not the painted heraldic armour from player-owned houses !",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_jump_ancient_cavern.png"
+  },
+  {
+    "clue": "Laugh by the fountain of heroes.",
+    "items": [
+      "Splitbark legs",
+      "Dragon boots",
+      "Rune longsword"
+    ],
+    "notes": "Completion of Heroes' Quest is required. The gilded dragon boots, Dragon boots (cr), primordial boots, Avernic treads (pr), Avernic treads (pr)(et), Avernic treads (pr)(pe), Avernic treads (max) also work.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_laugh_fountain_of_heroes.png"
+  },
+  {
+    "clue": "Laugh in front of the gem store in Ardougne market.",
+    "items": [
+      "Castle wars bracelet",
+      "Dragonstone amulet",
+      "Ring of forging"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_laugh_ardougne_gem_stall.png"
+  },
+  {
+    "clue": "Panic at the area flowers meet snow.",
+    "items": [
+      "Blue d'hide vambraces",
+      "Dragon spear",
+      "Rune plateskirt"
+    ],
+    "notes": "Panic by the Trollweiss flowers after sledding down Trollweiss Mountain. Make sure to bring a sled, otherwise you won't be able to complete the step. The poisoned dragon spear or rune plateskirt versions do not work.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_trollweiss.png"
+  },
+  {
+    "clue": "Salute by the Charcoal Burners.",
+    "items": [
+      "Farmer's strawhat",
+      "Shayzien body (5)",
+      "Pyromancer robe"
+    ],
+    "notes": "Salute by the charcoal furnace south of Hosidius",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_salute_charcoal_burners.png"
+  },
+  {
+    "clue": "Salute in the warriors' guild bank.",
+    "items": [
+      "Black salamander"
+    ],
+    "notes": "Black salamanders require 70 Ranged, 70 Magic, and 70 Attack to equip.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_salute_warriors'_guild_bank.png"
+  },
+  {
+    "clue": "Shrug in the Shayzien war tent.",
+    "items": [
+      "Mystic robe bottom",
+      "Rune kiteshield",
+      "Bob shirt"
+    ],
+    "notes": "The War Tent is the large tent in the western end of the Shayzien Encampment. (South of the bank chest.)",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_shrug_Shayzien_command_tent.png"
+  },
+  {
+    "clue": "Spin in West Ardougne Church.",
+    "items": [
+      "Dragon spear",
+      "Red d'hide chaps"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_spin_West_Ardougne_church.png"
+  },
+  {
+    "clue": "Yawn at the top of Trollheim.",
+    "items": [
+      "Lava battlestaff",
+      "Black d'hide vambraces",
+      "Mind shield"
+    ],
+    "notes": "Requires Elemental Workshop I and II and parts of Troll Stronghold completed. An ornamental lava battlestaff can be used.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_yawn_trollheim.png"
+  },
+  {
+    "clue": "Beckon by a collection of crystalline maple trees. Beware of double agents!",
+    "items": [
+      "Bryophyta's staff",
+      "Nature tiara"
+    ],
+    "notes": "The maple trees are found within the town of Gwenith, which requires completion of Song of the Elves to reach. Bryophyta's staff can either be uncharged or charged; both can be used.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_beckon_crystalline_maple_trees.png"
+  },
+  {
+    "clue": "Blow a kiss outside K'ril Tsutsaroth's chamber. Beware of double agents!",
+    "items": [
+      "Zamorak full helm",
+      "Shadow sword"
+    ],
+    "notes": "70 Hitpoints is required to access this part of the God Wars Dungeon. Completion of The General's Shadow miniquest is required to obtain the Shadow sword.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_kiss_door_of_K'ril_Tsutsaroth.png"
+  },
+  {
+    "clue": "Blow a raspberry at the bank of the Warrior's [ sic ] guild. Beware of double agents!",
+    "items": [
+      "Dragon battleaxe",
+      "Dragon defender",
+      "Slayer helmet"
+    ],
+    "notes": "Any variant of Slayer helmet is acceptable. A total of 130 levels in Attack and Strength or level 99 in either skill is required to enter the guild. A trimmed dragon or avernic defender can be used.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_raspberry_warrior_guild_bank.png"
+  },
+  {
+    "clue": "Bow in front of the cave on Brittle Isle. Beware of double agents!",
+    "items": [
+      "Medallion of the Deep",
+      "Rosewood blowpipe"
+    ],
+    "notes": "81 Sailing and a boat with an eternal brazier are required to dock at Brittle Isle. At least one dart (adamant or lower) must be loaded in the blowpipe in order to equip it.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_Brittle_Isle.png"
+  },
+  {
+    "clue": "Bow in the Iorwerth Camp. Beware of double agents!",
+    "items": [
+      "Crystal bow",
+      "Bow of Faerdhinen"
+    ],
+    "notes": "Bow near the stools at the south-eastern fire in the Iorwerth Camp. Works with any amount of charges left on the bow, or the Bow of Faerdhinen.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_bow_near_lord_iorwerth.png"
+  },
+  {
+    "clue": "Cheer in the Entrana church. Beware of double agents!",
+    "items": [
+      "Black d'hide body",
+      "Black d'hide chaps",
+      "Black d'hide vambraces"
+    ],
+    "notes": "Players must take a needle, thread, and six black dragon leathers, and craft the armour after arriving at Entrana (or trade another player on Entrana who has done so). Players with level 88 in Construction can make a master STASH unit to store the dragonhide armour in.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cheer_entrana_church.png"
+  },
+  {
+    "clue": "Clap in the magic axe hut. Beware of double agents!",
+    "items": [
+      "Flared trousers",
+      "Lockpick"
+    ],
+    "notes": "Level 55 Wilderness, north-east of the Deserted Keep. Lockpick required to enter",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_clap_magic_axe_hut.png"
+  },
+  {
+    "clue": "Cry in the Tzhaar gem store. Beware of the double agents!",
+    "items": [
+      "Fire cape",
+      "Toktz-xil-ul"
+    ],
+    "notes": "The Toktz-xil-ul requires level 60 Ranged to equip. Turn off Auto Retaliate before performing the emote, as you may lose the TokTz-Xil-Ul from retaliating against the double agent! The fire max cape, infernal cape, and infernal max cape work in place of a fire cape.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_cry_tzhaar_gem_shop.png"
+  },
+  {
+    "clue": "Dance in Iban's temple. Beware of double agents!",
+    "items": [
+      "Iban's staff",
+      "Mystic robe top (dark)",
+      "Mystic robe bottom (dark)"
+    ],
+    "notes": "Requires completion of Underground Pass. Iban's staff (u) can be used as a substitute. The easiest route is from Lletya, running north to the Pass entrance. Note that the temple cannot be entered until the Regicide quest is started.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_ibans_temple.png"
+  },
+  {
+    "clue": "Dance in the King Black Dragon's lair. Beware of double agents!",
+    "items": [
+      "Black d'hide body",
+      "Black d'hide vambraces",
+      "Black dragon mask"
+    ],
+    "notes": "An anti-dragon shield is recommended to defend against the King Black Dragon 's attacks. A STASH unit is found at the south-east corner of the lair for emote item storage.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_dance_kbd_lair.png"
+  },
+  {
+    "clue": "Do a jig at the Barrows chest. Beware of double agents!",
+    "items": [
+      "Barrows equipment"
+    ],
+    "notes": "Echo Ahrim's can be used for this clue.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_jig_at_barrows_chest.png"
+  },
+  {
+    "clue": "Flap at the Death Altar. Beware of double agents!",
+    "items": [
+      "Death tiara",
+      "Cape of Legends",
+      "Ring of wealth"
+    ],
+    "notes": "The flap emote requires opening the Gift of Peace at the centre of the Stronghold of Security 's first level. Accessing the Death Altar requires completion of Mourning's End Part II, and a Cape of Legends can only be obtained after completion of Legends' Quest. Accessing the altar through Guardians of the Rift works for this clue.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_flap_at_Death_Altar.png"
+  },
+  {
+    "clue": "Goblin Salute at the Goblin Village. Beware of double agents!",
+    "items": [
+      "Bandos platebody",
+      "Bandos cloak",
+      "Bandos godsword"
+    ],
+    "notes": "The Goblin Salute emote requires partial completion of The Lost Tribe quest. An ornamental bandos godsword can be used for this clue.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_goblin_salute_at_goblin_village.png"
+  },
+  {
+    "clue": "Jump for joy in the centre of Zul-Andra. Beware of double agents!",
+    "items": [
+      "Dragon 2h sword",
+      "Bandos boots",
+      "Obsidian cape"
+    ],
+    "notes": "Partial completion of Regicide is required to reach Zul-Andra. Guardian or echo boots can be used in place of Bandos boots.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_jump_for_joy_Zul-Andra.png"
+  },
+  {
+    "clue": "Panic by the big egg where no one dare goes and the ground is burnt. Beware of double agents!",
+    "items": [
+      "Dragon med helm",
+      "Toktz-ket-xil",
+      "Rune platebody",
+      "Brine sabre",
+      "Amulet of glory"
+    ],
+    "notes": "Panic by the big egg on the east side of Lava Dragon Isle. Be careful of the lava dragons and player killers roaming the area.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_panic_lava_dragon_isle.png"
+  },
+  {
+    "clue": "Salute outside the gates of Cam Torum. Beware of double agents!",
+    "items": [
+      "Blue Moon helm",
+      "Blue Moon chestplate",
+      "Blue Moon tassets",
+      "Blue Moon spear"
+    ],
+    "notes": "Perform the emote at the entrance to Cam Torum. Used versions of the armour pieces can be used for this clue (but not fully broken).",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_salute_Cam_Torum.png"
+  },
+  {
+    "clue": "Show your anger at the Wise old man. Beware of double agents!",
+    "items": [
+      "Abyssal whip",
+      "Cape of Legends",
+      "Spined chaps"
+    ],
+    "notes": "Any whip variant can be used for this clue.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_anger_wise_old_man.png"
+  },
+  {
+    "clue": "Show your anger towards the Statue of Saradomin in Ellamaria's garden. Beware of double agents!",
+    "items": [
+      "Zamorak godsword"
+    ],
+    "notes": "75 Attack is required to wield the Zamorak godsword. Zamorak godsword (or) can be used as substitute. Partial completion of Garden of Tranquillity is required.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_anger_saradomin_statue.png"
+  },
+  {
+    "clue": "Slap your head in the centre of the Kourend catacombs. Beware of double agents!",
+    "items": [
+      "Arclight",
+      "Amulet of the Damned"
+    ],
+    "notes": "Kourend Castle Teleport teleports the player directly to the Catacombs ' main entrance. Partially charged items work. An Emberlight or an inactive Arclight will work for this step.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_slap_head_kourend_catacombs.png"
+  },
+  {
+    "clue": "Spin in front of the Soul Altar. Beware of double agents!",
+    "items": [
+      "Dragon pickaxe",
+      "Helm of Neitiznot",
+      "Rune boots"
+    ],
+    "notes": "Completion of The Fremennik Isles is required to wear the helm of Neitiznot. The neitiznot faceguard can't be used. Any variant of a dragon pickaxe will work, as well as a crystal pickaxe.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_spin_Soul_Altar.png"
+  },
+  {
+    "clue": "Stamp in the Enchanted valley west of the waterfall. Beware of double agents!",
+    "items": [
+      "Dragon axe"
+    ],
+    "notes": "Fairy ring code B K Q (requires partial completion of Fairytale II - Cure a Queen ) and the Stamp emote unlocked. The infernal axe, crystal axe, dragon felling axe, and crystal felling axe can be used instead of a regular dragon axe.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_stomp_enchanted_valley.png"
+  },
+  {
+    "clue": "Swing a bullroarer at the top of the watchtower. Beware of double agents!",
+    "items": [
+      "Bullroarer",
+      "Dragon plateskirt",
+      "Climbing boots",
+      "Dragon chainbody"
+    ],
+    "notes": "Partial completion of Legends' Quest is required to obtain the bullroarer. Completion of Watchtower Quest is required. Death Plateau is also required to wear climbing boots. The gilded chainbody and plateskirt also work.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_swing_bullroarer_watchtower.png"
+  },
+  {
+    "clue": "Wave on the northern wall of the Castle Drakan. Beware of double agents!",
+    "items": [
+      "Dragon sq shield",
+      "Splitbark body",
+      "Boater"
+    ],
+    "notes": "Completion of Legends' Quest and partial completion of Darkness of Hallowvale is required. Any coloured boater and the gilded dragon sq shield will work. The location is accessed by entering the western wall in the far south-west corner of Meiyerditch and following north. With level 86 Agility, completion of Sins of the Father, and two long ropes, players can use an alternate route without the presence of vyrewatch by climbing the wall at the north-eastern side of Darkmeyer. After climbing the wall, players can then run north-west until they reach some rocks that must be jumped over.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_wave_castle_drakan.png"
+  },
+  {
+    "clue": "Yawn in the 7th room of Pyramid Plunder. Beware of double agents!",
+    "items": [
+      "Pharaoh's sceptre",
+      "Menaphite purple hat",
+      "Menaphite purple top",
+      "Menaphite purple robe"
+    ],
+    "notes": "81 Thieving (cannot be boosted) is required to reach this room, in addition to completing Icthlarin's Little Helper. Any amount of charges will work for the Pharaoh's sceptre, and any menaphite clothing will work as long as all the pieces are the same colour. A set of menaphite clothing may be stored without storing the sceptre.",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_yawn_pyramid_plunder.png"
+  },
+  {
+    "clue": "Think on the western coast of Salvager Overlook. Beware of double agents!",
+    "items": [
+      "Hueycoatl hide coif",
+      "Hueycoatl hide vambraces"
+    ],
+    "notes": "",
+    "map": "https://oldschool.runescape.wiki/wiki/Special:FilePath/Emote_clue_-_think_salvager_overlook.png"
+  }
+]

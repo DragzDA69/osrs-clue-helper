@@ -1,0 +1,752 @@
+[
+  {
+    "task": "Equip a Dragon Scimitar.",
+    "skill_requirements": [
+      {
+        "skill": "attack",
+        "level": 60
+      }
+    ],
+    "other_requirements": "Completion of Monkey Madness I",
+    "items_required": [
+      "Dragon scimitar",
+      "Dragon scimitar (or)"
+    ]
+  },
+  {
+    "task": "Enchant a piece of dragonstone jewellery.",
+    "skill_requirements": [
+      {
+        "skill": "magic",
+        "level": 68
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Water rune",
+      "Earth rune",
+      "Dragonstone"
+    ]
+  },
+  {
+    "task": "Craft a nature rune.",
+    "skill_requirements": [
+      {
+        "skill": "runecraft",
+        "level": 44
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Nature talisman",
+      "Nature tiara",
+      "Catalytic tiara",
+      "Hat of the Eye",
+      "Abyss",
+      "Pure essence"
+    ]
+  },
+  {
+    "task": "Catch a mottled eel with aerial fishing in Lake Molch.",
+    "skill_requirements": [
+      {
+        "skill": "fishing",
+        "level": 73
+      },
+      {
+        "skill": "hunter",
+        "level": 68
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Fish offcuts",
+      "Fine fish offcuts",
+      "King worm"
+    ]
+  },
+  {
+    "task": "Score a goal in skullball.",
+    "skill_requirements": [
+      {
+        "skill": "agility",
+        "level": 25
+      }
+    ],
+    "other_requirements": "Completed Priest in Peril",
+    "items_required": [
+      "Ring of Charos"
+    ]
+  },
+  {
+    "task": "Complete a lap of Ape Atoll agility course.",
+    "skill_requirements": [
+      {
+        "skill": "agility",
+        "level": 48
+      }
+    ],
+    "other_requirements": "Started Monkey Madness I",
+    "items_required": [
+      "Ninja monkey greegree",
+      "Kruk monkey greegree"
+    ]
+  },
+  {
+    "task": "Create a super defence potion.",
+    "skill_requirements": [
+      {
+        "skill": "herblore",
+        "level": 66
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Cadantine potion (unf)",
+      "White berries"
+    ]
+  },
+  {
+    "task": "Steal from a chest in Ardougne Castle.",
+    "skill_requirements": [
+      {
+        "skill": "thieving",
+        "level": 72
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": []
+  },
+  {
+    "task": "Craft a green dragonhide body.",
+    "skill_requirements": [
+      {
+        "skill": "crafting",
+        "level": 63
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Needle",
+      "Thread",
+      "Green dragon leather"
+    ]
+  },
+  {
+    "task": "String a yew longbow.",
+    "skill_requirements": [
+      {
+        "skill": "fletching",
+        "level": 70
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Bow string",
+      "Yew longbow (u)",
+      "Knife",
+      "Yew logs"
+    ]
+  },
+  {
+    "task": "Slay a dust devil.",
+    "skill_requirements": [
+      {
+        "skill": "slayer",
+        "level": 65
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Facemask",
+      "Slayer helmet"
+    ]
+  },
+  {
+    "task": "Catch a black warlock.",
+    "skill_requirements": [
+      {
+        "skill": "hunter",
+        "level": 45
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Butterfly net",
+      "Butterfly jar"
+    ]
+  },
+  {
+    "task": "Catch a red chinchompa.",
+    "skill_requirements": [
+      {
+        "skill": "hunter",
+        "level": 63
+      }
+    ],
+    "other_requirements": "Completion of Eagles' Peak",
+    "items_required": [
+      "Box trap"
+    ]
+  },
+  {
+    "task": "Mine a mithril ore.",
+    "skill_requirements": [
+      {
+        "skill": "mining",
+        "level": 55
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Pickaxe"
+    ]
+  },
+  {
+    "task": "Smith a Mithril 2h Sword.",
+    "skill_requirements": [
+      {
+        "skill": "smithing",
+        "level": 64
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Hammer",
+      "Mithril bar"
+    ]
+  },
+  {
+    "task": "Catch a raw shark.",
+    "skill_requirements": [
+      {
+        "skill": "fishing",
+        "level": 76
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Harpoon"
+    ]
+  },
+  {
+    "task": "Cut a yew log.",
+    "skill_requirements": [
+      {
+        "skill": "woodcutting",
+        "level": 60
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Axe"
+    ]
+  },
+  {
+    "task": "Fix a magical lamp in Dorgesh-Kaan.",
+    "skill_requirements": [
+      {
+        "skill": "firemaking",
+        "level": 52
+      },
+      {
+        "skill": "crafting",
+        "level": 52
+      }
+    ],
+    "other_requirements": "Completion of Death to the Dorgeshuun",
+    "items_required": [
+      "Light orb"
+    ]
+  },
+  {
+    "task": "Burn a yew log.",
+    "skill_requirements": [
+      {
+        "skill": "firemaking",
+        "level": 60
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Tinderbox",
+      "Yew logs"
+    ]
+  },
+  {
+    "task": "Cook a swordfish",
+    "skill_requirements": [
+      {
+        "skill": "cooking",
+        "level": 45
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Raw swordfish"
+    ]
+  },
+  {
+    "task": "Craft multiple cosmic runes from a single essence.",
+    "skill_requirements": [
+      {
+        "skill": "runecraft",
+        "level": 59
+      }
+    ],
+    "other_requirements": "Completion of Lost City",
+    "items_required": [
+      "Cosmic talisman",
+      "Cosmic tiara",
+      "Catalytic tiara",
+      "Hat of the Eye",
+      "Abyss",
+      "Pure essence"
+    ]
+  },
+  {
+    "task": "Plant a watermelon seed.",
+    "skill_requirements": [
+      {
+        "skill": "farming",
+        "level": 47
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Rake",
+      "Seed dibber",
+      "Watermelon seed"
+    ]
+  },
+  {
+    "task": "Activate the Chivalry prayer.",
+    "skill_requirements": [
+      {
+        "skill": "defence",
+        "level": 65
+      },
+      {
+        "skill": "prayer",
+        "level": 60
+      }
+    ],
+    "other_requirements": "Completion of the Knight Waves Training Ground",
+    "items_required": []
+  },
+  {
+    "task": "Smith a tier 2 or above Shayzien platebody.",
+    "skill_requirements": [
+      {
+        "skill": "mining",
+        "level": 65
+      },
+      {
+        "skill": "smithing",
+        "level": 63
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Lovakite bar"
+    ]
+  },
+  {
+    "task": "Mine some nickel.",
+    "skill_requirements": [
+      {
+        "skill": "mining",
+        "level": 74
+      },
+      {
+        "skill": "sailing",
+        "level": 62
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Pickaxe"
+    ]
+  },
+  {
+    "task": "Equip an abyssal whip in front of the abyssal demons of the Slayer Tower.",
+    "skill_requirements": [
+      {
+        "skill": "attack",
+        "level": 70
+      }
+    ],
+    "other_requirements": "Completion of Priest in Peril",
+    "items_required": [
+      "Abyssal whip",
+      "Frozen abyssal whip",
+      "Volcanic abyssal whip",
+      "Abyssal tentacle",
+      "Abyssal whip (or)"
+    ]
+  },
+  {
+    "task": "Smith a runite med helm.",
+    "skill_requirements": [
+      {
+        "skill": "smithing",
+        "level": 88
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Hammer",
+      "Runite bar"
+    ]
+  },
+  {
+    "task": "Teleport to a spirit tree you planted yourself.",
+    "skill_requirements": [
+      {
+        "skill": "farming",
+        "level": 83
+      }
+    ],
+    "other_requirements": "Completion of Tree Gnome Village",
+    "items_required": [
+      "Spirit sapling",
+      "Spade",
+      "Trowel",
+      "Spirit tree (Construction)",
+      "Superior garden",
+      "Farming Guild"
+    ]
+  },
+  {
+    "task": "Create a Barrows teleport tablet.",
+    "skill_requirements": [
+      {
+        "skill": "magic",
+        "level": 83
+      }
+    ],
+    "other_requirements": "Being on the Arceuus spellbook",
+    "items_required": [
+      "Dark essence block",
+      "Soul rune",
+      "Law rune",
+      "Blood rune"
+    ]
+  },
+  {
+    "task": "Slay a Nechryael in the Slayer Tower.",
+    "skill_requirements": [
+      {
+        "skill": "slayer",
+        "level": 80
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": []
+  },
+  {
+    "task": "Kill the spiritual, magic and godly whilst representing their own god.",
+    "skill_requirements": [
+      {
+        "skill": "slayer",
+        "level": 83
+      }
+    ],
+    "other_requirements": "Completion of Troll Stronghold or 60 Strength or 60 Agility",
+    "items_required": [
+      "Spiritual mage"
+    ]
+  },
+  {
+    "task": "Create an unstrung dragonstone amulet at a furnace.",
+    "skill_requirements": [
+      {
+        "skill": "crafting",
+        "level": 80
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Gold bar",
+      "Dragonstone",
+      "Amulet mould"
+    ]
+  },
+  {
+    "task": "Burn a magic log.",
+    "skill_requirements": [
+      {
+        "skill": "firemaking",
+        "level": 75
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Tinderbox",
+      "Magic logs"
+    ]
+  },
+  {
+    "task": "Burn a redwood log.",
+    "skill_requirements": [
+      {
+        "skill": "firemaking",
+        "level": 90
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Tinderbox",
+      "Redwood logs"
+    ]
+  },
+  {
+    "task": "Catch a tecu salamander. [ 1 ]",
+    "skill_requirements": [
+      {
+        "skill": "hunter",
+        "level": 79
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Net trap (item)"
+    ]
+  },
+  {
+    "task": "Complete a lap of the Rellekka rooftop agility course whilst sporting the finest amount of grace.",
+    "skill_requirements": [
+      {
+        "skill": "agility",
+        "level": 80
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Graceful outfit",
+      "Agility cape",
+      "Graceful cape"
+    ]
+  },
+  {
+    "task": "Mix an anti-venom potion.",
+    "skill_requirements": [
+      {
+        "skill": "herblore",
+        "level": 87
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Antidote++",
+      "Zulrah's scales"
+    ]
+  },
+  {
+    "task": "Mine a piece of runite ore whilst sporting the finest mining gear.",
+    "skill_requirements": [
+      {
+        "skill": "mining",
+        "level": 85
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Pickaxe",
+      "Prospector kit",
+      "Prospector kit (golden)",
+      "Varrock armour 4",
+      "Prospector jacket",
+      "Blast Mine"
+    ]
+  },
+  {
+    "task": "Steal a gem from the Ardougne market.",
+    "skill_requirements": [
+      {
+        "skill": "thieving",
+        "level": 75
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": []
+  },
+  {
+    "task": "Pickpocket an elf.",
+    "skill_requirements": [
+      {
+        "skill": "thieving",
+        "level": 85
+      }
+    ],
+    "other_requirements": "Started Mourning's End Part I",
+    "items_required": []
+  },
+  {
+    "task": "Bind a blood rune at the Blood Altar. Either blood altar may be used.",
+    "skill_requirements": [
+      {
+        "skill": "runecraft",
+        "level": 77
+      }
+    ],
+    "other_requirements": "Completion of Sins of the Father if not using Kourend's Blood Altar",
+    "items_required": [
+      "Dark essence fragments",
+      "Pure essence",
+      "Daeyalt essence"
+    ]
+  },
+  {
+    "task": "Mix a ranging mix potion.",
+    "skill_requirements": [
+      {
+        "skill": "herblore",
+        "level": 80
+      }
+    ],
+    "other_requirements": "Completion of the herblore section of the Barbarian Training miniquest",
+    "items_required": [
+      "Ranging potion (2)",
+      "Caviar"
+    ]
+  },
+  {
+    "task": "Fletch a rune dart.",
+    "skill_requirements": [
+      {
+        "skill": "fletching",
+        "level": 81
+      }
+    ],
+    "other_requirements": "Partial completion of The Tourist Trap . Ironmen may need other high requirements to obtain a Rune dart tip .",
+    "items_required": [
+      "Rune dart tip",
+      "Feather"
+    ]
+  },
+  {
+    "task": "Cremate a set of fiyr remains.",
+    "skill_requirements": [
+      {
+        "skill": "firemaking",
+        "level": 80
+      }
+    ],
+    "other_requirements": "Completion of Shades of Mort'ton",
+    "items_required": [
+      "Magic pyre logs",
+      "Redwood pyre logs",
+      "Tinderbox",
+      "Fiyr remains"
+    ]
+  },
+  {
+    "task": "Dissect a sacred eel.",
+    "skill_requirements": [
+      {
+        "skill": "fishing",
+        "level": 87
+      },
+      {
+        "skill": "cooking",
+        "level": 72
+      }
+    ],
+    "other_requirements": "Partial completion of Regicide",
+    "items_required": [
+      "Knife",
+      "Sacred eel"
+    ]
+  },
+  {
+    "task": "Kill a lizardman shaman.",
+    "skill_requirements": [],
+    "other_requirements": "None",
+    "items_required": []
+  },
+  {
+    "task": "Angle for an Anglerfish in your finest fishing gear.",
+    "skill_requirements": [
+      {
+        "skill": "fishing",
+        "level": 82
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Fishing rod",
+      "Sandworms",
+      "Angler's outfit",
+      "Spirit angler's outfit"
+    ]
+  },
+  {
+    "task": "Chop a redwood log whilst sporting the finest lumberjack gear.",
+    "skill_requirements": [
+      {
+        "skill": "woodcutting",
+        "level": 90
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Axe",
+      "Lumberjack outfit",
+      "Forestry outfit",
+      "Forestry kit",
+      "Forestry basket"
+    ]
+  },
+  {
+    "task": "Craft a light orb in the Dorgesh-Kaan bank.",
+    "skill_requirements": [
+      {
+        "skill": "crafting",
+        "level": 87
+      }
+    ],
+    "other_requirements": "Completion of Death to the Dorgeshuun",
+    "items_required": [
+      "Cave goblin wire",
+      "Empty light orb",
+      "Glassblowing pipe",
+      "Molten glass"
+    ]
+  },
+  {
+    "task": "Kill a reanimated abyssal.",
+    "skill_requirements": [
+      {
+        "skill": "magic",
+        "level": 90
+      },
+      {
+        "skill": "slayer",
+        "level": 85
+      }
+    ],
+    "other_requirements": "None",
+    "items_required": [
+      "Ensouled abyssal head",
+      "Soul rune",
+      "Blood rune",
+      "Nature rune"
+    ]
+  },
+  {
+    "task": "Kill a Fiyr shade inside Mort'tons shade catacombs.",
+    "skill_requirements": [
+      {
+        "skill": "firemaking",
+        "level": 65
+      }
+    ],
+    "other_requirements": "Completion of Shades of Mort'ton",
+    "items_required": [
+      "Shade key",
+      "Yew pyre logs",
+      "Asyn remains"
+    ]
+  }
+]

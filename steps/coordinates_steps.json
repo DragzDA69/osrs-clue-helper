@@ -1,0 +1,676 @@
+{
+  "medium": [
+    {
+      "coordinates": "00 degrees 05 minutes south, 01 degrees 13 minutes east",
+      "shorthand": "00.05S, 01.13E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_00.05S_01.13E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/00.05S_01.13E_map.png",
+      "notes": "West of the Tree Gnome Village, almost directly south of the fruit tree patch. On the east side of the river from the Observatory."
+    },
+    {
+      "coordinates": "00 degrees 13 minutes south, 13 degrees 58 minutes east",
+      "shorthand": "00.13S, 13.58E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_00.13S_13.58E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/00.13S_13.58E_map.png",
+      "notes": "On Karamja, west of the general store in the free-to-play section of the island, in the middle of the two small lakes. Close to Amulet of glory teleport."
+    },
+    {
+      "coordinates": "00 degrees 18 minutes south, 09 degrees 28 minutes east",
+      "shorthand": "00.18S, 09.28E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_00.18S_09.28E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/00.18S_09.28E_map.png",
+      "notes": "South-west of Brimhaven at the gold mine near the entrance to the Brimhaven Dungeon. Dig one space south of the gold rock in front of the dungeon door."
+    },
+    {
+      "coordinates": "00 degrees 20 minutes south, 23 degrees 15 minutes east",
+      "shorthand": "00.20S, 23.15E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_00.20S_23.15E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/00.20S_23.15E_map.png",
+      "notes": "South of the Water Altar ruins."
+    },
+    {
+      "coordinates": "00 degrees 30 minutes north, 24 degrees 16 minutes east",
+      "shorthand": "00.30N, 24.16E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_00.30N_24.16E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/00.30N_24.16E_map.png",
+      "notes": "North-east of the Zanaris shed entrance located in the Lumbridge Swamp."
+    },
+    {
+      "coordinates": "00 degrees 31 minutes south, 17 degrees 43 minutes east",
+      "shorthand": "00.31S, 17.43E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_00.31S_17.43E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/00.31S_17.43E_map.png",
+      "notes": "South of Port Sarim, just south of the ladder to the Asgarnian Ice Dungeon, on the edge of the cliff. Close to fairy ring AIQ."
+    },
+    {
+      "coordinates": "01 degrees 18 minutes south, 14 degrees 15 minutes east",
+      "shorthand": "01.18S, 14.15E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_01.18S_14.15E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/01.18S_14.15E_map.png",
+      "notes": "Across the water from Musa Point, on the western seaweed spawn next to the river. Tiadeche from the Tai Bwo Wannai Trio quest can be found to the east. Use fairy ring code DKP or the gnome glider transport to Karamja."
+    },
+    {
+      "coordinates": "01 degrees 26 minutes north, 08 degrees 01 minutes east",
+      "shorthand": "01.26N, 08.01E",
+      "requirements": "10",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_01.26N_08.01E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/01.26N_08.01E_map.png",
+      "notes": "In the centre of Moss Giant Island west of Brimhaven. The island can be found by swinging on the rope swings west of Brimhaven."
+    },
+    {
+      "coordinates": "01 degrees 33 minutes south, 24 degrees 24 minutes west",
+      "shorthand": "01.33S, 24.24W",
+      "requirements": "Completion of Children of the Sun",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_01.33S_24.24W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/01.33S_24.24W_map.png",
+      "notes": "East of the Civitas illa Fortis western bank, dig just south of the statue of Emperor Imafore."
+    },
+    {
+      "coordinates": "01 degrees 35 minutes south, 07 degrees 28 minutes east",
+      "shorthand": "01.35S, 07.28E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_01.35S_07.28E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/01.35S_07.28E_map.png",
+      "notes": "On the peninsula to Hazelmere's house, directly east of Yanille. Use fairy ring code CLS and run north. Dig between a boulder, a leafy tree, and a creeping plant."
+    },
+    {
+      "coordinates": "02 degrees 16 minutes north, 12 degrees 07 minutes east",
+      "shorthand": "02.16N, 12.07E",
+      "requirements": "Partial completion of Dragon Slayer I",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_02.16N_12.07E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/02.16N_12.07E_map.png",
+      "notes": "Southern coast of Crandor."
+    },
+    {
+      "coordinates": "02 degrees 43 minutes south, 33 degrees 26 minutes east",
+      "shorthand": "02.43S, 33.26E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_02.43S_33.26E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/02.43S_33.26E_map.png",
+      "notes": "Directly north of the teak tree south-east of the Ruins of Uzer. Reachable via fairy ring DLQ in Nardah by running north and then east following the map border."
+    },
+    {
+      "coordinates": "02 degrees 48 minutes north, 22 degrees 30 minutes east",
+      "shorthand": "02.48N, 22.30E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_02.48N_22.30E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/02.48N_22.30E_map.png",
+      "notes": ""
+    },
+    {
+      "coordinates": "04 degrees 00 minutes south, 12 degrees 46 minutes east",
+      "shorthand": "04.00S, 12.46E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_04.00S_12.46E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/04.00S_12.46E_map.png",
+      "notes": "In the centre of the Karamja Jungle mine, north of Shilo Village. Dig two spaces north-west of the mithril rocks. Use fairy ring code CKR and run north-east."
+    },
+    {
+      "coordinates": "04 degrees 13 minutes north, 12 degrees 45 minutes east",
+      "shorthand": "04.13N, 12.45E",
+      "requirements": "Partial completion of Dragon Slayer I",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_04.13N_12.45E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/04.13N_12.45E_map.png",
+      "notes": "North side of Crandor. King Scorpions can be aggressive to low levelled players."
+    },
+    {
+      "coordinates": "07 degrees 05 minutes north, 30 degrees 56 minutes east",
+      "shorthand": "07.05N, 30.56E",
+      "requirements": "Priest in Peril (to enter Canifis)",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_07.05N_30.56E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/07.05N_30.56E_map.png",
+      "notes": "In Mort Myre Swamp, north of the Nature Grotto. Next pond south of the two most western fishing spots. Dig west of a rotting swamp tree. Bring druid pouches for the ghasts. Fairy ring BKR is nearby."
+    },
+    {
+      "coordinates": "07 degrees 33 minutes north, 15 degrees 00 minutes east",
+      "shorthand": "07.33N, 15.00E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_07.33N_15.00E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/07.33N_15.00E_map.png",
+      "notes": "South-east of Taverley, on the peninsula where the Lady of the Lake wanders around. Dig north of the non-examinable bush on the western part of the peninsula."
+    },
+    {
+      "coordinates": "08 degrees 11 minutes south, 04 degrees 48 minutes east",
+      "shorthand": "08.11S, 04.48E",
+      "requirements": "Spade",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_08.11S_04.48E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/08.11S_04.48E_map.png",
+      "notes": "South-east edge of Feldip Hills, by the crimson swifts. South-east of fairy ring AKS."
+    },
+    {
+      "coordinates": "08 degrees 33 minutes north, 01 degrees 39 minutes west",
+      "shorthand": "08.33N, 01.39W",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_08.33N_01.39W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/08.33N_01.39W_map.png",
+      "notes": "At Tree Gnome Stronghold, in the south-western section there is a bridge and a pen containing terrorbirds. Open the gate in the east of the pen and dig at the river's eastern edge."
+    },
+    {
+      "coordinates": "12 degrees 28 minutes north, 34 degrees 37 minutes east",
+      "shorthand": "12.28N, 34.37E",
+      "requirements": "Priest in Peril",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_12.28N_34.37E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/12.28N_34.37E_map.png",
+      "notes": "In the castle grounds of Fenkenstrain's Castle in Morytania. Dig two steps north of the northernmost door."
+    },
+    {
+      "coordinates": "12 degrees 39 minutes north, 30 degrees 07 minutes west",
+      "shorthand": "12.39N, 30.07W",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_12.39N_30.07W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/12.39N_30.07W_map.png",
+      "notes": "Dig in the graveyard just south of the History and Hearsay teleport location found in Kharedst's memoirs or the Book of the Dead."
+    },
+    {
+      "coordinates": "14 degrees 54 minutes north, 09 degrees 13 minutes east",
+      "shorthand": "14.54N, 09.13E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_14.54N_09.13E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/14.54N_09.13E_map.png",
+      "notes": "Two paces west of the Swaying tree, located east of Rellekka. Easily reached using fairy ring code AJR."
+    },
+    {
+      "coordinates": "15 degrees 22 minutes north, 07 degrees 31 minutes east",
+      "shorthand": "15.22N, 07.31E",
+      "requirements": "None",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_15.22N_07.31E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/15.22N_07.31E_map.png",
+      "notes": "In Pontak's garden in south-eastern Rellekka, between the cabbages and the potatoes. Easily reached by teleporting with the lyre or Fremennik sea boots."
+    },
+    {
+      "coordinates": "17 degrees 39 minutes north, 37 degrees 16 minutes west",
+      "shorthand": "17.39N, 37.16W",
+      "requirements": "45 Farming",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_17.39N_37.16W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/17.39N_37.16W_map.png",
+      "notes": "Inside the Farming Guild, close to the entrance. Dig next to the western patch of marigolds."
+    },
+    {
+      "coordinates": "22 degrees 07 minutes south, 23 degrees 13 minutes east",
+      "shorthand": "22.07S, 23.13E",
+      "requirements": "Partial completion of the Troubled Tortugans quest",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_22.07S_23.13E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/22.07S_23.13E_map.png",
+      "notes": "At the centre of the Great Conch, just north-east of fairy ring code CJQ."
+    },
+    {
+      "coordinates": "22 degrees 30 minutes north, 03 degrees 01 minutes east",
+      "shorthand": "22.30N, 03.01E",
+      "requirements": "Completion of the Fremennik Trials quest",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_22.30N_03.01E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/22.30N_03.01E_map.png",
+      "notes": "At the end of the path leading to the mining area on Miscellania. Accessible via fairy ring code CIP or Ring of wealth teleport after Throne of Miscellania."
+    },
+    {
+      "coordinates": "23 degrees 05 minutes north, 41 degrees 22 minutes east",
+      "shorthand": "23.05N, 41.22E",
+      "requirements": "Completion of Bone Voyage",
+      "fight": false,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_23.05N_41.22E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/23.05N_41.22E_map.png",
+      "notes": "On the small island reachable by a small boat at the north-east end of the Mushroom Forest, or by the zip line behind the Magic Mushtree at the House on the Hill (requires 74 Agility)."
+    }
+  ],
+  "hard": [
+    {
+      "coordinates": "00 degrees 00 minutes north, 07 degrees 13 minutes west",
+      "shorthand": "00.00N, 07.13W",
+      "requirements": "Regicide",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_00.00N_07.13W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/00.00N_07.13W_map.png",
+      "notes": "In Tirannwn, dig by the western spawn point of the roving elves south-east of the catapult, near Tyras Camp. Watch out for the stick trap."
+    },
+    {
+      "coordinates": "04 degrees 03 minutes south, 03 degrees 11 minutes east",
+      "shorthand": "04.03S, 03.11E",
+      "requirements": "Partial completion of Watchtower; 20 coins if Watchtower has not been completed or if you used the bridge to cross back (unless you have 71 Agility)",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_04.03S_03.11E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/04.03S_03.11E_map.png",
+      "notes": "In Gu'Tanoth. After crossing the fourth bridge, stand near the tree and dig. A 20-coin payment may be needed to cross the bridge."
+    },
+    {
+      "coordinates": "10 degrees 03 minutes north, 32 degrees 13 minutes west",
+      "shorthand": "10.03N, 32.13W",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_10.03N_32.13W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/10.03N_32.13W_map.png",
+      "notes": "At the southern end of Shayziens' Wall."
+    },
+    {
+      "coordinates": "12 degrees 05 minutes south, 38 degrees 58 minutes west",
+      "shorthand": "12.05S, 38.58W",
+      "requirements": "58",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_12.05S_38.58W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/12.05S_38.58W_map.png",
+      "notes": "On Laguna Aurorae, south-west of the spirit tree and south of the Kurask Lair."
+    },
+    {
+      "coordinates": "13 degrees 46 minutes north, 21 degrees 01 minutes east",
+      "shorthand": "13.46N, 21.01E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_13.46N_21.01E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/13.46N_21.01E_map.png",
+      "notes": "North of the Edgeville level 11 Wilderness and south-west of Ferox Enclave, near the horseshoe-shaped mushroom patch."
+    },
+    {
+      "coordinates": "22 degrees 35 minutes north, 19 degrees 18 minutes east",
+      "shorthand": "22.35N, 19.18E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_22.35N_19.18E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/22.35N_19.18E_map.png",
+      "notes": "In the Wilderness near the two runite rocks located north of the Lava Maze."
+    },
+    {
+      "coordinates": "22 degrees 45 minutes north, 26 degrees 33 minutes east",
+      "shorthand": "22.45N, 26.33E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_22.45N_26.33E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/22.45N_26.33E_map.png",
+      "notes": "In the Demonic Ruins in level 44 Wilderness. Dig on top of the north-east icosagram, immediately north-west of one of the burnt bones spawns."
+    },
+    {
+      "coordinates": "23 degrees 03 minutes north, 41 degrees 24 minutes east",
+      "shorthand": "23.03N, 41.24E",
+      "requirements": "Completion of Bone Voyage",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_23.03N_41.24E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/23.03N_41.24E_map.png",
+      "notes": "On the small island reachable by a small boat at the north-east end of the Mushroom Forest, or by the zip line behind the Magic Mushtree at the House on the Hill (requires 74 Agility)."
+    },
+    {
+      "coordinates": "23 degrees 03 minutes north, 02 degrees 01 minutes east",
+      "shorthand": "23.03N, 02.01E",
+      "requirements": "Partial completion of Fairytale II - Cure a Queen for access to fairy rings",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_23.03N_02.01E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/23.03N_02.01E_map.png",
+      "notes": "Small island located north of Miscellania. Only reachable via fairy ring AJS."
+    }
+  ],
+  "elite": [
+    {
+      "coordinates": "00 degrees 18 minutes south, 02 degrees 35 minutes west",
+      "shorthand": "00.18S, 02.35W",
+      "requirements": "Started Mourning's End Part I",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_00.18S_02.35W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/00.18S_02.35W_map.png",
+      "notes": "Flax field south of the Lletya bank. The image has the north compass facing east to provide a proper orientation."
+    },
+    {
+      "coordinates": "02 degrees 35 minutes south, 11 degrees 52 minutes east",
+      "shorthand": "02.35S, 11.52E",
+      "requirements": "Jungle Potion quest and 100 trading sticks are required to enter",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_02.35S_11.52E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/02.35S_11.52E_map.png",
+      "notes": "Inside the Hardwood Grove at Tai Bwo Wannai. You will need 100 trading sticks unless you have completed the Karamja elite diary."
+    },
+    {
+      "coordinates": "02 degrees 37 minutes north, 27 degrees 09 minutes west",
+      "shorthand": "02.37N, 27.09W",
+      "requirements": "Children of the Sun is required to access the Proudspire",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_02.37N_27.09W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/02.37N_27.09W_map.png",
+      "notes": "At the summit of the Proudspire. Fly to Quetzacalli Gorge via the Quetzal Transport System, then run east to the base of the mountain."
+    },
+    {
+      "coordinates": "05 degrees 07 minutes south, 13 degrees 26 minutes east",
+      "shorthand": "05.07S, 13.26E",
+      "requirements": "Completion of the Shilo Village quest",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_05.07S_13.26E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/05.07S_13.26E_map.png",
+      "notes": "North-east Shilo Village, dig in the centre of the bamboo pillars."
+    },
+    {
+      "coordinates": "05 degrees 18 minutes north, 06 degrees 48 minutes west",
+      "shorthand": "05.18N, 06.48W",
+      "requirements": "Completion of the Song of the Elves quest",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_05.18N_06.48W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/05.18N_06.48W_map.png",
+      "notes": "In Prifddinas, just west of the Tower of Voices."
+    },
+    {
+      "coordinates": "05 degrees 24 minutes south, 26 degrees 56 minutes east",
+      "shorthand": "05.24S, 26.56E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_05.24S_26.56E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/05.24S_26.56E_map.png",
+      "notes": "On top of a cliff to the west of Pollnivneach. A level 83 Agility shortcut near Ali the Hag's hut provides faster access."
+    },
+    {
+      "coordinates": "05 degrees 39 minutes south, 02 degrees 13 minutes east",
+      "shorthand": "05.39S, 02.13E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_05.39S_02.13E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/05.39S_02.13E_map.png",
+      "notes": "Just south of Gu'Tanoth, west of Gnormadium Avlafrim's gnome glider."
+    },
+    {
+      "coordinates": "06 degrees 28 minutes south, 03 degrees 48 minutes west",
+      "shorthand": "06.28S, 03.48W",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_06.28S_03.48W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/06.28S_03.48W_map.png",
+      "notes": "On the north-eastern corner of the Isle of Souls. Fairy ring code BJP is nearby."
+    },
+    {
+      "coordinates": "06 degrees 35 minutes north, 09 degrees 07 minutes east",
+      "shorthand": "06.35N, 09.07E",
+      "requirements": "Started Legends' Quest",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_06.35N_09.07E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/06.35N_09.07E_map.png",
+      "notes": "Outside the Legends' Guild, north of the fountain."
+    },
+    {
+      "coordinates": "08 degrees 15 minutes north, 35 degrees 24 minutes east",
+      "shorthand": "08.15N, 35.24E",
+      "requirements": "Priest in Peril",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_08.15N_35.24E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/08.15N_35.24E_map.png",
+      "notes": "North of Dessous's tomb from Desert Treasure I."
+    },
+    {
+      "coordinates": "08 degrees 30 minutes south, 10 degrees 48 minutes west",
+      "shorthand": "08.30S, 10.48W",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_08.30S_10.48W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/08.30S_10.48W_map.png",
+      "notes": "On the western end of the Isle of Souls by the fire remains."
+    },
+    {
+      "coordinates": "09 degrees 46 minutes south, 43 degrees 22 minutes east",
+      "shorthand": "09.46S, 43.22E",
+      "requirements": "Started The Great Brain Robbery",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_09.46S_43.22E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/09.46S_43.22E_map.png",
+      "notes": ""
+    },
+    {
+      "coordinates": "10 degrees 54 minutes north, 20 degrees 50 minutes west",
+      "shorthand": "10.54N, 20.50W",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_10.54N_20.50W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/10.54N_20.50W_map.png",
+      "notes": "One step north of the bronze pickaxe spawn found in the small ruins north of the Hosidius mine."
+    },
+    {
+      "coordinates": "12 degrees 31 minutes north, 43 degrees 11 minutes east",
+      "shorthand": "12.31N, 43.11E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_12.31N_43.11E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/12.31N_43.11E_map.png",
+      "notes": "Dig south-east of the evergreen tree on the north-eastern portion of Dragontooth Island. Requires a ghostspeak amulet and ecto-tokens, or a one-time payment to the Ghost captain."
+    },
+    {
+      "coordinates": "12 degrees 35 minutes north, 36 degrees 20 minutes east",
+      "shorthand": "12.35N, 36.20E",
+      "requirements": "25",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_12.35N_36.20E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/12.35N_36.20E_map.png",
+      "notes": "Dig on the rocks, north of the wrecked ship, outside of Port Phasmatys. Climb the ladder, cross the gangplank, and jump on the rocks."
+    },
+    {
+      "coordinates": "13 degrees 45 minutes south, 15 degrees 30 minutes east",
+      "shorthand": "13.45S, 15.30E",
+      "requirements": "Partial completion of Monkey Madness I",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_13.45S_15.30E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/13.45S_15.30E_map.png",
+      "notes": "Eastern shore of Crash Island, visited during Monkey Madness I. There are poisonous scorpions; bring anti-poison."
+    },
+    {
+      "coordinates": "14 degrees 13 minutes south, 27 degrees 26 minutes east",
+      "shorthand": "14.13S, 27.26E",
+      "requirements": "Partial completion of Beneath Cursed Sands",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_14.13S_27.26E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/14.13S_27.26E_map.png",
+      "notes": "Dig in the mining site at the south-west part of the necropolis. Can be quickly accessed with level 62 Agility via fairy ring code AKP."
+    },
+    {
+      "coordinates": "14 degrees 15 minutes south, 08 degrees 01 minutes east",
+      "shorthand": "14.15S, 08.01E",
+      "requirements": "Partial completion of Monkey Madness I",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_14.15S_08.01E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/14.15S_08.01E_map.png",
+      "notes": "Dig on top of the starfish on the south-westernmost shore of Ape Atoll."
+    },
+    {
+      "coordinates": "16 degrees 09 minutes north, 10 degrees 33 minutes east",
+      "shorthand": "16.09N, 10.33E",
+      "requirements": "A rope (if Mountain Daughter not completed)",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_16.09N_10.33E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/16.09N_10.33E_map.png",
+      "notes": "By the lake north of the Mountain Camp in the Fremennik Province. Fairy ring AJR is nearby."
+    },
+    {
+      "coordinates": "17 degrees 58 minutes north, 19 degrees 05 minutes east",
+      "shorthand": "17.58N, 19.05E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_17.58N_19.05E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/17.58N_19.05E_map.png",
+      "notes": "East of the Wilderness Obelisk in level 28 Wilderness."
+    },
+    {
+      "coordinates": "18 degrees 05 minutes north, 12 degrees 05 minutes east",
+      "shorthand": "18.05N, 12.05E",
+      "requirements": "Access to Trollheim; requires quests",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_18.05N_12.05E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/18.05N_12.05E_map.png",
+      "notes": "West of the entrance to the Ice Path, where the Troll child resides."
+    },
+    {
+      "coordinates": "19 degrees 56 minutes north, 02 degrees 31 minutes west",
+      "shorthand": "19.56N, 02.31W",
+      "requirements": "Partial completion of The Fremennik Isles",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_19.56N_02.31W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/19.56N_02.31W_map.png",
+      "notes": "At the very south-eastern part of Neitiznot. Dig 4 spaces west of the ladder."
+    },
+    {
+      "coordinates": "21 degrees 03 minutes north, 24 degrees 13 minutes east",
+      "shorthand": "21.03N, 24.13E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_21.03N_24.13E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/21.03N_24.13E_map.png",
+      "notes": "Level 40 Wilderness, in the Lava Dragon Isle. An anti-dragon shield or antifire potion is recommended."
+    },
+    {
+      "coordinates": "22 degrees 54 minutes north, 29 degrees 01 minutes east",
+      "shorthand": "22.54N, 29.01E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_22.54N_29.01E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/22.54N_29.01E_map.png",
+      "notes": "At the Fountain of Rune in the north-eastern Wilderness, in the small C-shaped wall."
+    },
+    {
+      "coordinates": "23 degrees 48 minutes north, 11 degrees 43 minutes west",
+      "shorthand": "23.48N, 11.43W",
+      "requirements": "Started Lunar Diplomacy to access Lunar Isle",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_23.48N_11.43W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/23.48N_11.43W_map.png",
+      "notes": "Outside the western wall on Lunar Isle."
+    },
+    {
+      "coordinates": "24 degrees 07 minutes north, 23 degrees 22 minutes east",
+      "shorthand": "24.07N, 23.22E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_24.07N_23.22E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/24.07N_23.22E_map.png",
+      "notes": "Inside the Resource Area (3 steps north of the fire). Requires an entry fee, reduced by Wilderness Diary tiers."
+    },
+    {
+      "coordinates": "24 degrees 15 minutes north, 13 degrees 30 minutes east",
+      "shorthand": "24.15N, 13.30E",
+      "requirements": "Partial completion of Making Friends with My Arm",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_24.15N_13.30E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/24.15N_13.30E_map.png",
+      "notes": "Inside the largest building in Weiss. Players must complete the quest up to the point where they speak to Mother."
+    },
+    {
+      "coordinates": "24 degrees 20 minutes north, 18 degrees 50 minutes east",
+      "shorthand": "24.20N, 18.50E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_24.20N_18.50E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/24.20N_18.50E_map.png",
+      "notes": "South of the Pirates' Hideout in level 54 Wilderness."
+    },
+    {
+      "coordinates": "25 degrees 03 minutes north, 29 degrees 22 minutes east",
+      "shorthand": "25.03N, 29.22E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_25.03N_29.22E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/25.03N_29.22E_map.png",
+      "notes": "On the peninsula in the north-easternmost corner of the Wilderness, north of the Blighted Volcano."
+    },
+    {
+      "coordinates": "25 degrees 48 minutes north, 35 degrees 00 minutes east",
+      "shorthand": "25.48N, 35.00E",
+      "requirements": "Partial completion of Dragon Slayer II",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_25.48N_35.00E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/25.48N_35.00E_map.png",
+      "notes": "Take the rowboat to Lithkren. Walk west on the island and dig east next to the skroom by the bones."
+    },
+    {
+      "coordinates": "26 degrees 43 minutes north, 01 degrees 22 minutes east",
+      "shorthand": "26.43N, 01.22E",
+      "requirements": "Partial completion of The Fremennik Exiles",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_26.43N_01.22E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/26.43N_01.22E_map.png",
+      "notes": "North-east corner of the Island of Stone."
+    }
+  ],
+  "master": [
+    {
+      "coordinates": "01 degrees 30 minutes north, 08 degrees 11 minutes west",
+      "shorthand": "01.30N, 08.11W",
+      "requirements": "Regicide",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_01.30N_08.11W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/01.30N_08.11W_map.png",
+      "notes": "In the hunter area directly south of the Iorwerth Camp, past a stick trap, dig by the north-east edge of the pond."
+    },
+    {
+      "coordinates": "05 degrees 13 minutes north, 04 degrees 16 minutes west",
+      "shorthand": "05.13N, 04.16W",
+      "requirements": "Partial completion of Regicide",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_05.13N_04.16W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/05.13N_04.16W_map.png",
+      "notes": "East of the eastern entrance to Prifddinas. Do not dig one tile east, as that is multi-combat and spawns Ancient Wizards instead."
+    },
+    {
+      "coordinates": "07 degrees 37 minutes north, 35 degrees 18 minutes east",
+      "shorthand": "07.37N, 35.18E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_07.37N_35.18E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/07.37N_35.18E_map.png",
+      "notes": "The graveyard where players fight Dessous during Desert Treasure I. Fairy ring BKR is west of the graveyard."
+    },
+    {
+      "coordinates": "08 degrees 01 minutes north, 20 degrees 58 minutes west",
+      "shorthand": "08.01N, 20.58W",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_08.01N_20.58W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/08.01N_20.58W_map.png",
+      "notes": "On Crabclaw Isle. Players must pay Sandicrahb 10,000 coins to reach the island; the fee is reduced by the Kourend & Kebos Diary."
+    },
+    {
+      "coordinates": "08 degrees 11 minutes north, 12 degrees 30 minutes east",
+      "shorthand": "08.11N, 12.30E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_08.11N_12.30E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/08.11N_12.30E_map.png",
+      "notes": "Next to the ladder on the Water Obelisk Island."
+    },
+    {
+      "coordinates": "19 degrees 43 minutes north, 23 degrees 11 minutes west",
+      "shorthand": "19.43N, 23.11W",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_19.43N_23.11W.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/19.43N_23.11W_map.png",
+      "notes": "The coordinate is located in the crypt of the Arceuus church. Climb up the church stairs, then down the stairs that follow."
+    },
+    {
+      "coordinates": "20 degrees 35 minutes north, 15 degrees 58 minutes east",
+      "shorthand": "20.35N, 15.58E",
+      "requirements": "None",
+      "fight": true,
+      "image": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/Coordinate_clue_20.35N_15.58E.png",
+      "map": "https://oldschool.runescape.wiki/wiki/Special:Redirect/file/20.35N_15.58E_map.png",
+      "notes": "North-west of The Forgotten Cemetery, at level 38 Wilderness, inside the Chaos Temple."
+    }
+  ]
+}

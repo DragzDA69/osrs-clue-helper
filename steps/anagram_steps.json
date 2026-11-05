@@ -1,0 +1,527 @@
+{
+  "beginner": [
+    {
+      "anagram": "AN EARL",
+      "solution": "Ranael",
+      "location": "Al Kharid skirt shop"
+    },
+    {
+      "anagram": "CHAR GAME DISORDER",
+      "solution": "Archmage Sedridor",
+      "location": "Wizards' Tower basement"
+    },
+    {
+      "anagram": "CARPET AHOY",
+      "solution": "Apothecary",
+      "location": "South-west Varrock"
+    },
+    {
+      "anagram": "I CORD",
+      "solution": "Doric",
+      "location": "North of Falador"
+    },
+    {
+      "anagram": "IN BAR",
+      "solution": "Brian",
+      "location": "Port Sarim battleaxe shop"
+    },
+    {
+      "anagram": "RAIN COVE",
+      "solution": "Veronica",
+      "location": "Outside Draynor Manor"
+    },
+    {
+      "anagram": "RUG DETER",
+      "solution": "Gertrude",
+      "location": "West of Varrock, south of the Cooks' Guild"
+    },
+    {
+      "anagram": "SIR SHARE RED",
+      "solution": "Hairdresser",
+      "location": "Western Falador"
+    },
+    {
+      "anagram": "TAUNT ROOF",
+      "solution": "Fortunato",
+      "location": "Draynor Village Market"
+    }
+  ],
+  "medium": [
+    {
+      "anagram": "A BAKER",
+      "solution": "Baraek",
+      "location": "Varrock Square (fur trader)"
+    },
+    {
+      "anagram": "A BAS",
+      "solution": "Saba",
+      "location": "Found in the cave on the path towards the Death Plateau west of Burthorpe."
+    },
+    {
+      "anagram": "A BASIC ANTI POT",
+      "solution": "Captain Tobias",
+      "location": "Port Sarim"
+    },
+    {
+      "anagram": "AHA JAR",
+      "solution": "Jaraah",
+      "location": "The hospital of the Emir's Arena."
+    },
+    {
+      "anagram": "A HEART",
+      "solution": "Aretha",
+      "location": "Soul Altar"
+    },
+    {
+      "anagram": "ARC O LINE",
+      "solution": "Caroline",
+      "location": "North Witchaven next to the row boat. After the Sea Slug quest, she is found wandering the coast."
+    },
+    {
+      "anagram": "AREA CHEF TREK",
+      "solution": "Father Aereck",
+      "location": "Found in the church in Lumbridge. Note: If players failed to save Jarvis during the 2017 Halloween event, the answer is '20' instead of '19'."
+    },
+    {
+      "anagram": "ARE COL",
+      "solution": "Oracle",
+      "location": "The peak of Ice Mountain west of Edgeville."
+    },
+    {
+      "anagram": "ARMCHAIR THE PELT",
+      "solution": "Charlie the Tramp",
+      "location": "Next to the south entrance of Varrock."
+    },
+    {
+      "anagram": "BAIL TRIMS",
+      "solution": "Brimstail",
+      "location": "In the cave west of the Stronghold Slayer Cave entrance in the Tree Gnome Stronghold."
+    },
+    {
+      "anagram": "CALAMARI MADE MUD",
+      "solution": "Madame Caldarium",
+      "location": "Next to a spa in the Corsair Cove."
+    },
+    {
+      "anagram": "CLASH ION",
+      "solution": "Nicholas",
+      "location": "Most north-eastern point of Port Piscarilius, north of the fishing shop."
+    },
+    {
+      "anagram": "CUTE HI",
+      "solution": "Teicuh",
+      "location": "Rune Shop in Tal Teklan."
+    },
+    {
+      "anagram": "DT RUN B",
+      "solution": "Brundt the Chieftain",
+      "location": "Rellekka, inside the main hall."
+    },
+    {
+      "anagram": "EEK ZERO OP",
+      "solution": "Zoo keeper",
+      "location": "Ardougne Zoo. Note: If the player has completed Eagles' Peak, the answer is '51' instead of '50'."
+    },
+    {
+      "anagram": "EL OW",
+      "solution": "Lowe",
+      "location": "Varrock archery store"
+    },
+    {
+      "anagram": "GOBLETS ODD TOES",
+      "solution": "Otto Godblessed",
+      "location": "South of the Barbarian Outpost, in Otto's Grotto."
+    },
+    {
+      "anagram": "GOBLIN KERN",
+      "solution": "King Bolren",
+      "location": "Tree Gnome Village, next to the spirit tree."
+    },
+    {
+      "anagram": "GOT A BOY",
+      "solution": "Gabooty",
+      "location": "Centre of Tai Bwo Wannai."
+    },
+    {
+      "anagram": "HALT US",
+      "solution": "Luthas",
+      "location": "The owner of the banana plantation on Musa Point (Karamja)."
+    },
+    {
+      "anagram": "HEORIC",
+      "solution": "Eohric",
+      "location": "Burthorpe Castle, top floor."
+    },
+    {
+      "anagram": "HICK JET",
+      "solution": "Jethick",
+      "location": "Town square of West Ardougne."
+    },
+    {
+      "anagram": "HIS PHOR",
+      "solution": "Horphis",
+      "location": "Arceuus Library"
+    },
+    {
+      "anagram": "I AM SIR",
+      "solution": "Marisi",
+      "location": "Marisi is a farmer found in the allotment patch located within Hosidius."
+    },
+    {
+      "anagram": "ICY FE",
+      "solution": "Fycie",
+      "location": "Rantz's cave, south-east of Gu'Tanoth and far eastern portion of Feldip Hills (near the coast, north-east of gnome glider and AKS (Feldip Hills: Jungle Hunter area))."
+    },
+    {
+      "anagram": "I DOOM ICON INN",
+      "solution": "Dominic Onion",
+      "location": "Nightmare Zone"
+    },
+    {
+      "anagram": "I EVEN",
+      "solution": "Nieve",
+      "location": "The Slayer master in Gnome Stronghold."
+    },
+    {
+      "anagram": "KAY SIR",
+      "solution": "Sir Kay",
+      "location": "The courtyard in Camelot Castle."
+    },
+    {
+      "anagram": "LAME T",
+      "solution": "Metla",
+      "location": "Stonecutter Outpost in the Avium Savannah."
+    },
+    {
+      "anagram": "LARK IN DOG",
+      "solution": "King Roald",
+      "location": "Ground floor of Varrock Palace."
+    },
+    {
+      "anagram": "LEAKEY",
+      "solution": "Kaylee",
+      "location": "Rising Sun Inn in Falador."
+    },
+    {
+      "anagram": "LOW LAG",
+      "solution": "Gallow",
+      "location": "Vinery in Hosidius."
+    },
+    {
+      "anagram": "ME IF",
+      "solution": "Femi",
+      "location": "Just outside the gates of Tree Gnome Stronghold."
+    },
+    {
+      "anagram": "NOD MED",
+      "solution": "Edmond",
+      "location": "Behind the most north-western house in East Ardougne."
+    },
+    {
+      "anagram": "NOT RAG",
+      "solution": "Elder Torgan",
+      "location": "To the north-west of the market in the Summer Shore, in the house with the cooking range symbol."
+    },
+    {
+      "anagram": "OK CO",
+      "solution": "Cook",
+      "location": "Ground floor of Lumbridge Castle."
+    },
+    {
+      "anagram": "PACINNG A TAIE",
+      "solution": "Captain Ginea",
+      "location": "East of the War Tent in the Shayzien Encampment."
+    },
+    {
+      "anagram": "PEAK REFLEX",
+      "solution": "Flax keeper",
+      "location": "Flax field south of Seers' Village."
+    },
+    {
+      "anagram": "PEATY PERT",
+      "solution": "Party Pete",
+      "location": "Falador Party Room"
+    },
+    {
+      "anagram": "QUE SIR",
+      "solution": "Squire",
+      "location": "Falador Castle Courtyard"
+    },
+    {
+      "anagram": "R AK MI",
+      "solution": "Karim",
+      "location": "Al Kharid kebab shop just south of the furnace."
+    },
+    {
+      "anagram": "RATAI",
+      "solution": "Taria",
+      "location": "Rimmington bush patch"
+    },
+    {
+      "anagram": "R SLICER",
+      "solution": "Clerris",
+      "location": "Dense essence mine"
+    },
+    {
+      "anagram": "SAND NUT",
+      "solution": "Dunstan",
+      "location": "Anvil in north-eastern Burthorpe."
+    },
+    {
+      "anagram": "TAMED ROCKS",
+      "solution": "Dockmaster",
+      "location": "Port Piscarilius, building north-east of the general store."
+    },
+    {
+      "anagram": "THICKNO",
+      "solution": "Hickton",
+      "location": "Hickton's Archery Emporium in Catherby. Second house east of the bank."
+    },
+    {
+      "anagram": "UESNKRL NRIEDDO",
+      "solution": "Drunken soldier",
+      "location": "The Cloak and Stagger tavern in Shayzien."
+    },
+    {
+      "anagram": "VESTE",
+      "solution": "Steve",
+      "location": "By the entrance to the Stronghold Slayer Cave."
+    }
+  ],
+  "hard": [
+    {
+      "anagram": "BAKER CLIMB",
+      "solution": "Brambickle",
+      "location": "Located on Trollweiss Mountain."
+    },
+    {
+      "anagram": "BLUE GRIM GUIDED",
+      "solution": "Lumbridge Guide",
+      "location": "Just outside of Lumbridge Castle."
+    },
+    {
+      "anagram": "BY LOOK",
+      "solution": "Bolkoy",
+      "location": "In the Tree Gnome Village general store."
+    },
+    {
+      "anagram": "C ON GAME HOC",
+      "solution": "Gnome Coach",
+      "location": "Walking around outside the Gnome Ball course, west of the Grand Tree."
+    },
+    {
+      "anagram": "COPPER ORE CRYPTS",
+      "solution": "Prospector Percy",
+      "location": "Motherlode Mine, a pickaxe is needed to reach him."
+    },
+    {
+      "anagram": "DARN DRAKE",
+      "solution": "Daer Krand",
+      "location": "Upstairs in the eastern wing of the Sisterhood Sanctuary, just north of the The Nightmare's arena."
+    },
+    {
+      "anagram": "DEKAGRAM",
+      "solution": "Dark mage",
+      "location": "Centre of the inner ring of the Abyss. Astral Contact does not work."
+    },
+    {
+      "anagram": "DO SAY MORE",
+      "solution": "Doomsayer",
+      "location": "East of Lumbridge Castle, near the Lumbridge Guide."
+    },
+    {
+      "anagram": "DRAGONS LAMENT",
+      "solution": "Strange Old Man",
+      "location": "Gravedigger at the Barrows."
+    },
+    {
+      "anagram": "DR WARDEN FUNK",
+      "solution": "Drunken Dwarf",
+      "location": "In Keldagrim, east side in the house with broken glass."
+    },
+    {
+      "anagram": "MOTHERBOARD",
+      "solution": "Brother Omad",
+      "location": "Monastery south of Ardougne."
+    },
+    {
+      "anagram": "MY MANGLE LAL",
+      "solution": "Lammy Langle",
+      "location": "Hosidius spirit tree patch"
+    },
+    {
+      "anagram": "O BIRDZ A ZANY EN PC",
+      "solution": "Cap'n Izzy no Beard",
+      "location": "Entrance of the Brimhaven Agility Arena."
+    },
+    {
+      "anagram": "QUIT HORRIBLE TYRANT",
+      "solution": "Brother Tranquility",
+      "location": "Mos Le'Harmless or Harmony Island"
+    },
+    {
+      "anagram": "RAT MAT WITHIN",
+      "solution": "Martin Thwait",
+      "location": "Rogues' Den"
+    },
+    {
+      "anagram": "SLIDE WOMAN",
+      "solution": "Wise Old Man",
+      "location": "Draynor Village"
+    },
+    {
+      "anagram": "VEIL VEDA",
+      "solution": "Evil Dave",
+      "location": "Down the trapdoor in the house directly west of Edgeville bank, where the evil rats are located for the Recipe for Disaster quest. (Requires completion of Shadow of the Storm quest to open the trapdoor.) (On Examine: A clue suggested by Marfn.)"
+    },
+    {
+      "anagram": "WOO AN EGG KIWI",
+      "solution": "King Awowogei",
+      "location": "Must have at least partially completed Monkey Madness I. Located in the building south of the Ape Atoll Teleport. Remember to bring a Karamjan monkey greegree and an M'speak amulet, unless the player has competed Monkey Madness II. Talk to the Elder Guard to gain entrance."
+    }
+  ],
+  "elite": [
+    {
+      "anagram": "AT HERG",
+      "solution": "Regath",
+      "location": "South-eastern corner of Arceuus in the General Store."
+    },
+    {
+      "anagram": "CAREER IN MOON",
+      "solution": "Oneiromancer",
+      "location": "Astral Altar on Lunar Isle."
+    },
+    {
+      "anagram": "Cirr Jad",
+      "solution": "Jardric",
+      "location": "Fossil Island museum camp."
+    },
+    {
+      "anagram": "COOL NERD",
+      "solution": "Old Crone",
+      "location": "East of the Slayer Tower."
+    },
+    {
+      "anagram": "DR HITMAN",
+      "solution": "Mandrith",
+      "location": "Outside the Wilderness Resource Area."
+    },
+    {
+      "anagram": "LADDER MEMO GUV",
+      "solution": "Guard Vemmeldo",
+      "location": "Bank east of the Stronghold Slayer Cave."
+    },
+    {
+      "anagram": "MACHETE CLAM",
+      "solution": "Cam the Camel",
+      "location": "Just outside the gates of the Emir's Arena, Camulet not required."
+    },
+    {
+      "anagram": "MAJORS LAVA BADS AIR",
+      "solution": "Ambassador Alvijar",
+      "location": "North-east Dorgesh-Kaan, middle floor, just south of the house with the quest symbol. (You must complete Another Slice of H.A.M. before attempting)."
+    },
+    {
+      "anagram": "NO OWNER",
+      "solution": "Oronwen",
+      "location": "Lletya Seamstress shop in Lletya."
+    },
+    {
+      "anagram": "OUR OWN NEEDS",
+      "solution": "Nurse Wooned",
+      "location": "Infirmary in the Shayzien Encampment."
+    },
+    {
+      "anagram": "SNAKES SO I SAIL",
+      "solution": "Lisse Isaakson",
+      "location": "Neitiznot"
+    },
+    {
+      "anagram": "UNLEASH NIGHT MIST",
+      "solution": "Sigli the Huntsman",
+      "location": "Rellekka"
+    }
+  ],
+  "master": [
+    {
+      "anagram": "A Elf Knows",
+      "solution": "Snowflake",
+      "location": "Weiss"
+    },
+    {
+      "anagram": "Brucie Catnap",
+      "solution": "Captain Bruce",
+      "location": "Shayzien"
+    },
+    {
+      "anagram": "Car If Ices",
+      "solution": "Sacrifice",
+      "location": "Zul-Andra, on the dock near Priestess Zul-Gwenwynig."
+    },
+    {
+      "anagram": "Ded War",
+      "solution": "Edward",
+      "location": "Inside Rogues' Castle"
+    },
+    {
+      "anagram": "Dim Tharn",
+      "solution": "Mandrith",
+      "location": "Outside the Wilderness Resource Area."
+    },
+    {
+      "anagram": "Duo Plug",
+      "solution": "Dugopul",
+      "location": "Graveyard on Ape Atoll, south of Awowogei's throne room."
+    },
+    {
+      "anagram": "Forlun",
+      "solution": "Runolf",
+      "location": "Miscellania and Etceteria Dungeon (Requires partial completion of Royal Trouble.)"
+    },
+    {
+      "anagram": "Im N Zezim",
+      "solution": "Immenizz",
+      "location": "The impling inside Puro-Puro."
+    },
+    {
+      "anagram": "Mal in Tau",
+      "solution": "Luminata",
+      "location": "East of the Burgh de Rott entrance, in town."
+    },
+    {
+      "anagram": "Mold La Ran",
+      "solution": "Old Man Ral",
+      "location": "Meiyerditch"
+    },
+    {
+      "anagram": "Mus Kil Reader",
+      "solution": "Radimus Erkle",
+      "location": "Legends' Guild"
+    },
+    {
+      "anagram": "Rip Maul",
+      "solution": "Primula",
+      "location": "Myths' Guild"
+    },
+    {
+      "anagram": "Rue Go",
+      "solution": "Goreu",
+      "location": "Lletya"
+    },
+    {
+      "anagram": "Slam Duster Grail",
+      "solution": "Guildmaster Lars",
+      "location": "Woodcutting Guild in Hosidius."
+    },
+    {
+      "anagram": "Ten Wigs On",
+      "solution": "Wingstone",
+      "location": "Between Nardah and the Agility Pyramid."
+    },
+    {
+      "anagram": "Twenty Cure Iron",
+      "solution": "New Recruit Tony",
+      "location": "Graveyard of Heroes in Shayzien."
+    }
+  ]
+}
