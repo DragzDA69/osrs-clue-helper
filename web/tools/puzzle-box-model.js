@@ -157,7 +157,7 @@
     Object.freeze({ speed: "medium", at: 1 / 2, ms: 1080 }),
     Object.freeze({ speed: "fast", at: 1, ms: 360 }),
   ]);
-  const AUTOPLAY_DEFAULT = 1;            // the slider starts at Fast
+  const AUTOPLAY_DEFAULT = 3 / 4;        // the slider starts 75% of the way to Fast
 
   // A position on the slider, 0 to 1. Anything that is not a number is the default.
   const autoplayPosition = (position) => (typeof position === "number" && !Number.isNaN(position)

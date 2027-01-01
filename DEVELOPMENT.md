@@ -20,6 +20,20 @@ python server.py --lan           ->  also on this network, for a phone on the sa
 While it runs: `Ctrl+R` restarts (reloading `ui.py` and every solver),
 `Ctrl+O` does the same and reopens the browser, `Ctrl+C` stops.
 
+In a terminal it opens with a boxed header (and the options given), then lists
+where the app is — this PC, and with `--lan` every network address a phone can
+open — and the keys, in the app's own dark-theme colours (`web/style.css`).
+Restarting, stopping and errors each get a line of their own colour, and
+`build_standalone.py`'s output is shown only when the build fails.
+`terminal.py` holds all of it, standard library only. Output that is not a
+terminal, `NO_COLOR`, `TERM=dumb` or a Windows console that will not take
+escape sequences get the same lines as plain text, with no box.
+
+The terminal tab is titled **OSRS Clue Helper** while it runs, and in Windows
+Terminal it is coloured the app's primary blue (`#2f6fe4`, white text) through
+the tab's palette entries, 264 and 263; stopping the server gives the tab its
+own colours back. `TAB_TITLE` and `TAB_COLOR` in `terminal.py`.
+
 Most edits need only a browser refresh: files in `web/` are read on every
 request, and `ui.py` is reloaded as soon as it changes. Restart for what the
 server loads once — a change to a solver in `solvers/`, and any *new* file (a
@@ -72,6 +86,7 @@ web/tools/*.js      one file per tool's UI
 web/offline/*.js    the same solvers in JS, for the page with no Python
 solvers/            the Python behind the tools, one module per tool
 server.py           serves web/ and docs/, answers /api/solve/<tool>
+terminal.py         how server.py looks in a terminal: colours, box, tab
 build_standalone.py bundles all of the above into index.html
 index.html          GENERATED — never edit it by hand
 comparison.js       the original solver, the reference the ports follow
