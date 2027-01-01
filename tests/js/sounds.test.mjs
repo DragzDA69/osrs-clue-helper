@@ -192,3 +192,216 @@ test("a sound nested deeper than one group is known", { skip }, () => {
   assert.equal(errors.length, 0, JSON.stringify(errors));
   assert.deepEqual(made.map((audio) => audio.src), ["/audio/deep.wav"]);
 });
+
+// --- Web Audio: loaded ahead, a fresh copy on every play ----------------------
+
+/* The library with a fake Web Audio and fetch beside the fake Audio. `fail`
+   is sounds whose fetch fails, `bad` sounds that will not decode. */
+function loadWebAudio({ stored = "1", fail = [], bad = [], document = null } = {}) {
+  const made = [];
+  const fetched = [];
+  const contexts = [];
+  const saved = new Map(stored === null ? [] : [[KEY, stored]]);
+
+  class Audio {
+    constructor(src) { this.src = src; this.error = null; this.log = []; made.push(this); }
+    set currentTime(value) { this.log.push("time=" + value); }
+    play() { this.log.push("play"); return undefined; }
+    pause() { this.log.push("pause"); }
+  }
+  class AudioContext {
+    constructor() {
+      this.state = "suspended";
+      this.log = [];
+      this.voices = [];
+      this.destination = { name: "speakers" };
+      contexts.push(this);
+    }
+    resume() { this.log.push("resume"); this.state = "running"; return Promise.resolve(); }
+    createGain() {
+      this.gain = { gain: { value: 1 }, connect(to) { this.to = to; } };
+      return this.gain;
+    }
+    createBuffer() { return { silent: true }; }
+    createBufferSource() {
+      const voice = {
+        buffer: null, log: [],
+        connect(to) { this.to = to; },
+        start() { this.log.push("start"); },
+        stop() { this.log.push("stop"); },
+      };
+      this.voices.push(voice);
+      return voice;
+    }
+    decodeAudioData(data) {
+      return bad.includes(data.url) ? Promise.reject(new Error("bad"))
+        : Promise.resolve({ decoded: data.url });
+    }
+  }
+  const fetch = (url) => {
+    fetched.push(url);
+    return Promise.resolve({
+      ok: !fail.includes(url),
+      status: fail.includes(url) ? 404 : 200,
+      arrayBuffer: () => Promise.resolve({ url }),
+    });
+  };
+
+  const context = {
+    Audio, AudioContext, fetch,
+    console: { error: () => {} },
+    localStorage: {
+      getItem: (key) => (saved.has(key) ? saved.get(key) : null),
+      setItem: (key, value) => saved.set(key, String(value)),
+    },
+  };
+  if (document) context.document = document;
+  context.window = context;
+  vm.runInNewContext(readFileSync(SOUNDS_JS, "utf8"), context, { filename: SOUNDS_JS });
+  // The sounds played, not the silence that unlocks a phone.
+  const voices = () => (contexts[0] ? contexts[0].voices.filter((v) => !v.buffer.silent) : []);
+  return { Sounds: context.Sounds, made, fetched, contexts, voices };
+}
+
+const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+function allSounds(Sounds) {
+  const leaves = (node) => (typeof node === "string"
+    ? [node] : Object.values(node).flatMap(leaves));
+  return leaves(Sounds.LIBRARY);
+}
+
+test("web audio: sound left on loads every sound at once, each only once", { skip }, async () => {
+  const { Sounds, fetched, made } = loadWebAudio();
+  assert.deepEqual(fetched, allSounds(Sounds));
+  await settle();
+  Sounds.setEnabled(false);
+  Sounds.setEnabled(true);
+  assert.deepEqual(fetched, allSounds(Sounds), "nothing fetched twice");
+  assert.equal(made.length, 0);
+});
+
+test("web audio: sound left off loads nothing until it is turned on", { skip }, () => {
+  const { Sounds, fetched, contexts } = loadWebAudio({ stored: null });
+  assert.deepEqual(fetched, []);
+  assert.equal(contexts.length, 0);
+  Sounds.setEnabled(true);
+  assert.deepEqual(fetched, allSounds(Sounds));
+});
+
+test("web audio: a play is a fresh copy, at half volume, woken first", { skip }, async () => {
+  const { Sounds, contexts, voices, made } = loadWebAudio();
+  await settle();
+  const sound = Sounds.LIBRARY.puzzleBox.tileMoved;
+  Sounds.play(sound);
+  const [ctx] = contexts;
+  assert.deepEqual(ctx.log, ["resume"]);
+  assert.equal(ctx.gain.gain.value, 0.5);
+  assert.equal(ctx.gain.to, ctx.destination);
+  assert.equal(voices().length, 1);
+  assert.deepEqual(voices()[0].buffer, { decoded: sound });
+  assert.equal(voices()[0].to, ctx.gain);
+  assert.deepEqual(voices()[0].log, ["start"]);
+  assert.equal(made.length, 0, "no element");
+});
+
+test("web audio: fast repeats each play, cutting the last one off", { skip }, async () => {
+  const { Sounds, voices } = loadWebAudio();
+  await settle();
+  const sound = Sounds.LIBRARY.lightBox.press;
+  for (let i = 0; i < 5; i++) Sounds.play(sound);
+  assert.equal(voices().length, 5);
+  for (const voice of voices().slice(0, 4)) assert.deepEqual(voice.log, ["start", "stop"]);
+  assert.deepEqual(voices()[4].log, ["start"]);
+});
+
+test("web audio: different sounds overlap", { skip }, async () => {
+  const { Sounds, voices } = loadWebAudio();
+  await settle();
+  Sounds.play(Sounds.LIBRARY.puzzleBox.tileMoved);
+  Sounds.play(Sounds.LIBRARY.puzzleBox.completed);
+  assert.deepEqual(voices().map((v) => v.log), [["start"], ["start"]]);
+});
+
+test("web audio: a copy that has ended is not stopped again", { skip }, async () => {
+  const { Sounds, voices } = loadWebAudio();
+  await settle();
+  const sound = Sounds.LIBRARY.shared.boardReset;
+  Sounds.play(sound);
+  voices()[0].onended();
+  Sounds.play(sound);
+  assert.deepEqual(voices()[0].log, ["start"]);
+});
+
+test("web audio: stop and stopAll stop the copies playing", { skip }, async () => {
+  const { Sounds, voices } = loadWebAudio();
+  await settle();
+  const { tileMoved, completed } = Sounds.LIBRARY.puzzleBox;
+  Sounds.play(tileMoved);
+  Sounds.play(completed);
+  Sounds.stop(tileMoved);
+  assert.deepEqual(voices().map((v) => v.log), [["start", "stop"], ["start"]]);
+  Sounds.stopAll();
+  assert.deepEqual(voices()[1].log, ["start", "stop"]);
+  Sounds.play(completed);
+  assert.deepEqual(voices()[1].log, ["start", "stop"], "not stopped twice");
+});
+
+test("web audio: a sound not loaded yet plays through an element", { skip }, async () => {
+  const { Sounds, made, voices } = loadWebAudio();
+  const sound = Sounds.LIBRARY.shared.buttonSelected;
+  Sounds.play(sound);                    // before anything has decoded
+  assert.equal(made.length, 1);
+  assert.deepEqual(made[0].log, ["pause", "time=0", "play"]);
+  await settle();
+  Sounds.play(sound);
+  assert.equal(voices().length, 1);
+  assert.equal(made.length, 1);
+});
+
+test("web audio: a sound that fails to fetch or decode plays through an element", { skip }, async () => {
+  const probe = loadWebAudio({ stored: null }).Sounds.LIBRARY;
+  const gone = probe.lightBox.solved;
+  const broken = probe.shared.boardReset;
+  const { Sounds, made, voices, fetched } = loadWebAudio({ fail: [gone], bad: [broken] });
+  await settle();
+  Sounds.play(gone);
+  Sounds.play(broken);
+  assert.deepEqual(made.map((audio) => audio.src), [gone, broken]);
+  assert.equal(voices().length, 0);
+  assert.equal(fetched.filter((url) => url === gone).length, 1, "not fetched again");
+});
+
+test("web audio: a tap anywhere wakes sound and, the first time, plays silence", { skip }, async () => {
+  const listeners = {};
+  const document = {
+    getElementById: () => null,
+    addEventListener: (type, fn, options) => { listeners[type] = { fn, options }; },
+  };
+  const { contexts } = loadWebAudio({ document });
+  for (const type of ["pointerdown", "touchend", "keydown"]) {
+    assert.ok(listeners[type], type);
+    assert.equal(listeners[type].options.capture, true);
+  }
+  const [ctx] = contexts;
+  listeners.pointerdown.fn();
+  assert.deepEqual(ctx.log, ["resume"]);
+  assert.equal(ctx.voices.length, 1);
+  assert.deepEqual(ctx.voices[0].buffer, { silent: true });
+  assert.deepEqual(ctx.voices[0].log, ["start"]);
+  ctx.state = "suspended";               // the phone put the page away
+  listeners.touchend.fn();
+  assert.deepEqual(ctx.log, ["resume", "resume"]);
+  assert.equal(ctx.voices.length, 1, "silence only once");
+});
+
+test("web audio: with sound off a tap wakes nothing", { skip }, () => {
+  const listeners = {};
+  const document = {
+    getElementById: () => null,
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+  };
+  const { contexts } = loadWebAudio({ stored: null, document });
+  listeners.pointerdown();
+  assert.equal(contexts.length, 0);
+});

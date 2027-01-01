@@ -952,8 +952,122 @@ button.secondary-btn {
   .pb-walk { transition: none; }
 }
 
-/* Under Restart, Previous and Next, a second row a little closer to it. */
+/* Under Restart, Previous and Next, a second row a little closer to it:
+   Cancel, Modify and Autoplay. Then the speed slider. */
 .pb-solution .pb-editing { margin-top: 10px; }
+
+/* Autoplay's labels share one grid cell; the hidden ones only size it, so
+   "3...", "2...", "1..." and "Stop" leave it as wide as the widest. */
+.pb-autoplay { display: inline-grid; justify-items: center; }
+.pb-autoplay > span { grid-area: 1 / 1; }
+.pb-autoplay-sizer { visibility: hidden; }
+.pb-autoplay-label { font-variant-numeric: tabular-nums; }
+/* Counting down it is disabled, but nearly full strength, so the digit reads
+   clearly; the cursor still says it can't be pressed. Disabled at the last
+   move, it keeps the faint look of any disabled button. */
+.pb-autoplay.is-counting:disabled { opacity: 0.9; cursor: progress; }
+
+/* The speed slider: a thin track in a finger-high strip, filled with the
+   accent colour up to the thumb (--speed, 0 to 1, set by the script), and
+   the stop names underneath, each centred under where the thumb's centre is
+   at that stop. The side padding is room for Slow and Fast, which hang a
+   little past the track's ends. */
+.pb-speed {
+  --thumb: 20px;
+  --track: 6px;
+  position: relative;
+  width: min(100%, 340px);
+  margin: 12px auto 0;
+  padding: 0 16px;
+}
+.pb-speed-input {
+  --fill: calc(var(--thumb) / 2 + var(--speed, 1) * (100% - var(--thumb)));
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.pb-speed-input:focus { outline: none; }
+.pb-speed-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.pb-speed-input::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent) 0 var(--fill), var(--line) var(--fill));
+}
+.pb-speed-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.pb-speed-input::-moz-range-track {
+  height: var(--track);
+  border-radius: 3px;
+  background: var(--line);
+}
+.pb-speed-input::-moz-range-progress {
+  height: var(--track);
+  border-radius: 3px;
+  background: var(--accent);
+}
+.pb-speed-input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.pb-speed-marks {
+  position: relative;
+  height: 24px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pb-speed-mark {
+  position: absolute;
+  top: 0;
+  left: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb)));
+  padding-top: 7px;
+  transform: translateX(-50%);
+}
+/* A tick under the track at each stop. */
+.pb-speed-mark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink-faint);
+}
+/* Read out, never shown: the countdown's one announcement. */
+.pb-autoplay-news {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 /* Likewise the second row under Cancel and Solve on verify. */
 .pb-verify .pb-verify-more { margin-top: 10px; }
 /* The walkthrough rarely has a status message: an empty status line takes no
@@ -961,7 +1075,8 @@ button.secondary-btn {
 .pb-solution .status:empty { margin: 0; min-height: 0; }
 
 /* Show All Moves: a label, a rule across the rest of the row, and a chevron
-   at the end that turns down when the list is open. Always the last thing on
+   at the end, pointing left while the list is closed and turning down when it
+   opens. Always the last thing on
    the walkthrough. */
 .pb-all-moves { margin-top: 16px; }
 .pb-all-moves > summary {
@@ -991,10 +1106,10 @@ button.secondary-btn {
   flex: none;
   width: 7px;
   height: 7px;
-  margin: 0 4px 3px;
+  margin: 0 4px 1px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
+  transform: rotate(135deg);
   transition: transform 150ms ease;
 }
 .pb-all-moves[open] > summary::before { margin-bottom: 4px; transform: rotate(45deg); }

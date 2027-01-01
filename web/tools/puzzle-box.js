@@ -13,8 +13,10 @@
  *               picker and Crop goes back to crop, the square on the part
  *               that was read
  *     solution  one move at a time on the puzzle's own artwork; tapping the
- *               tile to move is the same as Next. Modify Board goes back one
- *               step, to verify as it was when Solve was pressed
+ *               tile to move is the same as Next. Autoplay presses Next by
+ *               itself at the speed slider's pace (PuzzleBoxModel.autoplay).
+ *               Modify Board goes back one step, to verify as it was when
+ *               Solve was pressed
  *
  * showVerify() is the way into verify, whether the board was entered by hand,
  * read from a picture, or brought back by Modify Board.
@@ -66,6 +68,12 @@
     down: "{{pb_dir_down}}",
     left: "{{pb_dir_left}}",
     right: "{{pb_dir_right}}",
+  };
+  // The names of PuzzleBoxModel.AUTOPLAY_STOPS, under the speed slider.
+  const SPEED_NAMES = {
+    slow: "{{pb_speed_slow}}",
+    medium: "{{pb_speed_medium}}",
+    fast: "{{pb_speed_fast}}",
   };
 
   function el(tag, className, text) {
@@ -525,9 +533,17 @@
       arrowPath.setAttribute("d", "M12 3 L21 13 H15.5 V21 H8.5 V13 H3 Z");
       arrow.append(arrowPath);
 
-      const prevBtn = button("secondary-btn pb-prev", "{{btn_previous}}",
-        () => step(() => walk.prev()));
-      const goNext = () => step(() => walk.next());
+      /* Every move the player asks for stops Autoplay first; stepForward is
+         Autoplay's own move, which does not. */
+      const prevBtn = button("secondary-btn pb-prev", "{{btn_previous}}", () => {
+        autoplay.stop();
+        step(() => walk.prev());
+      });
+      const stepForward = () => step(() => walk.next());
+      const goNext = () => {
+        autoplay.stop();
+        stepForward();
+      };
       const nextBtn = button("primary-btn pb-next", "{{btn_next}}", goNext);
       const restartBtn = button("secondary-btn pb-restart", "{{btn_restart}}", restartWalk);
       /* The last move hands the focus to Restart, so Enter held down on that
@@ -557,16 +573,79 @@
       modifyBtn.title = "{{pb_modify_board_title}}";
       // Gives up the whole puzzle for the start screen, so it always asks.
       const walkCancel = button("secondary-btn pb-cancel", "{{btn_cancel}}", cancelPuzzle);
+      /* Autoplay, beside Modify: disabled while it counts down 3..., 2..., 1...,
+         then Stop while it makes the moves by itself. Its labels all sit in
+         one grid cell, the hidden ones only sizing it, so the button keeps the
+         width of the longest and nothing beside it moves as the label changes. */
+      const autoplayBtn = button("primary-btn pb-autoplay", undefined, toggleAutoplay);
+      const autoplayLabel = el("span", "pb-autoplay-label", "{{pb_autoplay}}");
+      autoplayBtn.append(autoplayLabel);
+      // Any digit sizes the countdown: they are all one width (tabular-nums).
+      for (const text of ["{{pb_autoplay}}", "{{pb_autoplay_stop}}",
+        "{{pb_autoplay_count}}".replace("{n}", "3")]) {
+        const sizer = el("span", "pb-autoplay-sizer", text);
+        sizer.setAttribute("aria-hidden", "true");
+        autoplayBtn.append(sizer);
+      }
+      /* The countdown hands the focus back to Stop, so Enter held down on
+         Autoplay would otherwise run on into Stop as the key repeats. */
+      autoplayBtn.addEventListener("keydown", (event) => {
+        if (event.repeat) event.preventDefault();
+      });
       const editActions = el("div", "toolactions pb-editing");
-      editActions.append(walkCancel, modifyBtn);
+      editActions.append(walkCancel, modifyBtn, autoplayBtn);
+
+      /* Autoplay's speed: a slider from Slow to Fast with no steps between
+         (PuzzleBoxModel.autoplayDelay), never disabled, so it can be set
+         before Autoplay is pressed. It keeps its place while the tool is open. */
+      const speedBox = el("div", "pb-speed");
+      const speed = el("input", "pb-speed-input");
+      speed.type = "range";
+      speed.min = "0";
+      speed.max = "1";
+      speed.step = "any";      // continuous; arrow keys move it by a hundredth
+      speed.value = String(Model.AUTOPLAY_DEFAULT);
+      speed.setAttribute("aria-label", "{{pb_speed_label}}");
+      speed.addEventListener("input", () => {
+        paintSpeed();
+        autoplay.retime();     // the wait under way takes the new speed
+      });
+      // The names under the stops; aria-valuetext reads the same out.
+      const speedMarks = el("div", "pb-speed-marks");
+      speedMarks.setAttribute("aria-hidden", "true");
+      for (const stop of Model.AUTOPLAY_STOPS) {
+        const mark = el("span", "pb-speed-mark", SPEED_NAMES[stop.speed]);
+        mark.style.setProperty("--at", String(stop.at));
+        speedMarks.append(mark);
+      }
+      // Says once that the countdown has begun; the button counts visibly.
+      const autoplayNews = el("p", "pb-autoplay-news");
+      autoplayNews.setAttribute("aria-live", "polite");
+      speedBox.append(speed, speedMarks, autoplayNews);
 
       // A disclosure, closed to begin with, and always the last thing on screen.
       const allMoves = el("details", "pb-all-moves");
       const moves = el("ol", "pb-moves");
       allMoves.append(el("summary", "", "{{pb_show_all}}"), moves);
 
-      screen("solution").append(summary, count, walkBoard,
-        stepActions, editActions, el("div", "pb-status-slot"), allMoves);
+      screen("solution").append(summary, count, walkBoard, stepActions, editActions,
+        speedBox, el("div", "pb-status-slot"), allMoves);
+
+      /* Timers only ever run while the walkthrough is on screen: anything
+         else the player does there stops it first, and so does leaving the
+         screen, the page going out of sight, or the tool closing. */
+      const autoplay = Model.autoplay({
+        step: stepForward,
+        canStep: () => Boolean(walk && walk.current()) && root.dataset.screen === "solution",
+        delay: () => Model.autoplayDelay(Number(speed.value)),
+        onChange: paintAutoplay,
+        setTimer: (fn, ms) => window.setTimeout(fn, ms),
+        clearTimer: (id) => window.clearTimeout(id),
+      });
+      const stopWhenHidden = () => {
+        if (document.hidden) autoplay.stop();
+      };
+      document.addEventListener("visibilitychange", stopWhenHidden);
 
       // --- screens ---------------------------------------------------------
 
@@ -578,6 +657,7 @@
         const active = document.activeElement;
         const moveFocus = focusOnShow && (!active || active === document.body
           || (root.contains(active) && !target.contains(active)));
+        autoplay.stop();
         requests.invalidate();
         selected = null;
         endDrag();
@@ -646,6 +726,7 @@
       /* Cancel on the walkthrough: the board, the screenshot and the solution
          all go, back to the start screen. Asked every time, in red. */
       async function cancelPuzzle() {
+        autoplay.stop();
         const agreed = await confirmAction({
           title: "{{pb_cancel_puzzle_title}}",
           message: "{{pb_cancel_puzzle_message}}",
@@ -693,6 +774,7 @@
          pressed, to be corrected and solved again. Nothing is lost, so it does
          not ask. */
       function modifyBoard() {
+        autoplay.stop();
         if (!walk || !walkStart) return;
         // The screenshot is kept while the walkthrough is open; without it, a
         // reading has nothing to show.
@@ -1211,6 +1293,7 @@
           const jump = button("pb-move",
             `${index + 1}. ${move.tile} ${ARROWS[move.direction]}`,
             () => {
+              autoplay.stop();
               step(() => walk.jump(index));
               walkBoard.scrollIntoView({ block: "nearest" });
             });
@@ -1251,6 +1334,7 @@
          have been made it asks first (PuzzleBoxModel.restartAsks); no answer
          changes nothing. */
       async function restartWalk() {
+        autoplay.stop();       // before any question is asked
         if (!walk) return;
         if (Model.restartAsks(walk.index)) {
           const asked = walk;
@@ -1264,6 +1348,64 @@
         }
         walk.restart();
         paintWalk();
+      }
+
+      // --- autoplay --------------------------------------------------------
+
+      // Autoplay starts the countdown and Stop stops; during the countdown the
+      // button is disabled.
+      function toggleAutoplay() {
+        if (autoplay.state === "idle") autoplay.start();
+        else if (autoplay.state === "playing") autoplay.stop();
+      }
+
+      let autoplayRefocus = false;   // the countdown disabled Autoplay while it had the focus
+
+      function paintAutoplay() {
+        const { state } = autoplay;
+        const hadFocus = document.activeElement === autoplayBtn;
+        autoplayLabel.textContent = state === "countdown"
+          ? "{{pb_autoplay_count}}".replace("{n}", autoplay.count)
+          : state === "playing" ? "{{pb_autoplay_stop}}" : "{{pb_autoplay}}";
+        autoplayBtn.disabled = state === "countdown"
+          || (state === "idle" && !(walk && walk.current()));
+        // Disabled while it counts, but the digit is there to be read.
+        autoplayBtn.classList.toggle("is-counting", state === "countdown");
+        if (state !== "countdown") autoplayNews.textContent = "";
+        else if (!autoplayNews.textContent) {
+          autoplayNews.textContent = "{{pb_autoplay_starting}}".replace("{n}", autoplay.countFrom);
+        }
+
+        /* A disabled button would drop the focus to the page. Through the
+           countdown it comes back to the button once that is Stop, unless the
+           player has put it somewhere meanwhile; at the last move, where
+           Autoplay stays disabled, it goes to Restart. */
+        if (autoplayBtn.disabled) {
+          if (hadFocus && state === "countdown") {
+            autoplayRefocus = true;
+          } else if (hadFocus) {
+            const other = [restartBtn, prevBtn].find((node) => !node.disabled);
+            if (other) other.focus({ preventScroll: true });
+          }
+        } else if (autoplayRefocus) {
+          autoplayRefocus = false;
+          const active = document.activeElement;
+          if ((!active || active === document.body || active === autoplayBtn)
+              && root.dataset.screen === "solution") {
+            autoplayBtn.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      // The slider's fill, and what a screen reader says of its position.
+      function paintSpeed() {
+        const position = Number(speed.value);
+        const seconds = Math.round(Model.autoplayDelay(position) / 100) / 10;
+        speed.style.setProperty("--speed", String(position));
+        speed.setAttribute("aria-valuetext",
+          (seconds === 1 ? "{{pb_speed_valuetext_one}}" : "{{pb_speed_valuetext}}")
+            .replace("{speed}", SPEED_NAMES[Model.autoplaySpeed(position)])
+            .replace("{s}", seconds));
       }
 
       function paintTileArt() {
@@ -1322,6 +1464,7 @@
         prevBtn.disabled = walk.index === 0;
         restartBtn.disabled = walk.index === 0;
         nextBtn.disabled = !move;
+        paintAutoplay();       // disabled at the last move, as Next is
         if (hadFocus) {
           (move ? tiles.get(move.tile).node : restartBtn).focus({ preventScroll: true });
         } else {
@@ -1345,6 +1488,7 @@
       // --- the page --------------------------------------------------------
 
       page.append(root);
+      paintSpeed();
       showScreen("upload");
       focusOnShow = true;      // from here on, a screen change keeps the focus
 
@@ -1360,6 +1504,8 @@
       resizes.observe(cropFrame);
 
       return () => {
+        autoplay.stop();       // no timer outlives the tool
+        document.removeEventListener("visibilitychange", stopWhenHidden);
         document.removeEventListener("dragover", refuseStrayDrop);
         document.removeEventListener("drop", refuseStrayDrop);
         requests.invalidate();

@@ -143,6 +143,138 @@
     };
   }
 
+  // --- autoplay ------------------------------------------------------------
+  //
+  // Autoplay makes the walkthrough's moves by itself, one after another, at
+  // the speed of a slider. The slider's position is a number from 0 (Slow) to
+  // 1 (Fast), with three named stops spaced evenly along it (Medium halfway,
+  // its delay halfway between the other two); the slider does not snap to
+  // them, and between two stops the delay runs in a straight line from one
+  // stop's to the other's.
+
+  const AUTOPLAY_STOPS = Object.freeze([
+    Object.freeze({ speed: "slow", at: 0, ms: 1800 }),
+    Object.freeze({ speed: "medium", at: 1 / 2, ms: 1080 }),
+    Object.freeze({ speed: "fast", at: 1, ms: 360 }),
+  ]);
+  const AUTOPLAY_DEFAULT = 1;            // the slider starts at Fast
+
+  // A position on the slider, 0 to 1. Anything that is not a number is the default.
+  const autoplayPosition = (position) => (typeof position === "number" && !Number.isNaN(position)
+    ? Math.min(1, Math.max(0, position))
+    : AUTOPLAY_DEFAULT);
+
+  // The milliseconds between moves for a slider `position` (0 to 1).
+  function autoplayDelay(position) {
+    const at = autoplayPosition(position);
+    for (let i = 1; i < AUTOPLAY_STOPS.length; i++) {
+      const low = AUTOPLAY_STOPS[i - 1];
+      const high = AUTOPLAY_STOPS[i];
+      if (at <= high.at) {
+        return Math.round(low.ms + ((high.ms - low.ms) * (at - low.at)) / (high.at - low.at));
+      }
+    }
+    return AUTOPLAY_STOPS[AUTOPLAY_STOPS.length - 1].ms;
+  }
+
+  // The name of the stop nearest a slider `position`: "slow", "medium" or "fast".
+  function autoplaySpeed(position) {
+    const at = autoplayPosition(position);
+    return AUTOPLAY_STOPS.reduce((best, stop) =>
+      (Math.abs(stop.at - at) < Math.abs(best.at - at) ? stop : best)).speed;
+  }
+
+  /* The Autoplay button's state machine, with the timers handed in so node
+   * can run it on a clock of its own. `state` is "idle", "countdown" (with
+   * `count` going 3, 2, 1, `tickMs` (500 ms) each: only a cue to watch) or
+   * "playing".
+   *
+   * start() counts down, then makes the first move at once with step(), and
+   * after that one more after each delay(), read afresh each time. It stops by
+   * itself once canStep() is false after a move, and will not start while it
+   * is already running or there is no move to make. stop() halts it where it
+   * is, and leaves no timer behind. retime() puts a changed delay() on the
+   * wait already under way, counted from the last move on now(), which is
+   * performance.now unless handed in: a clock that never goes back, unlike
+   * Date.now. onChange() is told of every change of state or count.
+   * `countFrom` is where the countdown starts, for the page to announce.
+   */
+  function autoplay({
+    step, canStep, delay, onChange = () => {},
+    setTimer = setTimeout, clearTimer = clearTimeout, now = () => performance.now(),
+    countFrom = 3, tickMs = 500,
+  }) {
+    let state = "idle";
+    let count = 0;
+    let timer = null;
+    let run = 0;             // which start() a timer belongs to
+    let movedAt = 0;         // when the last move was made
+
+    const schedule = (fn, ms) => {
+      clearTimer(timer);
+      const mine = run;
+      timer = setTimer(() => {
+        timer = null;
+        if (mine === run) fn();
+      }, Math.max(0, ms));
+    };
+
+    function tick() {
+      count--;
+      if (count > 0) {
+        onChange();
+        schedule(tick, tickMs);
+        return;
+      }
+      if (!canStep()) {
+        stop();
+        return;
+      }
+      state = "playing";
+      onChange();
+      move();
+    }
+
+    function move() {
+      const mine = run;
+      step();
+      movedAt = now();
+      if (mine !== run || state !== "playing") return;   // step() stopped it
+      if (canStep()) schedule(move, delay());
+      else stop();
+    }
+
+    function stop() {
+      clearTimer(timer);
+      timer = null;
+      run++;
+      if (state === "idle") return;
+      state = "idle";
+      count = 0;
+      onChange();
+    }
+
+    return {
+      get state() { return state; },
+      get count() { return count; },
+      countFrom,
+      start() {
+        if (state !== "idle" || !canStep()) return false;
+        run++;
+        state = "countdown";
+        count = countFrom;
+        onChange();
+        schedule(tick, tickMs);
+        return true;
+      },
+      stop,
+      retime() {
+        if (state !== "playing" || timer === null) return;
+        schedule(move, delay() - (now() - movedAt));
+      },
+    };
+  }
+
   /* CSS for a square box `px` wide that shows one tile of a puzzle, cut out of
    * the picture of it solved. Tile 0 gets the empty cell, bottom right.
    */
@@ -342,6 +474,11 @@
     restartAsks,
     boardForType,
     walkthrough,
+    AUTOPLAY_STOPS,
+    AUTOPLAY_DEFAULT,
+    autoplayDelay,
+    autoplaySpeed,
+    autoplay,
     tileStyle,
     uploadSize,
     uploadProblem,

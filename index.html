@@ -38,6 +38,9 @@
   --wild: #f0b45e;
   --success: #3fb950;
   --success-glow: rgba(63, 185, 80, 0.45);
+  --danger: #da3633;
+  --danger-hover: #b62324;
+  --danger-ink: #ffffff;
   --radius: 10px;
   --toast-fade: 220ms;
 }
@@ -57,6 +60,8 @@
     --wild: #a96a12;
     --success: #1f9d3a;
     --success-glow: rgba(31, 157, 58, 0.35);
+    --danger: #cf222e;
+    --danger-hover: #a40e26;
   }
 }
 
@@ -426,6 +431,19 @@ button.secondary-btn {
 }
 .secondary-btn:hover:not(:disabled) { filter: brightness(1.08); color: var(--ink); }
 .secondary-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* A button whose action throws work away, such as the confirm dialog's
+   button for a fresh start. Red in both themes, white text on it. */
+.primary-btn.danger-btn, button.danger-btn {
+  background: var(--danger);
+  color: var(--danger-ink);
+  border-color: transparent;
+}
+.danger-btn:focus-visible { outline: 2px solid var(--danger); outline-offset: 2px; }
+/* Darker on hover, not brighter: white on it stays above 4.5:1. */
+.primary-btn.danger-btn:hover:not(:disabled), button.danger-btn:hover:not(:disabled) {
+  filter: none;
+  background: var(--danger-hover);
+}
 
 .status {
   margin: 18px 2px 0;
@@ -957,10 +975,124 @@ button.secondary-btn {
   .pb-walk { transition: none; }
 }
 
-/* Under Restart, Previous and Next, a second row a little closer to it. */
+/* Under Restart, Previous and Next, a second row a little closer to it:
+   Cancel, Modify and Autoplay. Then the speed slider. */
 .pb-solution .pb-editing { margin-top: 10px; }
-/* Likewise Retry and Crop under Cancel and Solve on verify. */
-.pb-verify .pb-verify-shot { margin-top: 10px; }
+
+/* Autoplay's labels share one grid cell; the hidden ones only size it, so
+   "3...", "2...", "1..." and "Stop" leave it as wide as the widest. */
+.pb-autoplay { display: inline-grid; justify-items: center; }
+.pb-autoplay > span { grid-area: 1 / 1; }
+.pb-autoplay-sizer { visibility: hidden; }
+.pb-autoplay-label { font-variant-numeric: tabular-nums; }
+/* Counting down it is disabled, but nearly full strength, so the digit reads
+   clearly; the cursor still says it can't be pressed. Disabled at the last
+   move, it keeps the faint look of any disabled button. */
+.pb-autoplay.is-counting:disabled { opacity: 0.9; cursor: progress; }
+
+/* The speed slider: a thin track in a finger-high strip, filled with the
+   accent colour up to the thumb (--speed, 0 to 1, set by the script), and
+   the stop names underneath, each centred under where the thumb's centre is
+   at that stop. The side padding is room for Slow and Ultra, which hang a
+   little past the track's ends. */
+.pb-speed {
+  --thumb: 20px;
+  --track: 6px;
+  position: relative;
+  width: min(100%, 340px);
+  margin: 12px auto 0;
+  padding: 0 16px;
+}
+.pb-speed-input {
+  --fill: calc(var(--thumb) / 2 + var(--speed, 0.3333) * (100% - var(--thumb)));
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.pb-speed-input:focus { outline: none; }
+.pb-speed-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.pb-speed-input::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent) 0 var(--fill), var(--line) var(--fill));
+}
+.pb-speed-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.pb-speed-input::-moz-range-track {
+  height: var(--track);
+  border-radius: 3px;
+  background: var(--line);
+}
+.pb-speed-input::-moz-range-progress {
+  height: var(--track);
+  border-radius: 3px;
+  background: var(--accent);
+}
+.pb-speed-input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.pb-speed-marks {
+  position: relative;
+  height: 24px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pb-speed-mark {
+  position: absolute;
+  top: 0;
+  left: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb)));
+  padding-top: 7px;
+  transform: translateX(-50%);
+}
+/* A tick under the track at each stop. */
+.pb-speed-mark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink-faint);
+}
+/* Read out, never shown: the countdown's one announcement. */
+.pb-autoplay-news {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Likewise the second row under Cancel and Solve on verify. */
+.pb-verify .pb-verify-more { margin-top: 10px; }
 /* The walkthrough rarely has a status message: an empty status line takes no
    room above Show All Moves. It still shows when there is one. */
 .pb-solution .status:empty { margin: 0; min-height: 0; }
@@ -1230,8 +1362,9 @@ button.secondary-btn {
  *
  *     Sounds.play(Sounds.LIBRARY.shared.boardReset);
  *
- * Which file a name stands for, how it plays, and whether sound is on at all
- * (the Enable Sounds switch) are this file's business. It loads before app.js.
+ * Which file a name stands for, how it plays (loaded ahead, see play()), and
+ * whether sound is on at all (the Enable Sounds switch) are this file's
+ * business. It loads before app.js.
  */
 
 (function () {
@@ -1283,183 +1416,156 @@ button.secondary-btn {
 
   const VOLUME = 0.5;
 
-  /* Playback is through the Web Audio API: one AudioContext, each sound
-     decoded once into an AudioBuffer, and a new AudioBufferSourceNode for
-     every play. Replaying one <audio> element (pause, rewind, play) gets stuck
-     on phones when it is done quickly: the play() calls abort each other and
-     the element stays silent until left alone for a moment. A source node is
-     used once and thrown away, so that cannot happen.
+  /* How a sound is played. Where the browser has Web Audio, every sound is
+     fetched and decoded once, as soon as sound is on (or at load, if it was
+     left on), and each play starts a fresh copy of the decoded sound: nothing
+     to load, seek or wait for, so taps as fast as a finger can go each make
+     their sound, phones included. An <audio> element restarted as quickly
+     drops plays on phones (iOS most of all) until the taps stop. A sound not
+     decoded yet, or that cannot be, plays through an element instead, which is
+     also all there is in a browser without Web Audio. */
 
-     Without an AudioContext, or for a sound that will not load or decode,
-     each play gets a fresh <audio> element instead, for the same reason. */
-  let ctx = null;              // made at the first play, inside a gesture
-  let output = null;           // the GainNode every sound goes through
-  let noContext = false;       // there is none to be had here
-  const loads = new Map();     // sound -> { buffer, failed, waiting }
-  const live = new Map();      // sound -> the source node playing it
-  const elements = new Map();  // sound -> the <audio> element playing it
-  const wanted = new Map();    // sound -> the latest play's number, while it loads
-  let plays = 0;
+  let Context = typeof window.AudioContext === "function" ? window.AudioContext
+    : typeof window.webkitAudioContext === "function" ? window.webkitAudioContext
+    : null;
+  if (typeof fetch !== "function") Context = null;
 
-  function context() {
-    if (ctx || noContext) return ctx;
-    const Context = window.AudioContext || window.webkitAudioContext;
-    if (typeof Context !== "function") {
-      noContext = true;
-      return null;
+  let context = null;          // one for the page, made when first needed
+  let output = null;           // the volume every sound goes through
+  const buffers = new Map();   // sound -> its decoded audio
+  const loading = new Map();   // sound -> the fetch and decode under way
+  const failed = new Set();    // sounds Web Audio could not load
+  const voices = new Map();    // sound -> the copy of it now playing
+
+  function audioContext() {
+    if (!context && Context) {
+      try {
+        context = new Context();
+        output = context.createGain();
+        output.gain.value = VOLUME;
+        output.connect(context.destination);
+      } catch {
+        context = null;
+        Context = null;        // no Web Audio after all: elements from now on
+      }
     }
-    try {
-      ctx = new Context();
-      output = ctx.createGain();
-      output.gain.value = VOLUME;
-      output.connect(ctx.destination);
-    } catch {
-      ctx = null;
-      noContext = true;
-      return null;
-    }
-    preload();
-    return ctx;
+    return context;
   }
 
-  /* A context is made suspended outside a user gesture, and iOS suspends or
-     interrupts it again after a call or another app's sound. Every play and
-     the Enable Sounds switch are gestures, so each resumes it. */
+  // A page's sound starts suspended until a tap or key, and phones suspend it
+  // again when the page is put away; the next one wakes it.
   function wake() {
-    if (!ctx) return;
-    try {
-      const resumed = ctx.resume();
-      if (resumed) resumed.catch(() => {});
-    } catch {}
+    if (context && context.state !== "running") {
+      const woken = context.resume();
+      if (woken) woken.catch(() => {});
+    }
   }
 
-  // Older Safari has only the callback form; newer browsers return a promise.
+  // Old Safari returns nothing from decodeAudioData and only calls back.
   function decode(data) {
     return new Promise((resolve, reject) => {
-      const answer = ctx.decodeAudioData(data, resolve, reject);
-      if (answer && typeof answer.then === "function") answer.then(resolve, reject);
+      const decoded = context.decodeAudioData(data, resolve, reject);
+      if (decoded && typeof decoded.then === "function") decoded.then(resolve, reject);
     });
   }
 
-  /* The sound's load, started if it has not been. In the standalone page the
-     route is a data: URI, which fetch() reads just the same. */
   function load(sound) {
-    let entry = loads.get(sound);
-    if (entry) return entry;
-    entry = { buffer: null, failed: false, waiting: null };
-    entry.waiting = Promise.resolve()
-      .then(() => fetch(sound))
+    if (!audioContext() || buffers.has(sound) || loading.has(sound) || failed.has(sound)) return;
+    const job = fetch(sound)
       .then((response) => {
-        if (!response.ok) throw new Error(`${sound}: ${response.status}`);
+        if (!response.ok) throw new Error("HTTP " + response.status);
         return response.arrayBuffer();
       })
       .then(decode)
-      .then((buffer) => { entry.buffer = buffer; },
-        () => { entry.failed = true; });
-    loads.set(sound, entry);
-    return entry;
+      .then((buffer) => buffers.set(sound, buffer))
+      .catch(() => failed.add(sound))
+      .finally(() => loading.delete(sound));
+    loading.set(sound, job);
   }
 
   function preload() {
     for (const sound of known) load(sound);
   }
 
-  function startBuffer(sound, buffer) {
-    stopNode(sound);
-    const node = ctx.createBufferSource();
-    node.buffer = buffer;
-    node.connect(output);
-    node.onended = () => {
-      if (live.get(sound) === node) live.delete(sound);
-    };
-    live.set(sound, node);
-    node.start(0, 0);
-  }
-
-  function stopNode(sound) {
-    const node = live.get(sound);
-    if (!node) return;
-    live.delete(sound);
+  function silence(sound) {
+    const voice = voices.get(sound);
+    if (!voice) return;
+    voices.delete(sound);
     try {
-      node.stop();
-    } catch {}         // one that has already ended
-    node.disconnect();
+      voice.stop();
+    } catch {}
   }
 
-  // The fallback: a fresh element every time, never the same one replayed.
-  function playElement(sound) {
-    stopElement(sound);
-    const element = new Audio(sound);
-    element.volume = VOLUME;
-    element.onended = () => {
-      if (elements.get(sound) === element) elements.delete(sound);
+  function playDecoded(sound, buffer) {
+    silence(sound);            // a repeat cuts the last one off
+    const voice = context.createBufferSource();
+    voice.buffer = buffer;
+    voice.connect(output);
+    voice.onended = () => {
+      if (voices.get(sound) === voice) voices.delete(sound);
     };
-    elements.set(sound, element);
-    const started = element.play();
+    voice.start(0);
+    voices.set(sound, voice);
+  }
+
+  const players = new Map();   // one Audio element per sound, reused
+
+  function player(sound) {
+    let source = players.get(sound);
+    // One that failed to load stays failed, so it is replaced.
+    if (!source || source.error) {
+      source = new Audio(sound);
+      source.preload = "auto";
+      source.volume = VOLUME;
+      players.set(sound, source);
+    }
+    return source;
+  }
+
+  function rewind(source) {
+    source.pause();
+    source.currentTime = 0;
+  }
+
+  function playElement(sound) {
+    const source = player(sound);
+    rewind(source);
+    const started = source.play();
     if (started) started.catch(() => {});
   }
 
-  function stopElement(sound) {
-    const element = elements.get(sound);
-    if (!element) return;
-    elements.delete(sound);
-    element.pause();
-  }
-
   /* Asking for a sound that is still playing cuts it off and starts it again, so
-     fast repeats never pile up. Different sounds may overlap. The first play
-     of a sound waits for it to load, so it can start a few ms late. */
+     fast repeats never pile up. Different sounds may overlap. */
   function play(sound) {
     if (!isKnown(sound) || !enabled) return;
-    if (!context()) {
-      playElement(sound);
-      return;
+    if (audioContext()) {
+      wake();
+      const buffer = buffers.get(sound);
+      if (buffer) {
+        playDecoded(sound, buffer);
+        return;
+      }
+      load(sound);             // ready for next time
     }
-    wake();
-    const entry = load(sound);
-    if (entry.buffer) {
-      startBuffer(sound, entry.buffer);
-    } else if (entry.failed) {
-      playElement(sound);
-    } else {
-      // Only the latest play asked for while it loads starts it, and only if
-      // nothing has stopped it meanwhile.
-      const mine = ++plays;
-      wanted.set(sound, mine);
-      entry.waiting.then(() => {
-        if (wanted.get(sound) !== mine) return;
-        wanted.delete(sound);
-        if (!enabled) return;
-        if (entry.buffer) startBuffer(sound, entry.buffer);
-        else playElement(sound);
-      });
-    }
-  }
-
-  function halt(sound) {
-    wanted.delete(sound);
-    stopNode(sound);
-    stopElement(sound);
+    playElement(sound);
   }
 
   function stop(sound) {
     if (!isKnown(sound)) return;
-    halt(sound);
+    silence(sound);
+    const source = players.get(sound);
+    if (source) rewind(source);
   }
 
   function stopAll() {
-    for (const sound of known) halt(sound);
+    for (const sound of [...voices.keys()]) silence(sound);
+    for (const source of players.values()) rewind(source);
   }
 
   function setEnabled(on) {
     enabled = Boolean(on);
-    if (enabled) {
-      // The switch is a gesture: the moment to unlock sound on a phone.
-      context();
-      wake();
-    } else {
-      stopAll();
-    }
+    if (enabled) preload();
+    else stopAll();
     try {
       localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0");
     } catch {}
@@ -1474,12 +1580,40 @@ button.secondary-btn {
     get enabled() { return enabled; },
   });
 
+  // Sound left on last time is loaded now, ready for the first tap.
+  if (enabled) preload();
+
+  if (typeof document === "undefined") return;
+
   // The switch starts where the remembered choice left it, not where the
   // markup does.
-  const toggle = typeof document === "undefined" ? null : document.getElementById("sound");
+  const toggle = document.getElementById("sound");
   if (toggle) {
     toggle.checked = enabled;
     toggle.addEventListener("change", (event) => setEnabled(event.target.checked));
+  }
+
+  /* Wakes the page's sound at the start of every tap or key, before the
+     button it lands on asks for a sound, so that sound is not the one lost
+     to waking it. The first also plays a moment of silence, which is what
+     older iPhones take as leave to play at all. */
+  let unlocked = false;
+  function unlock() {
+    if (!enabled || !context) return;
+    wake();
+    if (unlocked) return;
+    unlocked = true;
+    try {
+      const hush = context.createBufferSource();
+      hush.buffer = context.createBuffer(1, 1, 22050);
+      hush.connect(context.destination);
+      hush.start(0);
+    } catch {}
+  }
+  if (typeof document.addEventListener === "function") {
+    for (const type of ["pointerdown", "touchend", "keydown"]) {
+      document.addEventListener(type, unlock, { capture: true, passive: true });
+    }
   }
 })();
 </script>
@@ -1725,14 +1859,19 @@ window.osrsChip = osrsChip;
 
 // --- confirming -----------------------------------------------------------
 
-function confirmAction({ title, message, note, confirm }) {
+/* `danger` colours the confirm button red, for an answer that throws work
+   away. The one dialog serves every call, so its label and colour are set
+   afresh each time: nothing carries over from the call before. */
+function confirmAction({ title, message, note, confirm, danger = false }) {
   const dialog = $("confirmDialog");
   const noteEl = $("confirmNote");
+  const go = $("confirmGo");
   $("confirmTitle").textContent = title;
   $("confirmMessage").textContent = message;
   noteEl.textContent = note || "";
   noteEl.hidden = !note;
-  if (confirm) $("confirmGo").textContent = confirm;
+  go.textContent = confirm || "Confirm";
+  go.classList.toggle("danger-btn", Boolean(danger));
 
   return new Promise((resolve) => {
     const buttons = [...dialog.querySelectorAll("button[value]")];
@@ -3712,6 +3851,15 @@ window.addEventListener("hashchange", render);
     return false;
   }
 
+  /* The board on verify once the puzzle type is switched. A board entered by
+   * hand starts again from the one Enter board by hand gives, SOLVED; one read
+   * from a screenshot (`fromScreenshot`) is kept as it is, since the tiles
+   * were read whatever the type.
+   */
+  function boardForType(board, fromScreenshot) {
+    return fromScreenshot ? board.slice() : SOLVED.slice();
+  }
+
   /* Whether Restart on the walkthrough must ask first: once 3 or more moves
    * have been made (`index`), going back to the first move throws away real
    * progress. Up to 2 it restarts at once.
@@ -3750,6 +3898,137 @@ window.addEventListener("hashchange", render);
       prev: () => jump(index - 1),
       restart: () => jump(0),
       jump,
+    };
+  }
+
+  // --- autoplay ------------------------------------------------------------
+  //
+  // Autoplay makes the walkthrough's moves by itself, one after another, at
+  // the speed of a slider. The slider's position is a number from 0 (Slow) to
+  // 1 (Ultra), with four named stops spaced evenly along it; between two stops
+  // the delay runs in a straight line from one stop's to the other's.
+
+  const AUTOPLAY_STOPS = Object.freeze([
+    Object.freeze({ speed: "slow", at: 0, ms: 2000 }),
+    Object.freeze({ speed: "medium", at: 1 / 3, ms: 1400 }),
+    Object.freeze({ speed: "fast", at: 2 / 3, ms: 800 }),
+    Object.freeze({ speed: "ultra", at: 1, ms: 400 }),
+  ]);
+  const AUTOPLAY_DEFAULT = 2 / 3;        // the slider starts at Fast
+
+  // A position on the slider, 0 to 1. Anything that is not a number is the default.
+  const autoplayPosition = (position) => (typeof position === "number" && !Number.isNaN(position)
+    ? Math.min(1, Math.max(0, position))
+    : AUTOPLAY_DEFAULT);
+
+  // The milliseconds between moves for a slider `position` (0 to 1).
+  function autoplayDelay(position) {
+    const at = autoplayPosition(position);
+    for (let i = 1; i < AUTOPLAY_STOPS.length; i++) {
+      const low = AUTOPLAY_STOPS[i - 1];
+      const high = AUTOPLAY_STOPS[i];
+      if (at <= high.at) {
+        return Math.round(low.ms + ((high.ms - low.ms) * (at - low.at)) / (high.at - low.at));
+      }
+    }
+    return AUTOPLAY_STOPS[AUTOPLAY_STOPS.length - 1].ms;
+  }
+
+  // The name of the stop nearest a slider `position`: "slow", "medium", "fast" or "ultra".
+  function autoplaySpeed(position) {
+    const at = autoplayPosition(position);
+    return AUTOPLAY_STOPS.reduce((best, stop) =>
+      (Math.abs(stop.at - at) < Math.abs(best.at - at) ? stop : best)).speed;
+  }
+
+  /* The Autoplay button's state machine, with the timers handed in so node
+   * can run it on a clock of its own. `state` is "idle", "countdown" (with
+   * `count` going 3, 2, 1, `tickMs` (500 ms) each: only a cue to watch) or
+   * "playing".
+   *
+   * start() counts down, then makes the first move at once with step(), and
+   * after that one more after each delay(), read afresh each time. It stops by
+   * itself once canStep() is false after a move, and will not start while it
+   * is already running or there is no move to make. stop() halts it where it
+   * is, and leaves no timer behind. retime() puts a changed delay() on the
+   * wait already under way, counted from the last move on now(), which is
+   * performance.now unless handed in: a clock that never goes back, unlike
+   * Date.now. onChange() is told of every change of state or count.
+   * `countFrom` is where the countdown starts, for the page to announce.
+   */
+  function autoplay({
+    step, canStep, delay, onChange = () => {},
+    setTimer = setTimeout, clearTimer = clearTimeout, now = () => performance.now(),
+    countFrom = 3, tickMs = 500,
+  }) {
+    let state = "idle";
+    let count = 0;
+    let timer = null;
+    let run = 0;             // which start() a timer belongs to
+    let movedAt = 0;         // when the last move was made
+
+    const schedule = (fn, ms) => {
+      clearTimer(timer);
+      const mine = run;
+      timer = setTimer(() => {
+        timer = null;
+        if (mine === run) fn();
+      }, Math.max(0, ms));
+    };
+
+    function tick() {
+      count--;
+      if (count > 0) {
+        onChange();
+        schedule(tick, tickMs);
+        return;
+      }
+      if (!canStep()) {
+        stop();
+        return;
+      }
+      state = "playing";
+      onChange();
+      move();
+    }
+
+    function move() {
+      const mine = run;
+      step();
+      movedAt = now();
+      if (mine !== run || state !== "playing") return;   // step() stopped it
+      if (canStep()) schedule(move, delay());
+      else stop();
+    }
+
+    function stop() {
+      clearTimer(timer);
+      timer = null;
+      run++;
+      if (state === "idle") return;
+      state = "idle";
+      count = 0;
+      onChange();
+    }
+
+    return {
+      get state() { return state; },
+      get count() { return count; },
+      countFrom,
+      start() {
+        if (state !== "idle" || !canStep()) return false;
+        run++;
+        state = "countdown";
+        count = countFrom;
+        onChange();
+        schedule(tick, tickMs);
+        return true;
+      },
+      stop,
+      retime() {
+        if (state !== "playing" || timer === null) return;
+        schedule(move, delay() - (now() - movedAt));
+      },
     };
   }
 
@@ -3950,7 +4229,13 @@ window.addEventListener("hashchange", render);
     sameStart,
     startOverAsks,
     restartAsks,
+    boardForType,
     walkthrough,
+    AUTOPLAY_STOPS,
+    AUTOPLAY_DEFAULT,
+    autoplayDelay,
+    autoplaySpeed,
+    autoplay,
     tileStyle,
     uploadSize,
     uploadProblem,
@@ -3980,8 +4265,10 @@ window.addEventListener("hashchange", render);
  *               picker and Crop goes back to crop, the square on the part
  *               that was read
  *     solution  one move at a time on the puzzle's own artwork; tapping the
- *               tile to move is the same as Next. Modify Board goes back one
- *               step, to verify as it was when Solve was pressed
+ *               tile to move is the same as Next. Autoplay presses Next by
+ *               itself at the speed slider's pace (PuzzleBoxModel.autoplay).
+ *               Modify Board goes back one step, to verify as it was when
+ *               Solve was pressed
  *
  * showVerify() is the way into verify, whether the board was entered by hand,
  * read from a picture, or brought back by Modify Board.
@@ -3990,8 +4277,8 @@ window.addEventListener("hashchange", render);
  * read (PuzzleBoxModel.uploadSize). It is held only in `shot`, a variable of
  * this page: never in storage, never on disk. It is let go as soon as it is no
  * longer needed -- a new upload, Retry, Cancel back to the start, a board
- * entered by hand, leaving the page. It outlives a solution, because Modify Board goes
- * back to verify with What we saw beside the board.
+ * entered by hand, leaving the page. It outlives a solution, because Modify
+ * Board goes back to verify with What we saw beside the board.
  *
  * All the board logic is web/tools/puzzle-box-model.js (window.PuzzleBoxModel);
  * this file only draws. The solution is worked out once, and stepping through
@@ -4004,6 +4291,7 @@ window.addEventListener("hashchange", render);
   const PICKER_PX = 46;          // a tile at the sprite's own size
   const DRAG_PX = 6;             // a press that travels less than this is a tap
   const LIFT = 1.1;              // how much a dragged tile grows
+  const CLICK_GUARD_MS = 500;    // how long a handled press waits for its click
   const SAW_PX = 480;            // the "what we saw" canvas, in its own pixels
   const CROP_VIEW = 0.6;         // the crop picture's most height, of the window's
   const UPLOAD_ERRORS = {
@@ -4012,6 +4300,17 @@ window.addEventListener("hashchange", render);
     damaged: "That image couldn't be opened. It may be damaged, so try another screenshot.",
   };
   const FORMAT_ERROR = "That file type isn't supported. Upload a PNG, JPEG or WebP screenshot.";
+  // What askingFirst asks: before a fresh start, and before Retry's new file.
+  const START_OVER_WORDS = Object.freeze({
+    title: "Start over?",
+    message: "This clears your board so you can begin again.",
+    confirm: "Start over",
+  });
+  const RETRY_WORDS = Object.freeze({
+    title: "Use this screenshot?",
+    message: "This replaces your current board with a reading of the new screenshot.",
+    confirm: "Use it",
+  });
   // The messages prepareShot() refuses with: the only ones shown as they are.
   const SHOWN_UPLOAD_ERRORS = [...Object.values(UPLOAD_ERRORS), FORMAT_ERROR];
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -4021,6 +4320,13 @@ window.addEventListener("hashchange", render);
     down: "down",
     left: "left",
     right: "right",
+  };
+  // The names of PuzzleBoxModel.AUTOPLAY_STOPS, under the speed slider.
+  const SPEED_NAMES = {
+    slow: "Slow",
+    medium: "Medium",
+    fast: "Fast",
+    ultra: "Ultra",
   };
 
   function el(tag, className, text) {
@@ -4171,6 +4477,7 @@ window.addEventListener("hashchange", render);
       let boardSetUp = false;             // verify has been shown since the last fresh start
       let drag = null;                    // the press on a verify tile, if any
       let dropped = false;                // the next pointer click ends a drag
+      let droppedTimer = 0;               // when `dropped` stops waiting (guardClick)
       let shot = null;                    // the screenshot (prepareShot), if any
       let crop = null;                    // the crop square, in shot pixels
       let reading = null;                 // what verify shows came from this reading, if any
@@ -4216,12 +4523,8 @@ window.addEventListener("hashchange", render);
           takeFile(file);
           return;
         }
-        /* Chosen through Retry on verify: only now, with a file in hand, is
-           the board there given up, and only if the player agrees. */
-        askingFirst(() => {
-          startOver();
-          takeFile(file);
-        })();
+        // Chosen through Retry on verify: asked only now, with a file in hand.
+        askingFirst(() => retryWith(file), RETRY_WORDS)();
       });
       const uploadBtn = el("label", "primary-btn pb-upload-btn");
       uploadBtn.append(fileInput, el("span", "", "Upload Screenshot"));
@@ -4311,6 +4614,15 @@ window.addEventListener("hashchange", render);
       const typeButtons = Model.PUZZLES.map((entry) => {
         const choice = button("pb-type", undefined, () => {
           if (requests.busy) return;
+          // A board entered by hand starts again for the new puzzle; one read
+          // from a screenshot is kept (PuzzleBoxModel.boardForType).
+          if (entry.id !== puzzle) {
+            board = Model.boardForType(board, Boolean(reading));
+            if (!reading) {
+              selected = null;
+              uncertain.clear();
+            }
+          }
           puzzle = entry.id;
           changed();
         });
@@ -4372,8 +4684,8 @@ window.addEventListener("hashchange", render);
 
       const warnings = el("ul", "pb-warnings");
 
-      /* Two rows: Cancel and Solve always; Retry and Crop under them when the
-         board came from a screenshot. */
+      /* Two rows: Cancel and Solve, then Retry and Crop when the board came
+         from a screenshot, or Upload Screenshot when it was entered by hand. */
       const solveBtn = button("primary-btn pb-solve", "Solve", runSolve);
       // After Modify Board, back to the walkthrough where it was, unsolved.
       // Otherwise back to the start, which gives up the board, so it asks.
@@ -4394,16 +4706,18 @@ window.addEventListener("hashchange", render);
       const verifyCropBtn = button("secondary-btn pb-crop-hand", "Crop",
         () => showCrop(reading && reading.crop));
       verifyCropBtn.setAttribute("aria-label", "Crop by hand");
+      // A board entered by hand: a screenshot after all, from the start.
+      const verifyUpload = button("secondary-btn pb-new", "Upload Screenshot",
+        askingFirst(startOver));
       const verifyActions = el("div", "toolactions pb-verify-main");
       verifyActions.append(verifyCancel, solveBtn);
-      const shotActions = el("div", "toolactions pb-verify-shot");
-      shotActions.append(verifyRetry, verifyCropBtn);
-      shotActions.hidden = true;
+      const moreActions = el("div", "toolactions pb-verify-more");
+      moreActions.append(verifyRetry, verifyCropBtn, verifyUpload);
 
       screen("verify").append(
         el("p", "dict pagehint", "Check this matches your puzzle box. Drag one tile onto another, or tap both, to swap them. Tap one tile twice to change it."),
         types, typeName, compare, warnings,
-        el("div", "pb-status-slot"), verifyActions, shotActions);
+        el("div", "pb-status-slot"), verifyActions, moreActions);
 
       // --- the tile picker -------------------------------------------------
 
@@ -4472,9 +4786,17 @@ window.addEventListener("hashchange", render);
       arrowPath.setAttribute("d", "M12 3 L21 13 H15.5 V21 H8.5 V13 H3 Z");
       arrow.append(arrowPath);
 
-      const prevBtn = button("secondary-btn pb-prev", "Previous",
-        () => step(() => walk.prev()));
-      const goNext = () => step(() => walk.next());
+      /* Every move the player asks for stops Autoplay first; stepForward is
+         Autoplay's own move, which does not. */
+      const prevBtn = button("secondary-btn pb-prev", "Previous", () => {
+        autoplay.stop();
+        step(() => walk.prev());
+      });
+      const stepForward = () => step(() => walk.next());
+      const goNext = () => {
+        autoplay.stop();
+        stepForward();
+      };
       const nextBtn = button("primary-btn pb-next", "Next", goNext);
       const restartBtn = button("secondary-btn pb-restart", "Restart", restartWalk);
       /* The last move hands the focus to Restart, so Enter held down on that
@@ -4500,18 +4822,83 @@ window.addEventListener("hashchange", render);
 
       // One step back, to verify as it was at Solve: the board the walk
       // started from, not the one it is at.
-      const modifyBtn = button("secondary-btn pb-modify", "Modify Board", modifyBoard);
+      const modifyBtn = button("secondary-btn pb-modify", "Modify", modifyBoard);
       modifyBtn.title = "Go back to the board you solved, to correct it and solve again";
+      // Gives up the whole puzzle for the start screen, so it always asks.
+      const walkCancel = button("secondary-btn pb-cancel", "Cancel", cancelPuzzle);
+      /* Autoplay, beside Modify: disabled while it counts down 3..., 2..., 1...,
+         then Stop while it makes the moves by itself. Its labels all sit in
+         one grid cell, the hidden ones only sizing it, so the button keeps the
+         width of the longest and nothing beside it moves as the label changes. */
+      const autoplayBtn = button("primary-btn pb-autoplay", undefined, toggleAutoplay);
+      const autoplayLabel = el("span", "pb-autoplay-label", "Autoplay");
+      autoplayBtn.append(autoplayLabel);
+      // Any digit sizes the countdown: they are all one width (tabular-nums).
+      for (const text of ["Autoplay", "Stop",
+        "{n}...".replace("{n}", "3")]) {
+        const sizer = el("span", "pb-autoplay-sizer", text);
+        sizer.setAttribute("aria-hidden", "true");
+        autoplayBtn.append(sizer);
+      }
+      /* The countdown hands the focus back to Stop, so Enter held down on
+         Autoplay would otherwise run on into Stop as the key repeats. */
+      autoplayBtn.addEventListener("keydown", (event) => {
+        if (event.repeat) event.preventDefault();
+      });
       const editActions = el("div", "toolactions pb-editing");
-      editActions.append(modifyBtn);
+      editActions.append(walkCancel, modifyBtn, autoplayBtn);
+
+      /* Autoplay's speed: a slider from Slow to Ultra with no steps between
+         (PuzzleBoxModel.autoplayDelay), never disabled, so it can be set
+         before Autoplay is pressed. It keeps its place while the tool is open. */
+      const speedBox = el("div", "pb-speed");
+      const speed = el("input", "pb-speed-input");
+      speed.type = "range";
+      speed.min = "0";
+      speed.max = "1";
+      speed.step = "any";      // continuous; arrow keys move it by a hundredth
+      speed.value = String(Model.AUTOPLAY_DEFAULT);
+      speed.setAttribute("aria-label", "Autoplay speed");
+      speed.addEventListener("input", () => {
+        paintSpeed();
+        autoplay.retime();     // the wait under way takes the new speed
+      });
+      // The names under the stops; aria-valuetext reads the same out.
+      const speedMarks = el("div", "pb-speed-marks");
+      speedMarks.setAttribute("aria-hidden", "true");
+      for (const stop of Model.AUTOPLAY_STOPS) {
+        const mark = el("span", "pb-speed-mark", SPEED_NAMES[stop.speed]);
+        mark.style.setProperty("--at", String(stop.at));
+        speedMarks.append(mark);
+      }
+      // Says once that the countdown has begun; the button counts visibly.
+      const autoplayNews = el("p", "pb-autoplay-news");
+      autoplayNews.setAttribute("aria-live", "polite");
+      speedBox.append(speed, speedMarks, autoplayNews);
 
       // A disclosure, closed to begin with, and always the last thing on screen.
       const allMoves = el("details", "pb-all-moves");
       const moves = el("ol", "pb-moves");
       allMoves.append(el("summary", "", "Show All Moves"), moves);
 
-      screen("solution").append(summary, count, walkBoard,
-        stepActions, editActions, el("div", "pb-status-slot"), allMoves);
+      screen("solution").append(summary, count, walkBoard, stepActions, editActions,
+        speedBox, el("div", "pb-status-slot"), allMoves);
+
+      /* Timers only ever run while the walkthrough is on screen: anything
+         else the player does there stops it first, and so does leaving the
+         screen, the page going out of sight, or the tool closing. */
+      const autoplay = Model.autoplay({
+        step: stepForward,
+        canStep: () => Boolean(walk && walk.current()) && root.dataset.screen === "solution",
+        delay: () => Model.autoplayDelay(Number(speed.value)),
+        onChange: paintAutoplay,
+        setTimer: (fn, ms) => window.setTimeout(fn, ms),
+        clearTimer: (id) => window.clearTimeout(id),
+      });
+      const stopWhenHidden = () => {
+        if (document.hidden) autoplay.stop();
+      };
+      document.addEventListener("visibilitychange", stopWhenHidden);
 
       // --- screens ---------------------------------------------------------
 
@@ -4523,10 +4910,12 @@ window.addEventListener("hashchange", render);
         const active = document.activeElement;
         const moveFocus = focusOnShow && (!active || active === document.body
           || (root.contains(active) && !target.contains(active)));
+        autoplay.stop();
         requests.invalidate();
         selected = null;
         endDrag();
         dropped = false;
+        clearTimeout(droppedTimer);
         cropDrag = null;
         if (picker.open) picker.close();
         for (const [key, section] of screens) section.hidden = key !== name;
@@ -4555,8 +4944,8 @@ window.addEventListener("hashchange", render);
          { uncertain: [positions], warnings: [strings], crop: [x, y, size] }.
          `shown` is for Modify Board only: { uncertain, warnings } as verify
          showed them at Solve, which the corrections made by then may have
-         thinned out from the reading's own. It also brings Cancel, back to the
-         walkthrough. */
+         thinned out from the reading's own. It also decides where Cancel goes:
+         with it, back to the walkthrough; without, to the start screen. */
       function showVerify(nextBoard, puzzleId, recognition, shown = null) {
         // Nothing more is wanted from a screenshot once a board is entered by hand.
         if (!recognition) releaseShot();
@@ -4579,7 +4968,26 @@ window.addEventListener("hashchange", render);
       function startOver() {
         releaseShot();
         boardSetUp = false;
+        modifying = false;
+        walk = null;            // and the walkthrough, if there was one
+        walkStart = null;
+        steps = [];
+        moves.replaceChildren();
         showScreen("upload");
+      }
+
+      /* Cancel on the walkthrough: the board, the screenshot and the solution
+         all go, back to the start screen. Asked every time, in red. */
+      async function cancelPuzzle() {
+        autoplay.stop();
+        const agreed = await confirmAction({
+          title: "Cancel this puzzle?",
+          message: "This clears your board, screenshot and solution and takes you back to the start.",
+          confirm: "Clear everything",
+          danger: true,
+        });
+        if (!agreed || !root.isConnected || root.dataset.screen !== "solution") return;
+        startOver();
       }
 
       /* `action`, a fresh start, behind a question when it would throw away a
@@ -4588,14 +4996,13 @@ window.addEventListener("hashchange", render);
          ahead even if a reading or a solve finished while the question was
          open and moved the screen on: starting over drops anything still out.
          Only a tool that has been closed meanwhile does nothing. */
-      function askingFirst(action) {
+      function askingFirst(action, words = START_OVER_WORDS) {
         return async () => {
           const from = root.dataset.screen;
           if (Model.startOverAsks(from, boardSetUp)) {
             const agreed = await confirmAction({
-              title: "Start over?",
-              message: "This clears your board so you can begin again.",
-              confirm: "Start over",
+              ...words,
+              danger: true,     // a set-up board is thrown away
             });
             if (!agreed || !root.isConnected) return;
           }
@@ -4620,6 +5027,7 @@ window.addEventListener("hashchange", render);
          pressed, to be corrected and solved again. Nothing is lost, so it does
          not ask. */
       function modifyBoard() {
+        autoplay.stop();
         if (!walk || !walkStart) return;
         // The screenshot is kept while the walkthrough is open; without it, a
         // reading has nothing to show.
@@ -4658,7 +5066,10 @@ window.addEventListener("hashchange", render);
         fileInput.disabled = busy;
         cropReadBtn.disabled = busy;
         cropByHandBtn.hidden = !shot || busy;
-        shotActions.hidden = !shot || !reading;
+        const fromShot = Boolean(shot && reading);
+        verifyRetry.hidden = !fromShot;
+        verifyCropBtn.hidden = !fromShot;
+        verifyUpload.hidden = fromShot;
         verifyRetry.disabled = busy;
         verifyCropBtn.disabled = busy;
         solveBtn.disabled = busy || !Model.problems(board).ok;
@@ -4669,10 +5080,29 @@ window.addEventListener("hashchange", render);
       /* A file chosen or dropped: checked, shrunk and encoded (prepareShot),
          then read. Refusals are shown on the upload screen. */
       async function takeFile(file) {
-        if (!file) return;
-        const mine = requests.begin();
-        if (mine === null) return;       // one is already being read
+        if (!file || requests.busy) return;   // one is already being read
         releaseShot();
+        const prepared = await prepareHere(file);
+        if (prepared) useShot(prepared);
+      }
+
+      /* Retry's file, after a yes: the board, screenshot and reading on verify
+         stay until the new file has been checked and shrunk. One that is
+         refused leaves them as they were, with its message in the status
+         line; one that is good starts over with it, as a fresh upload. */
+      async function retryWith(file) {
+        const prepared = await prepareHere(file);
+        if (!prepared) return;
+        startOver();
+        useShot(prepared);
+      }
+
+      /* `file` through prepareShot, on whatever screen is showing, which is
+         held still meanwhile. The prepared screenshot, or null: refused (the
+         message is shown) or no longer wanted (the page moved on). */
+      async function prepareHere(file) {
+        const mine = requests.begin();
+        if (mine === null) return null;  // one is already being read
         paintBusy();
         flash("Reading…");
 
@@ -4692,13 +5122,18 @@ window.addEventListener("hashchange", render);
         requests.end(mine);
         if (!requests.isCurrent(mine)) {  // the page moved on meanwhile
           if (prepared) releaseShotData(prepared);
-          return;
+          return null;
         }
+        paintBusy();
         if (problem) {
-          paintBusy();
           flash(problem, true);
-          return;
+          return null;
         }
+        return prepared;
+      }
+
+      // A prepared screenshot becomes the one on hand, and is read.
+      function useShot(prepared) {
         shot = prepared;
         preview.src = shot.url;
         preview.hidden = false;
@@ -4876,9 +5311,20 @@ window.addEventListener("hashchange", render);
 
       // --- dragging a tile -------------------------------------------------
 
+      /* The click a browser may make from a press already handled (a drag, or
+         a touch tap) comes straight after it, or not at all. `dropped` waits
+         for it only briefly, so that a later click with no press before it,
+         from assistive technology, is never taken for one. */
+      function guardClick() {
+        dropped = true;
+        clearTimeout(droppedTimer);
+        droppedTimer = setTimeout(() => { dropped = false; }, CLICK_GUARD_MS);
+      }
+
       function pressCell(event, position) {
         if (drag || !event.isPrimary || event.button !== 0 || requests.busy) return;
         dropped = false;
+        clearTimeout(droppedTimer);
         const cell = cells[position].cell;
         cell.setPointerCapture(event.pointerId);
         drag = {
@@ -4931,7 +5377,7 @@ window.addEventListener("hashchange", render);
         const to = positionAt(event.clientX, event.clientY);
         endDrag();
         if (!moved && !touch) return;  // a mouse or pen tap: its click handles it
-        dropped = true;                // any click that follows is this press's
+        guardClick();                  // any click that follows is this press's
         if (!moved) {                  // a touch tap (the touchend listener)
           tapCell(from);
           return;
@@ -5100,6 +5546,7 @@ window.addEventListener("hashchange", render);
           const jump = button("pb-move",
             `${index + 1}. ${move.tile} ${ARROWS[move.direction]}`,
             () => {
+              autoplay.stop();
               step(() => walk.jump(index));
               walkBoard.scrollIntoView({ block: "nearest" });
             });
@@ -5140,6 +5587,7 @@ window.addEventListener("hashchange", render);
          have been made it asks first (PuzzleBoxModel.restartAsks); no answer
          changes nothing. */
       async function restartWalk() {
+        autoplay.stop();       // before any question is asked
         if (!walk) return;
         if (Model.restartAsks(walk.index)) {
           const asked = walk;
@@ -5153,6 +5601,64 @@ window.addEventListener("hashchange", render);
         }
         walk.restart();
         paintWalk();
+      }
+
+      // --- autoplay --------------------------------------------------------
+
+      // Autoplay starts the countdown and Stop stops; during the countdown the
+      // button is disabled.
+      function toggleAutoplay() {
+        if (autoplay.state === "idle") autoplay.start();
+        else if (autoplay.state === "playing") autoplay.stop();
+      }
+
+      let autoplayRefocus = false;   // the countdown disabled Autoplay while it had the focus
+
+      function paintAutoplay() {
+        const { state } = autoplay;
+        const hadFocus = document.activeElement === autoplayBtn;
+        autoplayLabel.textContent = state === "countdown"
+          ? "{n}...".replace("{n}", autoplay.count)
+          : state === "playing" ? "Stop" : "Autoplay";
+        autoplayBtn.disabled = state === "countdown"
+          || (state === "idle" && !(walk && walk.current()));
+        // Disabled while it counts, but the digit is there to be read.
+        autoplayBtn.classList.toggle("is-counting", state === "countdown");
+        if (state !== "countdown") autoplayNews.textContent = "";
+        else if (!autoplayNews.textContent) {
+          autoplayNews.textContent = "Autoplay starts after a count of {n}.".replace("{n}", autoplay.countFrom);
+        }
+
+        /* A disabled button would drop the focus to the page. Through the
+           countdown it comes back to the button once that is Stop, unless the
+           player has put it somewhere meanwhile; at the last move, where
+           Autoplay stays disabled, it goes to Restart. */
+        if (autoplayBtn.disabled) {
+          if (hadFocus && state === "countdown") {
+            autoplayRefocus = true;
+          } else if (hadFocus) {
+            const other = [restartBtn, prevBtn].find((node) => !node.disabled);
+            if (other) other.focus({ preventScroll: true });
+          }
+        } else if (autoplayRefocus) {
+          autoplayRefocus = false;
+          const active = document.activeElement;
+          if ((!active || active === document.body || active === autoplayBtn)
+              && root.dataset.screen === "solution") {
+            autoplayBtn.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      // The slider's fill, and what a screen reader says of its position.
+      function paintSpeed() {
+        const position = Number(speed.value);
+        const seconds = Math.round(Model.autoplayDelay(position) / 100) / 10;
+        speed.style.setProperty("--speed", String(position));
+        speed.setAttribute("aria-valuetext",
+          (seconds === 1 ? "{speed}, 1 second between moves" : "{speed}, {s} seconds between moves")
+            .replace("{speed}", SPEED_NAMES[Model.autoplaySpeed(position)])
+            .replace("{s}", seconds));
       }
 
       function paintTileArt() {
@@ -5211,6 +5717,7 @@ window.addEventListener("hashchange", render);
         prevBtn.disabled = walk.index === 0;
         restartBtn.disabled = walk.index === 0;
         nextBtn.disabled = !move;
+        paintAutoplay();       // disabled at the last move, as Next is
         if (hadFocus) {
           (move ? tiles.get(move.tile).node : restartBtn).focus({ preventScroll: true });
         } else {
@@ -5234,6 +5741,7 @@ window.addEventListener("hashchange", render);
       // --- the page --------------------------------------------------------
 
       page.append(root);
+      paintSpeed();
       showScreen("upload");
       focusOnShow = true;      // from here on, a screen change keeps the focus
 
@@ -5249,12 +5757,15 @@ window.addEventListener("hashchange", render);
       resizes.observe(cropFrame);
 
       return () => {
+        autoplay.stop();       // no timer outlives the tool
+        document.removeEventListener("visibilitychange", stopWhenHidden);
         document.removeEventListener("dragover", refuseStrayDrop);
         document.removeEventListener("drop", refuseStrayDrop);
         requests.invalidate();
         releaseShot();
         selected = null;       // so the picker's close handler does nothing
         endDrag();
+        clearTimeout(droppedTimer);
         resizes.disconnect();
         if (picker.open) picker.close();
         statusHome.append(status);

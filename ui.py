@@ -286,8 +286,22 @@ VALUES: dict[str, object] = {
     "pb_cancel_puzzle_message": "This clears your board, screenshot and solution and takes you back to the start.",
     "pb_cancel_puzzle_confirm": "Clear everything",
     "pb_show_all": "Show All Moves",
-    "pb_modify_board": "Modify Board",
+    "pb_modify_board": "Modify",
     "pb_modify_board_title": "Go back to the board you solved, to correct it and solve again",
+    # Autoplay: makes the moves by itself, at the speed slider's pace.
+    "pb_autoplay": "Autoplay",
+    "pb_autoplay_stop": "Stop",
+    # The countdown on the Autoplay button; {n} is 3, then 2, then 1.
+    "pb_autoplay_count": "{n}...",
+    # {n} is where the countdown starts (PuzzleBoxModel.autoplay's countFrom).
+    "pb_autoplay_starting": "Autoplay starts after a count of {n}.",
+    "pb_speed_label": "Autoplay speed",
+    "pb_speed_slow": "Slow",
+    "pb_speed_medium": "Medium",
+    "pb_speed_fast": "Fast",
+    # The slider's value as read out: the nearest stop's name, then the time.
+    "pb_speed_valuetext": "{speed}, {s} seconds between moves",
+    "pb_speed_valuetext_one": "{speed}, 1 second between moves",
     "pb_summary": "Solved in {n} moves.",
     "pb_summary_one": "Solved in 1 move.",
     "pb_next_move": "Slide tile {tile} {direction}",
