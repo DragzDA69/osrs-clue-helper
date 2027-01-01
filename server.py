@@ -5,7 +5,8 @@ Serves web/index.html and answers its requests by calling the solvers in
 clues/, so the page and the Python behind it can never drift apart.
 
     python server.py             ->  http://127.0.0.1:8000
-    python server.py --port 9000 --no-browser
+    python server.py -o          ->  the same, and open the page in a browser
+    python server.py --port 9000
     python server.py --lan       ->  also on this network (phones on the same Wi-Fi)
 
 While it is running:
@@ -310,7 +311,7 @@ def parse_args(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description="Local web app for Clue Helper.")
     ap.add_argument("-p", "--port", type=int, default=8000)
-    ap.add_argument("--no-browser", action="store_true", help="don't open a browser")
+    ap.add_argument("-o", "--open", action="store_true", help="open the page in a browser")
     ap.add_argument("--lan", action="store_true",
                     help="serve on this network too (phones on the same Wi-Fi)")
     return ap.parse_args(argv)
@@ -320,7 +321,7 @@ def option_args(args) -> list[str]:
     """The options given, for the header."""
     given = ["--lan"] if args.lan else []
     given += ["--port {}".format(args.port)] if args.port != 8000 else []
-    return given + (["--no-browser"] if args.no_browser else [])
+    return given + (["--open"] if args.open else [])
 
 
 def print_header(args) -> None:
@@ -384,7 +385,7 @@ def run(argv=None) -> None:
     hotkeys = has_console_keyboard()
     key_thread = None
 
-    open_browser = not args.no_browser
+    open_browser = args.open
     first = True
     style().style_tab()
     print_header(args)

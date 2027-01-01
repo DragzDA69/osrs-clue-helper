@@ -13,7 +13,8 @@ It runs two ways from one set of sources:
 
 ```
 python server.py                 ->  http://127.0.0.1:8000
-python server.py --port 9000 --no-browser
+python server.py -o              ->  the same, and open the page in a browser
+python server.py --port 9000
 python server.py --lan           ->  also on this network, for a phone on the same Wi-Fi
 ```
 
