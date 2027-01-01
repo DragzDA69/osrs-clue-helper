@@ -195,9 +195,27 @@ test("a sound nested deeper than one group is known", { skip }, () => {
 
 // --- Web Audio: loaded ahead, a fresh copy on every play ----------------------
 
+/* A decoded sound: one channel at 1000 samples a second, so a 20 ms window is
+   20 samples. */
+function decoded(url, samples, sampleRate = 1000) {
+  return {
+    decoded: url,
+    numberOfChannels: 1,
+    sampleRate,
+    length: samples.length,
+    getChannelData: () => samples,
+  };
+}
+
+// A steady tone at `amplitude`: its loudness is exactly the amplitude.
+const steady = (amplitude, length = 200) =>
+  Float32Array.from({ length }, (_, i) => (i % 2 ? -amplitude : amplitude));
+
 /* The library with a fake Web Audio and fetch beside the fake Audio. `fail`
-   is sounds whose fetch fails, `bad` sounds that will not decode. */
-function loadWebAudio({ stored = "1", fail = [], bad = [], document = null } = {}) {
+   is sounds whose fetch fails, `bad` sounds that will not decode. `samples`
+   gives a sound's decoded audio; any other is a steady 0.1, which is already
+   at the level every sound is brought to. */
+function loadWebAudio({ stored = "1", fail = [], bad = [], samples = {}, document = null } = {}) {
   const made = [];
   const fetched = [];
   const contexts = [];
@@ -214,13 +232,17 @@ function loadWebAudio({ stored = "1", fail = [], bad = [], document = null } = {
       this.state = "suspended";
       this.log = [];
       this.voices = [];
+      this.gains = [];
       this.destination = { name: "speakers" };
       contexts.push(this);
     }
     resume() { this.log.push("resume"); this.state = "running"; return Promise.resolve(); }
+    // The first gain made is the library's volume; every later one levels a sound.
     createGain() {
-      this.gain = { gain: { value: 1 }, connect(to) { this.to = to; } };
-      return this.gain;
+      const node = { gain: { value: 1 }, connect(to) { this.to = to; } };
+      this.gains.push(node);
+      if (!this.gain) this.gain = node;
+      return node;
     }
     createBuffer() { return { silent: true }; }
     createBufferSource() {
@@ -235,7 +257,9 @@ function loadWebAudio({ stored = "1", fail = [], bad = [], document = null } = {
     }
     decodeAudioData(data) {
       return bad.includes(data.url) ? Promise.reject(new Error("bad"))
-        : Promise.resolve({ decoded: data.url });
+        : Promise.resolve(data.url in samples
+          ? decoded(data.url, ...[].concat(samples[data.url]))
+          : decoded(data.url, steady(0.1)));
     }
   }
   const fetch = (url) => {
@@ -260,7 +284,9 @@ function loadWebAudio({ stored = "1", fail = [], bad = [], document = null } = {
   vm.runInNewContext(readFileSync(SOUNDS_JS, "utf8"), context, { filename: SOUNDS_JS });
   // The sounds played, not the silence that unlocks a phone.
   const voices = () => (contexts[0] ? contexts[0].voices.filter((v) => !v.buffer.silent) : []);
-  return { Sounds: context.Sounds, made, fetched, contexts, voices };
+  // The gain a sound's copies go through, and what that is set to.
+  const trim = (voice) => contexts[0].gains.find((node) => node === voice.to);
+  return { Sounds: context.Sounds, made, fetched, contexts, voices, trim };
 }
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
@@ -289,8 +315,21 @@ test("web audio: sound left off loads nothing until it is turned on", { skip }, 
   assert.deepEqual(fetched, allSounds(Sounds));
 });
 
+test("web audio: turning sound off keeps what is loaded, ready for turning it back on", { skip }, async () => {
+  const { Sounds, fetched, voices } = loadWebAudio({ stored: null });
+  Sounds.setEnabled(true);
+  await settle();
+  Sounds.setEnabled(false);
+  Sounds.play(Sounds.LIBRARY.lightBox.press);
+  assert.equal(voices().length, 0, "nothing plays while off");
+  Sounds.setEnabled(true);
+  assert.deepEqual(fetched, allSounds(Sounds), "nothing fetched again");
+  Sounds.play(Sounds.LIBRARY.lightBox.press);
+  assert.equal(voices().length, 1, "plays at once, decoded");
+});
+
 test("web audio: a play is a fresh copy, at half volume, woken first", { skip }, async () => {
-  const { Sounds, contexts, voices, made } = loadWebAudio();
+  const { Sounds, contexts, voices, made, trim } = loadWebAudio();
   await settle();
   const sound = Sounds.LIBRARY.puzzleBox.tileMoved;
   Sounds.play(sound);
@@ -299,8 +338,9 @@ test("web audio: a play is a fresh copy, at half volume, woken first", { skip },
   assert.equal(ctx.gain.gain.value, 0.5);
   assert.equal(ctx.gain.to, ctx.destination);
   assert.equal(voices().length, 1);
-  assert.deepEqual(voices()[0].buffer, { decoded: sound });
-  assert.equal(voices()[0].to, ctx.gain);
+  assert.equal(voices()[0].buffer.decoded, sound);
+  assert.ok(trim(voices()[0]), "through the gain that levels it");
+  assert.equal(trim(voices()[0]).to, ctx.gain);
   assert.deepEqual(voices()[0].log, ["start"]);
   assert.equal(made.length, 0, "no element");
 });
@@ -347,16 +387,53 @@ test("web audio: stop and stopAll stop the copies playing", { skip }, async () =
   assert.deepEqual(voices()[1].log, ["start", "stop"], "not stopped twice");
 });
 
-test("web audio: a sound not loaded yet plays through an element", { skip }, async () => {
-  const { Sounds, made, voices } = loadWebAudio();
+test("web audio: a sound still loading plays once it has loaded, not through an element", { skip }, async () => {
+  const { Sounds, made, voices, trim } = loadWebAudio();
   const sound = Sounds.LIBRARY.shared.buttonSelected;
   Sounds.play(sound);                    // before anything has decoded
-  assert.equal(made.length, 1);
-  assert.deepEqual(made[0].log, ["pause", "time=0", "play"]);
+  assert.equal(voices().length, 0);
+  assert.equal(made.length, 0, "no element");
   await settle();
-  Sounds.play(sound);
   assert.equal(voices().length, 1);
-  assert.equal(made.length, 1);
+  assert.equal(voices()[0].buffer.decoded, sound);
+  assert.ok(trim(voices()[0]), "levelled");
+  assert.equal(made.length, 0);
+});
+
+test("web audio: asked for again while loading, a sound plays once", { skip }, async () => {
+  const { Sounds, voices } = loadWebAudio();
+  const sound = Sounds.LIBRARY.lightBox.press;
+  for (let i = 0; i < 3; i++) Sounds.play(sound);
+  await settle();
+  assert.equal(voices().length, 1);
+});
+
+test("web audio: stopped, or sound turned off, while loading plays nothing", { skip }, async () => {
+  const { Sounds, voices } = loadWebAudio();
+  const { tileMoved, completed } = Sounds.LIBRARY.puzzleBox;
+  const reset = Sounds.LIBRARY.shared.boardReset;
+  Sounds.play(tileMoved);
+  Sounds.stop(tileMoved);
+  Sounds.play(completed);
+  Sounds.stopAll();
+  await settle();
+  assert.equal(voices().length, 0);
+
+  const later = loadWebAudio();
+  later.Sounds.play(reset);
+  later.Sounds.setEnabled(false);
+  await settle();
+  assert.equal(later.voices().length, 0);
+});
+
+test("web audio: a sound that fails while a play waits for it plays through an element", { skip }, async () => {
+  const gone = loadWebAudio({ stored: null }).Sounds.LIBRARY.lightBox.solved;
+  const { Sounds, made, voices } = loadWebAudio({ fail: [gone] });
+  Sounds.play(gone);
+  assert.equal(made.length, 0);
+  await settle();
+  assert.deepEqual(made.map((audio) => audio.src), [gone]);
+  assert.equal(voices().length, 0);
 });
 
 test("web audio: a sound that fails to fetch or decode plays through an element", { skip }, async () => {
@@ -404,4 +481,79 @@ test("web audio: with sound off a tap wakes nothing", { skip }, () => {
   const { contexts } = loadWebAudio({ stored: null, document });
   listeners.pointerdown();
   assert.equal(contexts.length, 0);
+});
+
+// --- levelling: every sound brought to the same loudness ---------------------
+
+/* The gain each named sound was given, once everything has decoded. */
+async function levelled(samples) {
+  const { Sounds, voices, trim } = loadWebAudio({ samples: samples(loadWebAudio({ stored: null }).Sounds.LIBRARY) });
+  await settle();
+  return (sound) => {
+    Sounds.play(sound);
+    return trim(voices().at(-1)).gain.value;
+  };
+}
+
+const near = (actual, expected) =>
+  assert.ok(Math.abs(actual - expected) < 1e-6, `${actual} is not ${expected}`);
+
+test("levelling: a loud sound is turned down and a quiet one up, to the same level", { skip }, async () => {
+  let loud, quiet;
+  const gain = await levelled((lib) => {
+    ({ press: loud } = lib.lightBox);
+    ({ tileMoved: quiet } = lib.puzzleBox);
+    return { [loud]: steady(0.5), [quiet]: steady(0.05) };
+  });
+  near(gain(loud), 0.2);                 // 0.5 down to 0.1
+  near(gain(quiet), 2);                  // 0.05 up to 0.1
+});
+
+test("levelling: a sound already at the level is left alone", { skip }, async () => {
+  let sound;
+  const gain = await levelled((lib) => {
+    sound = lib.shared.boardReset;
+    return {};                           // every sound a steady 0.1
+  });
+  near(gain(sound), 1);
+});
+
+test("levelling: a quiet tail does not make a sound count as softer", { skip }, async () => {
+  let sound;
+  const gain = await levelled((lib) => {
+    sound = lib.puzzleBox.completed;
+    const tail = new Float32Array(1000).fill(0.0005);
+    return { [sound]: Float32Array.from([...steady(0.1, 100), ...tail]) };
+  });
+  near(gain(sound), 1);
+});
+
+test("levelling: a nearly silent sound is raised by 12 dB at most", { skip }, async () => {
+  let sound;
+  const gain = await levelled((lib) => {
+    sound = lib.shared.buttonSelected;
+    return { [sound]: steady(0.001) };
+  });
+  near(gain(sound), 10 ** (12 / 20));
+});
+
+test("levelling: a sound is never raised past full scale", { skip }, async () => {
+  // A click: one sample at 0.8 in every 400, silence between. Its loudness
+  // (0.04) asks for 2.5 times, but its peak allows only 1.25.
+  let sound;
+  const gain = await levelled((lib) => {
+    sound = lib.shared.buttonDeselected;
+    const clicks = Float32Array.from({ length: 4000 }, (_, i) => (i % 400 ? 0 : 0.8));
+    return { [sound]: [clicks, 20000] };
+  });
+  near(gain(sound), 1.25);
+});
+
+test("levelling: silence is left as it is", { skip }, async () => {
+  let sound;
+  const gain = await levelled((lib) => {
+    sound = lib.lightBox.solved;
+    return { [sound]: new Float32Array(100) };
+  });
+  near(gain(sound), 1);
 });

@@ -673,7 +673,7 @@ button.secondary-btn {
 
 /* What to do first, above the board. It is emptied once that step is done but
    keeps its height, so the board and the buttons below do not jump upward
-   just as a finger is lifting off Set Start. */
+   just as a finger is lifting off lever A. */
 .startprompt {
   margin: 14px 2px 10px;
   min-height: 21px;

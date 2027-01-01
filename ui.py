@@ -214,7 +214,7 @@ VALUES: dict[str, object] = {
 
     # -- light box ---------------------------------------------------------
     "lb_prompt": "Use this step by step interactive light box to mimic lights and levers in game to find the final solution.",
-    "lb_enter_start": "Enter your starting combination",
+    "lb_enter_start": "Enter your starting combination, then press lever A",
     "lb_step": "Lever {label}: tap every light that is on after pressing it.",
     "lb_step_count": "{n} lit",
     "lb_ready": "All eight levers recorded. Press Solve.",
@@ -228,7 +228,6 @@ VALUES: dict[str, object] = {
     "lb_light_label": "Light, row {r}, column {c}",
     "lb_lever_label": "Lever {label}",
     "btn_reset": "Reset",
-    "btn_set_start": "Set Start",
     "btn_solve": "Solve",
 
     # -- puzzle box --------------------------------------------------------

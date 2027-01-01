@@ -696,7 +696,7 @@ button.secondary-btn {
 
 /* What to do first, above the board. It is emptied once that step is done but
    keeps its height, so the board and the buttons below do not jump upward
-   just as a finger is lifting off Set Start. */
+   just as a finger is lifting off lever A. */
 .startprompt {
   margin: 14px 2px 10px;
   min-height: 21px;
@@ -993,7 +993,7 @@ button.secondary-btn {
 /* The speed slider: a thin track in a finger-high strip, filled with the
    accent colour up to the thumb (--speed, 0 to 1, set by the script), and
    the stop names underneath, each centred under where the thumb's centre is
-   at that stop. The side padding is room for Slow and Ultra, which hang a
+   at that stop. The side padding is room for Slow and Fast, which hang a
    little past the track's ends. */
 .pb-speed {
   --thumb: 20px;
@@ -1004,7 +1004,7 @@ button.secondary-btn {
   padding: 0 16px;
 }
 .pb-speed-input {
-  --fill: calc(var(--thumb) / 2 + var(--speed, 0.3333) * (100% - var(--thumb)));
+  --fill: calc(var(--thumb) / 2 + var(--speed, 1) * (100% - var(--thumb)));
   display: block;
   width: 100%;
   height: 28px;
@@ -1098,7 +1098,8 @@ button.secondary-btn {
 .pb-solution .status:empty { margin: 0; min-height: 0; }
 
 /* Show All Moves: a label, a rule across the rest of the row, and a chevron
-   at the end that turns down when the list is open. Always the last thing on
+   at the end, pointing left while the list is closed and turning down when it
+   opens. Always the last thing on
    the walkthrough. */
 .pb-all-moves { margin-top: 16px; }
 .pb-all-moves > summary {
@@ -1128,10 +1129,10 @@ button.secondary-btn {
   flex: none;
   width: 7px;
   height: 7px;
-  margin: 0 4px 3px;
+  margin: 0 4px 1px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
+  transform: rotate(135deg);
   transition: transform 150ms ease;
 }
 .pb-all-moves[open] > summary::before { margin-bottom: 4px; transform: rotate(45deg); }
@@ -1416,14 +1417,70 @@ button.secondary-btn {
 
   const VOLUME = 0.5;
 
+  /* Every sound is levelled to the same loudness, whatever its file was
+     mastered at: the files come from different places and differ by 15 dB or
+     more. A sound's loudness is the mean power of its 20 ms windows that are
+     within GATE_DB of its loudest, so a quiet tail or a gap does not make a
+     sound count as softer than it sounds. It is then turned up or down to
+     LEVEL_DB -- but never up by more than MAX_BOOST_DB (a nearly silent file
+     stays quiet rather than being made all hiss), and never so far that its
+     peak would pass full scale. VOLUME then applies to all of them alike.
+
+     Only Web Audio can measure a sound, so a sound played through an element
+     (not decoded yet, one that would not decode, or no Web Audio at all)
+     plays as its file is. */
+  const LEVEL_DB = -20;
+  const GATE_DB = 20;
+  const WINDOW_SECONDS = 0.02;
+  const MAX_BOOST_DB = 12;
+
+  const fromDb = (db) => 10 ** (db / 20);
+
+  // The gain that brings decoded audio to LEVEL_DB: 1 for silence.
+  function levelGain(buffer) {
+    const channels = [];
+    for (let c = 0; c < buffer.numberOfChannels; c++) channels.push(buffer.getChannelData(c));
+    const length = buffer.length;
+    const size = Math.max(1, Math.round(buffer.sampleRate * WINDOW_SECONDS));
+    const powers = [];
+    let loudest = 0;
+    let peak = 0;
+    for (let from = 0; from < length; from += size) {
+      const to = Math.min(length, from + size);
+      let sum = 0;
+      for (const data of channels) {
+        for (let i = from; i < to; i++) {
+          const sample = data[i];
+          sum += sample * sample;
+          const magnitude = Math.abs(sample);
+          if (magnitude > peak) peak = magnitude;
+        }
+      }
+      const power = sum / ((to - from) * channels.length);
+      if (power > loudest) loudest = power;
+      powers.push(power);
+    }
+    if (!(loudest > 0)) return 1;
+    const floor = loudest * 10 ** (-GATE_DB / 10);
+    const counted = powers.filter((power) => power >= floor);
+    const mean = counted.reduce((a, b) => a + b, 0) / counted.length;
+    const rms = Math.sqrt(mean);
+    return Math.min(fromDb(LEVEL_DB) / rms, fromDb(MAX_BOOST_DB), 1 / peak);
+  }
+
   /* How a sound is played. Where the browser has Web Audio, every sound is
-     fetched and decoded once, as soon as sound is on (or at load, if it was
-     left on), and each play starts a fresh copy of the decoded sound: nothing
-     to load, seek or wait for, so taps as fast as a finger can go each make
-     their sound, phones included. An <audio> element restarted as quickly
-     drops plays on phones (iOS most of all) until the taps stop. A sound not
-     decoded yet, or that cannot be, plays through an element instead, which is
-     also all there is in a browser without Web Audio. */
+     fetched, decoded and measured once: when sound is turned on, or as the
+     page loads if it was left on. Turning sound off keeps them, so turning it
+     back on needs nothing loaded again. Each play
+     starts a fresh copy of the decoded sound: nothing to load, seek or wait
+     for, so taps as fast as a finger can go each make their sound, phones
+     included. An <audio> element restarted as quickly drops plays on phones
+     (iOS most of all) until the taps stop.
+
+     A play that comes in while its sound is still loading waits for it, a
+     matter of milliseconds, rather than going out unlevelled through an
+     element. A sound that cannot be loaded plays through an element instead,
+     which is also all there is in a browser without Web Audio. */
 
   let Context = typeof window.AudioContext === "function" ? window.AudioContext
     : typeof window.webkitAudioContext === "function" ? window.webkitAudioContext
@@ -1433,9 +1490,11 @@ button.secondary-btn {
   let context = null;          // one for the page, made when first needed
   let output = null;           // the volume every sound goes through
   const buffers = new Map();   // sound -> its decoded audio
+  const trims = new Map();     // sound -> the gain that levels it, into output
   const loading = new Map();   // sound -> the fetch and decode under way
   const failed = new Set();    // sounds Web Audio could not load
   const voices = new Map();    // sound -> the copy of it now playing
+  const waiting = new Map();   // sound -> the play waiting for it to load
 
   function audioContext() {
     if (!context && Context) {
@@ -1477,7 +1536,13 @@ button.secondary-btn {
         return response.arrayBuffer();
       })
       .then(decode)
-      .then((buffer) => buffers.set(sound, buffer))
+      .then((buffer) => {
+        const trim = context.createGain();
+        trim.gain.value = levelGain(buffer);
+        trim.connect(output);
+        trims.set(sound, trim);
+        buffers.set(sound, buffer);
+      })
       .catch(() => failed.add(sound))
       .finally(() => loading.delete(sound));
     loading.set(sound, job);
@@ -1488,6 +1553,7 @@ button.secondary-btn {
   }
 
   function silence(sound) {
+    waiting.delete(sound);
     const voice = voices.get(sound);
     if (!voice) return;
     voices.delete(sound);
@@ -1500,7 +1566,7 @@ button.secondary-btn {
     silence(sound);            // a repeat cuts the last one off
     const voice = context.createBufferSource();
     voice.buffer = buffer;
-    voice.connect(output);
+    voice.connect(trims.get(sound));
     voice.onended = () => {
       if (voices.get(sound) === voice) voices.delete(sound);
     };
@@ -1545,9 +1611,29 @@ button.secondary-btn {
         playDecoded(sound, buffer);
         return;
       }
-      load(sound);             // ready for next time
+      load(sound);
+      const job = loading.get(sound);
+      if (job) {
+        playOnceLoaded(sound, job);
+        return;
+      }
     }
     playElement(sound);
+  }
+
+  /* Only the latest ask waits: asking again, stopping the sound or turning
+     sound off while it loads takes the earlier one back. */
+  function playOnceLoaded(sound, job) {
+    const ticket = {};
+    waiting.set(sound, ticket);
+    job.then(() => {
+      if (waiting.get(sound) !== ticket) return;
+      waiting.delete(sound);
+      if (!enabled) return;
+      const buffer = buffers.get(sound);
+      if (buffer) playDecoded(sound, buffer);
+      else playElement(sound);             // it would not load after all
+    });
   }
 
   function stop(sound) {
@@ -1558,14 +1644,15 @@ button.secondary-btn {
   }
 
   function stopAll() {
+    waiting.clear();
     for (const sound of [...voices.keys()]) silence(sound);
     for (const source of players.values()) rewind(source);
   }
 
   function setEnabled(on) {
     enabled = Boolean(on);
-    if (enabled) preload();
-    else stopAll();
+    if (enabled) preload();    // only what is not loaded already
+    else stopAll();            // what is loaded stays loaded
     try {
       localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0");
     } catch {}
@@ -3434,9 +3521,9 @@ window.addEventListener("hashchange", render);
  * and the next is exactly what that lever toggles.
  *
  * This does the same. The first reading is the starting combination, entered
- * and locked in with Set Start before any lever can be chosen -- a box does not
- * have to begin dark, so nothing can be assumed about it. Set Start then moves
- * straight on to lever A. So:
+ * before any lever is pulled -- a box does not have to begin dark, so nothing
+ * can be assumed about it. Pressing lever A locks it in and moves on to A's
+ * own reading. So:
  *
  *     lever A's mask = (board after A) xor (the starting combination)
  *     lever B's mask = (board after B) xor (board after A)
@@ -3447,7 +3534,7 @@ window.addEventListener("hashchange", render);
  * entered is still the whole board as it stands in the game after that lever
  * has been pressed -- that is what the differences above are taken between.
  *
- * Set Start takes the board exactly as it was entered, however few lights that
+ * Lever A takes the start exactly as it was entered, however few lights that
  * is, and there is no way back from it: Reset is how a box is begun again.
  *
  * Every position here is a percentage of the artwork, measured off
@@ -3553,20 +3640,6 @@ window.addEventListener("hashchange", render);
         return lights.flat().filter(Boolean).length;
       }
 
-      // --- the starting combination ---------------------------------------
-
-      /* Locks in the board as entered, then goes straight on to lever A, so the
-         first thing left to do is read the board after pulling it. The start is
-         not questioned the way a lever's reading is -- an empty board, or a
-         nearly empty one, is a fair start. */
-      function setStart() {
-        if (started) return;
-        start = snapshot();
-        started = true;
-        clearLights();
-        chooseLever(LEVERS[0]);
-      }
-
       // --- the lever sequence ---------------------------------------------
 
       function nextLever() {
@@ -3576,11 +3649,19 @@ window.addEventListener("hashchange", render);
       }
 
       async function chooseLever(label) {
-        if (!started || solved || label !== nextLever()) return;
+        if (solved || label !== nextLever()) return;
 
-        // Moving on locks in what is on the board as the reading for the lever
-        // before this one, so this is the moment to question a thin board.
-        if (current !== null) {
+        if (current === null) {
+          // Lever A: what is on the board is the starting combination. It is
+          // not questioned the way a lever's reading is -- an empty board, or a
+          // nearly empty one, is a fair start.
+          start = snapshot();
+          started = true;
+          clearLights();
+        } else {
+          // Moving on locks in what is on the board as the reading for the
+          // lever before this one, so this is the moment to question a thin
+          // board.
           const lit = litCount();
           if (lit < FEW_LIGHTS) {
             const go = await confirmAction({
@@ -3605,7 +3686,7 @@ window.addEventListener("hashchange", render);
         for (const [label, lever] of levers) {
           const done = readings.has(label) || label === current;
           lever.pressed = done;
-          lever.disabled = solved || !started || (!done && label !== next);
+          lever.disabled = solved || (!done && label !== next);
         }
 
         // Open for the start, and then for each lever's reading in turn.
@@ -3614,10 +3695,8 @@ window.addEventListener("hashchange", render);
         const lit = litCount();
         const ready = current === LEVERS.at(-1) && lit >= FEW_LIGHTS;
 
-        // Only one of these is ever live: Set Start until it is set, then Solve.
-        startBtn.disabled = started;
         solveBtn.disabled = solved || !ready;
-        startPrompt.textContent = started ? "" : "Enter your starting combination";
+        startPrompt.textContent = started ? "" : "Enter your starting combination, then press lever A";
 
         if (solved) return;
         if (!started) {
@@ -3714,19 +3793,13 @@ window.addEventListener("hashchange", render);
         if (go) reset();
       });
 
-      const startBtn = document.createElement("button");
-      startBtn.type = "button";
-      startBtn.className = "primary-btn";
-      startBtn.textContent = "Set Start";
-      startBtn.addEventListener("click", setStart);
-
       const solveBtn = document.createElement("button");
       solveBtn.type = "button";
       solveBtn.className = "primary-btn";
       solveBtn.textContent = "Solve";
       solveBtn.addEventListener("click", runSolve);
 
-      actions.append(resetBtn, startBtn, solveBtn);
+      actions.append(resetBtn, solveBtn);
 
       const answer = document.createElement("div");
       answer.className = "answer";
@@ -3905,16 +3978,17 @@ window.addEventListener("hashchange", render);
   //
   // Autoplay makes the walkthrough's moves by itself, one after another, at
   // the speed of a slider. The slider's position is a number from 0 (Slow) to
-  // 1 (Ultra), with four named stops spaced evenly along it; between two stops
-  // the delay runs in a straight line from one stop's to the other's.
+  // 1 (Fast), with three named stops spaced evenly along it (Medium halfway,
+  // its delay halfway between the other two); the slider does not snap to
+  // them, and between two stops the delay runs in a straight line from one
+  // stop's to the other's.
 
   const AUTOPLAY_STOPS = Object.freeze([
-    Object.freeze({ speed: "slow", at: 0, ms: 2000 }),
-    Object.freeze({ speed: "medium", at: 1 / 3, ms: 1400 }),
-    Object.freeze({ speed: "fast", at: 2 / 3, ms: 800 }),
-    Object.freeze({ speed: "ultra", at: 1, ms: 400 }),
+    Object.freeze({ speed: "slow", at: 0, ms: 1800 }),
+    Object.freeze({ speed: "medium", at: 1 / 2, ms: 1080 }),
+    Object.freeze({ speed: "fast", at: 1, ms: 360 }),
   ]);
-  const AUTOPLAY_DEFAULT = 2 / 3;        // the slider starts at Fast
+  const AUTOPLAY_DEFAULT = 1;            // the slider starts at Fast
 
   // A position on the slider, 0 to 1. Anything that is not a number is the default.
   const autoplayPosition = (position) => (typeof position === "number" && !Number.isNaN(position)
@@ -3934,7 +4008,7 @@ window.addEventListener("hashchange", render);
     return AUTOPLAY_STOPS[AUTOPLAY_STOPS.length - 1].ms;
   }
 
-  // The name of the stop nearest a slider `position`: "slow", "medium", "fast" or "ultra".
+  // The name of the stop nearest a slider `position`: "slow", "medium" or "fast".
   function autoplaySpeed(position) {
     const at = autoplayPosition(position);
     return AUTOPLAY_STOPS.reduce((best, stop) =>
@@ -4326,7 +4400,6 @@ window.addEventListener("hashchange", render);
     slow: "Slow",
     medium: "Medium",
     fast: "Fast",
-    ultra: "Ultra",
   };
 
   function el(tag, className, text) {
@@ -4848,7 +4921,7 @@ window.addEventListener("hashchange", render);
       const editActions = el("div", "toolactions pb-editing");
       editActions.append(walkCancel, modifyBtn, autoplayBtn);
 
-      /* Autoplay's speed: a slider from Slow to Ultra with no steps between
+      /* Autoplay's speed: a slider from Slow to Fast with no steps between
          (PuzzleBoxModel.autoplayDelay), never disabled, so it can be set
          before Autoplay is pressed. It keeps its place while the tool is open. */
       const speedBox = el("div", "pb-speed");

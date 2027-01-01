@@ -15,9 +15,9 @@
  * and the next is exactly what that lever toggles.
  *
  * This does the same. The first reading is the starting combination, entered
- * and locked in with Set Start before any lever can be chosen -- a box does not
- * have to begin dark, so nothing can be assumed about it. Set Start then moves
- * straight on to lever A. So:
+ * before any lever is pulled -- a box does not have to begin dark, so nothing
+ * can be assumed about it. Pressing lever A locks it in and moves on to A's
+ * own reading. So:
  *
  *     lever A's mask = (board after A) xor (the starting combination)
  *     lever B's mask = (board after B) xor (board after A)
@@ -28,7 +28,7 @@
  * entered is still the whole board as it stands in the game after that lever
  * has been pressed -- that is what the differences above are taken between.
  *
- * Set Start takes the board exactly as it was entered, however few lights that
+ * Lever A takes the start exactly as it was entered, however few lights that
  * is, and there is no way back from it: Reset is how a box is begun again.
  *
  * Every position here is a percentage of the artwork, measured off
@@ -134,20 +134,6 @@
         return lights.flat().filter(Boolean).length;
       }
 
-      // --- the starting combination ---------------------------------------
-
-      /* Locks in the board as entered, then goes straight on to lever A, so the
-         first thing left to do is read the board after pulling it. The start is
-         not questioned the way a lever's reading is -- an empty board, or a
-         nearly empty one, is a fair start. */
-      function setStart() {
-        if (started) return;
-        start = snapshot();
-        started = true;
-        clearLights();
-        chooseLever(LEVERS[0]);
-      }
-
       // --- the lever sequence ---------------------------------------------
 
       function nextLever() {
@@ -157,11 +143,19 @@
       }
 
       async function chooseLever(label) {
-        if (!started || solved || label !== nextLever()) return;
+        if (solved || label !== nextLever()) return;
 
-        // Moving on locks in what is on the board as the reading for the lever
-        // before this one, so this is the moment to question a thin board.
-        if (current !== null) {
+        if (current === null) {
+          // Lever A: what is on the board is the starting combination. It is
+          // not questioned the way a lever's reading is -- an empty board, or a
+          // nearly empty one, is a fair start.
+          start = snapshot();
+          started = true;
+          clearLights();
+        } else {
+          // Moving on locks in what is on the board as the reading for the
+          // lever before this one, so this is the moment to question a thin
+          // board.
           const lit = litCount();
           if (lit < FEW_LIGHTS) {
             const go = await confirmAction({
@@ -186,7 +180,7 @@
         for (const [label, lever] of levers) {
           const done = readings.has(label) || label === current;
           lever.pressed = done;
-          lever.disabled = solved || !started || (!done && label !== next);
+          lever.disabled = solved || (!done && label !== next);
         }
 
         // Open for the start, and then for each lever's reading in turn.
@@ -195,8 +189,6 @@
         const lit = litCount();
         const ready = current === LEVERS.at(-1) && lit >= FEW_LIGHTS;
 
-        // Only one of these is ever live: Set Start until it is set, then Solve.
-        startBtn.disabled = started;
         solveBtn.disabled = solved || !ready;
         startPrompt.textContent = started ? "" : "{{lb_enter_start}}";
 
@@ -295,19 +287,13 @@
         if (go) reset();
       });
 
-      const startBtn = document.createElement("button");
-      startBtn.type = "button";
-      startBtn.className = "primary-btn";
-      startBtn.textContent = "{{btn_set_start}}";
-      startBtn.addEventListener("click", setStart);
-
       const solveBtn = document.createElement("button");
       solveBtn.type = "button";
       solveBtn.className = "primary-btn";
       solveBtn.textContent = "{{btn_solve}}";
       solveBtn.addEventListener("click", runSolve);
 
-      actions.append(resetBtn, startBtn, solveBtn);
+      actions.append(resetBtn, solveBtn);
 
       const answer = document.createElement("div");
       answer.className = "answer";

@@ -132,8 +132,8 @@ nothing to it:
 - Every lever has a `before` and an `after` — the board before and after it was
   pulled. Their difference is exactly the lights that lever toggles.
 - The first reading is the **starting combination**. The player enters it and
-  locks it in with Set Start before any lever can be chosen — a box need not
-  begin dark, so it cannot be assumed — and the tool then selects lever A.
+  locks it in by pressing lever A — a box need not begin dark, so it cannot be
+  assumed — and then enters A's own reading.
   The start is lever A's `before`; every later `before` is the previous lever's
   `after`. It is never sent on its own: it is already inside A's mask.
 - `state` is the board after H, the one the answer is worked out from.
@@ -434,6 +434,20 @@ Playback behaves the same for every tool:
 - Asking for a sound that is still playing stops it and starts it again from the
   beginning, so at most one copy of a sound plays at a time.
 - Different sounds may overlap.
+- Every sound is levelled to the same loudness, so files mastered louder or
+  softer than the rest need no editing. Once a sound is decoded its loudness is
+  measured (the mean power of its 20 ms windows within 20 dB of its loudest, so
+  a quiet tail does not count against it) and it gets its own gain to bring it
+  to −20 dBFS, boosted by at most 12 dB and never past full scale. The volume
+  switch's 0.5 applies on top, to all of them alike. A sound played through an
+  `<audio>` element (one that would not load, or no Web Audio) cannot be
+  measured and plays as its file is.
+- Every sound is loaded, decoded and measured once, when sound is turned on (or
+  as the page opens, if it was left on). Turning sound off keeps them loaded, so
+  turning it back on loads nothing again; a page reload starts over. A sound asked
+  for while it is still loading waits the few milliseconds for it rather than
+  playing unlevelled; asking again, stopping it or turning sound off meanwhile
+  takes the wait back.
 - While the switch is off nothing plays, and turning it off stops whatever is
   playing.
 

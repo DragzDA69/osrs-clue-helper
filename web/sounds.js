@@ -61,14 +61,70 @@
 
   const VOLUME = 0.5;
 
+  /* Every sound is levelled to the same loudness, whatever its file was
+     mastered at: the files come from different places and differ by 15 dB or
+     more. A sound's loudness is the mean power of its 20 ms windows that are
+     within GATE_DB of its loudest, so a quiet tail or a gap does not make a
+     sound count as softer than it sounds. It is then turned up or down to
+     LEVEL_DB -- but never up by more than MAX_BOOST_DB (a nearly silent file
+     stays quiet rather than being made all hiss), and never so far that its
+     peak would pass full scale. VOLUME then applies to all of them alike.
+
+     Only Web Audio can measure a sound, so a sound played through an element
+     (not decoded yet, one that would not decode, or no Web Audio at all)
+     plays as its file is. */
+  const LEVEL_DB = -20;
+  const GATE_DB = 20;
+  const WINDOW_SECONDS = 0.02;
+  const MAX_BOOST_DB = 12;
+
+  const fromDb = (db) => 10 ** (db / 20);
+
+  // The gain that brings decoded audio to LEVEL_DB: 1 for silence.
+  function levelGain(buffer) {
+    const channels = [];
+    for (let c = 0; c < buffer.numberOfChannels; c++) channels.push(buffer.getChannelData(c));
+    const length = buffer.length;
+    const size = Math.max(1, Math.round(buffer.sampleRate * WINDOW_SECONDS));
+    const powers = [];
+    let loudest = 0;
+    let peak = 0;
+    for (let from = 0; from < length; from += size) {
+      const to = Math.min(length, from + size);
+      let sum = 0;
+      for (const data of channels) {
+        for (let i = from; i < to; i++) {
+          const sample = data[i];
+          sum += sample * sample;
+          const magnitude = Math.abs(sample);
+          if (magnitude > peak) peak = magnitude;
+        }
+      }
+      const power = sum / ((to - from) * channels.length);
+      if (power > loudest) loudest = power;
+      powers.push(power);
+    }
+    if (!(loudest > 0)) return 1;
+    const floor = loudest * 10 ** (-GATE_DB / 10);
+    const counted = powers.filter((power) => power >= floor);
+    const mean = counted.reduce((a, b) => a + b, 0) / counted.length;
+    const rms = Math.sqrt(mean);
+    return Math.min(fromDb(LEVEL_DB) / rms, fromDb(MAX_BOOST_DB), 1 / peak);
+  }
+
   /* How a sound is played. Where the browser has Web Audio, every sound is
-     fetched and decoded once, as soon as sound is on (or at load, if it was
-     left on), and each play starts a fresh copy of the decoded sound: nothing
-     to load, seek or wait for, so taps as fast as a finger can go each make
-     their sound, phones included. An <audio> element restarted as quickly
-     drops plays on phones (iOS most of all) until the taps stop. A sound not
-     decoded yet, or that cannot be, plays through an element instead, which is
-     also all there is in a browser without Web Audio. */
+     fetched, decoded and measured once: when sound is turned on, or as the
+     page loads if it was left on. Turning sound off keeps them, so turning it
+     back on needs nothing loaded again. Each play
+     starts a fresh copy of the decoded sound: nothing to load, seek or wait
+     for, so taps as fast as a finger can go each make their sound, phones
+     included. An <audio> element restarted as quickly drops plays on phones
+     (iOS most of all) until the taps stop.
+
+     A play that comes in while its sound is still loading waits for it, a
+     matter of milliseconds, rather than going out unlevelled through an
+     element. A sound that cannot be loaded plays through an element instead,
+     which is also all there is in a browser without Web Audio. */
 
   let Context = typeof window.AudioContext === "function" ? window.AudioContext
     : typeof window.webkitAudioContext === "function" ? window.webkitAudioContext
@@ -78,9 +134,11 @@
   let context = null;          // one for the page, made when first needed
   let output = null;           // the volume every sound goes through
   const buffers = new Map();   // sound -> its decoded audio
+  const trims = new Map();     // sound -> the gain that levels it, into output
   const loading = new Map();   // sound -> the fetch and decode under way
   const failed = new Set();    // sounds Web Audio could not load
   const voices = new Map();    // sound -> the copy of it now playing
+  const waiting = new Map();   // sound -> the play waiting for it to load
 
   function audioContext() {
     if (!context && Context) {
@@ -122,7 +180,13 @@
         return response.arrayBuffer();
       })
       .then(decode)
-      .then((buffer) => buffers.set(sound, buffer))
+      .then((buffer) => {
+        const trim = context.createGain();
+        trim.gain.value = levelGain(buffer);
+        trim.connect(output);
+        trims.set(sound, trim);
+        buffers.set(sound, buffer);
+      })
       .catch(() => failed.add(sound))
       .finally(() => loading.delete(sound));
     loading.set(sound, job);
@@ -133,6 +197,7 @@
   }
 
   function silence(sound) {
+    waiting.delete(sound);
     const voice = voices.get(sound);
     if (!voice) return;
     voices.delete(sound);
@@ -145,7 +210,7 @@
     silence(sound);            // a repeat cuts the last one off
     const voice = context.createBufferSource();
     voice.buffer = buffer;
-    voice.connect(output);
+    voice.connect(trims.get(sound));
     voice.onended = () => {
       if (voices.get(sound) === voice) voices.delete(sound);
     };
@@ -190,9 +255,29 @@
         playDecoded(sound, buffer);
         return;
       }
-      load(sound);             // ready for next time
+      load(sound);
+      const job = loading.get(sound);
+      if (job) {
+        playOnceLoaded(sound, job);
+        return;
+      }
     }
     playElement(sound);
+  }
+
+  /* Only the latest ask waits: asking again, stopping the sound or turning
+     sound off while it loads takes the earlier one back. */
+  function playOnceLoaded(sound, job) {
+    const ticket = {};
+    waiting.set(sound, ticket);
+    job.then(() => {
+      if (waiting.get(sound) !== ticket) return;
+      waiting.delete(sound);
+      if (!enabled) return;
+      const buffer = buffers.get(sound);
+      if (buffer) playDecoded(sound, buffer);
+      else playElement(sound);             // it would not load after all
+    });
   }
 
   function stop(sound) {
@@ -203,14 +288,15 @@
   }
 
   function stopAll() {
+    waiting.clear();
     for (const sound of [...voices.keys()]) silence(sound);
     for (const source of players.values()) rewind(source);
   }
 
   function setEnabled(on) {
     enabled = Boolean(on);
-    if (enabled) preload();
-    else stopAll();
+    if (enabled) preload();    // only what is not loaded already
+    else stopAll();            // what is loaded stays loaded
     try {
       localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0");
     } catch {}
