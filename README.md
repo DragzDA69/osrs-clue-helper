@@ -81,16 +81,18 @@ One mis-noted light is enough to make a solvable box look unsolvable.
 
 ### Puzzle Box
 
+<img src="screenshots/puzzle-box-verify.png" alt="The Puzzle Box tool, checking a board read from a screenshot" width="400"> <img src="screenshots/puzzle-box.png" alt="The Puzzle Box tool, walking through the solution" width="400">
+
 A puzzle box is a 5×5 sliding tile puzzle. The helper reads yours from a screenshot, lets you correct what it read, and then walks you through every move on the puzzle's own artwork.
 
 #### How to use it
 
 1. Take a screenshot with the scrambled puzzle box open. Press **Upload Image**, or drop the picture onto the page. PNG, JPEG and WebP work. With no screenshot, press **Enter board by hand**.
 2. If it can't find the puzzle, press **Crop by hand**, drag the square over the puzzle box, frame and all (drag its corner to resize it), and press **Read This Area**.
-3. Check the board against your puzzle. Tap two tiles to swap them, or drag one tile onto another. To change a tile's number, tap it, then tap it again and pick from the list. After a screenshot, what was read is shown beside the board; **Retry** picks a different screenshot and **Crop** lets you crop this one by hand. On a board entered by hand, **Upload Image** picks a screenshot to read instead, and carries on from there as an upload from the start would. **Cancel** goes back to the start.
+3. Check the board against your puzzle. Tap two tiles to swap them, or drag one tile onto another. To change a tile's number, tap it, then tap it again and pick from the list. After a screenshot, what was read is shown beside the board, as in the left-hand picture above; **Retry** picks a different screenshot and **Crop** lets you crop this one by hand. On a board entered by hand, **Upload Image** picks a screenshot to read instead, and carries on from there as an upload from the start would. **Cancel** goes back to the start.
 4. Make sure the right puzzle type is selected. On a board entered by hand, switching the puzzle type puts the tiles back in order, as **Enter board by hand** starts them; a board read from a screenshot is kept.
 5. Press **Solve**.
-6. Make each move in the game, then press **Next**. Tapping the highlighted tile does the same. **Previous** goes back a move, and **Restart** goes back to the first (once you have made 3 or more moves, it asks first). When the puzzle is solved, a green ring appears round the board. **Cancel**, at the bottom under the speed slider, clears the board, the screenshot and the solution and takes you back to the start; it always asks first.
+6. The tile to move next is outlined, with an arrow showing which way it slides, as in the right-hand picture above. Make that move in the game, then press **Next**. Tapping the highlighted tile does the same. **Previous** goes back a move, and **Restart** goes back to the first (once you have made 3 or more moves, it asks first). When the puzzle is solved, a green ring appears round the board. **Cancel**, at the bottom under the speed slider, clears the board, the screenshot and the solution and takes you back to the start; it always asks first.
 7. To follow along without pressing **Next** each time, press **Autoplay**, beside **Modify**. It counts down 3..., 2..., 1..., then makes the moves for you one after another, from wherever you are, until the last move. Press **Stop** to pause it where it is. The slider underneath sets the pace, from **Slow** (1.8 seconds between moves) through **Medium** to **Fast** (0.36 seconds), and you can leave it anywhere in between. It starts three quarters of the way to Fast (0.72 seconds). You can set it before you start or change it while it plays. Pressing any other button, tapping the highlighted tile or switching to another browser tab stops Autoplay.
 
 #### Worth knowing

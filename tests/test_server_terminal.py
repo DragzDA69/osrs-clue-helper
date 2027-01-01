@@ -138,11 +138,17 @@ def test_details_without_lan_say_how_to_turn_it_on(plain, capsys):
     assert "Ctrl+R" not in out and "Ctrl+C" in out
 
 
+def test_browser_opens_only_when_asked():
+    assert server.parse_args([]).open is False
+    assert server.parse_args(["-o"]).open is True
+    assert server.parse_args(["--open"]).open is True
+
+
 def test_header_lists_the_options_given(plain, capsys):
-    server.print_header(server.parse_args(["--lan", "--port", "9000", "--no-browser"]))
+    server.print_header(server.parse_args(["--lan", "--port", "9000", "-o"]))
     out = capsys.readouterr().out
     assert "OSRS CLUE HELPER" in out
-    assert "Options: --lan --port 9000 --no-browser" in out
+    assert "Options: --lan --port 9000 --open" in out
     server.print_header(server.parse_args([]))
     assert "Options" not in capsys.readouterr().out
 
