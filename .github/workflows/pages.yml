@@ -1,0 +1,53 @@
+# Build the standalone page from its sources and publish it to GitHub Pages.
+#
+# The committed index.html is never what gets deployed: this job rebuilds it
+# from web/, clues/ and ui.py on every push to main, so a commit that forgot the
+# build (no hooks installed, --no-verify, an edit on github.com) still ships the
+# current page. If the build fails, nothing is deployed and the live site stays
+# as it was.
+#
+# Needs Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      # Standard library only, so there is nothing to install.
+      - name: Build index.html
+        run: |
+          mkdir -p _site
+          python build_standalone.py --out _site/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
