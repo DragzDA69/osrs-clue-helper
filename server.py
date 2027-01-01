@@ -424,7 +424,7 @@ def run(argv=None) -> None:
                 open_browser = False   # a restart reuses the tab already open
 
             try:
-                action = events.get() if hotkeys else _wait_forever()
+                action = _next_action(events) if hotkeys else _wait_forever()
             except KeyboardInterrupt:
                 action = "stop"
 
@@ -451,8 +451,25 @@ def run(argv=None) -> None:
         style().unstyle_tab()
 
 
+# Before Python 3.14, a wait with no timeout on Windows cannot be interrupted:
+# Ctrl+C is only delivered once it returns, so a bare events.get() or
+# Event().wait() never stops. Waiting in short slices lets Ctrl+C through on
+# every version.
+WAIT_SLICE = 0.25
+
+
+def _next_action(events: "queue.Queue[str]") -> str:
+    while True:
+        try:
+            return events.get(timeout=WAIT_SLICE)
+        except queue.Empty:
+            continue
+
+
 def _wait_forever() -> str:
-    threading.Event().wait()
+    forever = threading.Event()
+    while not forever.wait(WAIT_SLICE):
+        pass
     return "stop"
 
 
