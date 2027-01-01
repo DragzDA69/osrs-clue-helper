@@ -1,14 +1,14 @@
 """Reading a Puzzle Box from a screenshot: where the grid is, and which tile is where.
 
 Pure numpy on an RGB array, with no OpenCV, because the same steps run as a JS
-twin in the browser (web/offline/puzzle-box-recognize.js). Every step is a box
+twin in the browser (puzzle-box-recognize.js, beside this file). Every step is a box
 average, an integral image, a plain loop or a numpy reduction with a fixed
 order, so the twin can reproduce it. The one library call is scipy's
 linear_sum_assignment; the twin has its own Hungarian method.
 
 This module imports numpy at its top (scipy and Pillow only inside the
 functions that use them), so callers MUST import it lazily, inside the code
-that reads a screenshot, as the solver registry in solvers/__init__.py does.
+that reads a screenshot, as the solver registry in clues/__init__.py does.
 Then server.py and the other tools still run without numpy.
 
 Reproducing it in JS
@@ -45,15 +45,13 @@ and checked on the synthetic renders; DEVELOPMENT.md records the values.
 from __future__ import annotations
 
 import math
-from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
 
 import ui
-from solvers.puzzle_box import is_solvable
+from clues.puzzle_box.solvers.puzzle_box import is_solvable
 
-ROOT = Path(__file__).resolve().parent.parent
 SPRITE = ui.PUZZLE_BOX_SPRITE
 SIZE = 5
 CELLS = SIZE * SIZE
@@ -178,7 +176,7 @@ def load_references() -> dict[str, np.ndarray]:
     if not _REFERENCES:
         from PIL import Image
         for entry in ui.PUZZLE_BOXES:
-            path = ROOT / "docs" / entry["sprite"].lstrip("/")
+            path = ui.asset_path(entry["sprite"])
             with Image.open(path) as picture:
                 _REFERENCES[entry["id"]] = np.asarray(picture.convert("RGB"), dtype=np.uint8)
     return dict(_REFERENCES)

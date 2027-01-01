@@ -15,7 +15,7 @@ import subprocess
 
 import pytest
 
-import solvers
+import clues
 import ui
 from boards import scramble
 from conftest import ROOT
@@ -39,7 +39,7 @@ def test_node_unit_tests(tmp_path):
     fixture = tmp_path / "solution.json"
     fixture.write_text(json.dumps({
         "board": board,
-        "solution": solvers.run("puzzle-box", {"board": board}),
+        "solution": clues.run("puzzle-box", {"board": board}),
         "puzzles": ui.PUZZLE_BOXES,
         "sprite": ui.PUZZLE_BOX_SPRITE,
     }), encoding="utf-8")

@@ -9,11 +9,11 @@ import tracemalloc
 
 import pytest
 
-import solvers
+import clues
 import ui
 from boards import apply_blank_moves, random_solvable, scramble
-from solvers import puzzle_box
-from solvers.puzzle_box import (SIZE, SOLVED, STAGES, SolverLimitError, build_steps,
+from clues.puzzle_box.solvers import puzzle_box
+from clues.puzzle_box.solvers.puzzle_box import (SIZE, SOLVED, STAGES, SolverLimitError, build_steps,
                                 is_solvable, parse_board, place, replay, solve, solve_moves)
 
 
@@ -283,9 +283,9 @@ def test_solve_checks_its_own_steps(monkeypatch):
 
 def test_solve_errors_are_ok_false():
     with pytest.raises(ValueError, match="25"):
-        solvers.run("puzzle-box", {"board": [1]})
+        clues.run("puzzle-box", {"board": [1]})
     with pytest.raises(ValueError, match="can't be solved"):
-        solvers.run("puzzle-box", {"board": swapped(1, 2)})
+        clues.run("puzzle-box", {"board": swapped(1, 2)})
 
 
 @pytest.mark.parametrize("puzzle", ["dragon", "", 3, ["zulrah"]])

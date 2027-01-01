@@ -1,7 +1,7 @@
 """The offline JavaScript screenshot reader answers exactly as the Python one does.
 
-web/offline/puzzle-box-recognize.js against solvers/puzzle_box_vision.py and
-solvers/puzzle_box_recognize.py: the same reading, to the last bit of every
+clues/puzzle_box/solvers/puzzle-box-recognize.js against clues/puzzle_box/solvers/puzzle_box_vision.py
+and clues/puzzle_box/solvers/puzzle_box_recognize.py: the same reading, to the last bit of every
 float, the same assignments as scipy, and the same upload checks. Skipped
 without numpy, scipy and Pillow, which the Python side needs.
 """
@@ -23,14 +23,14 @@ np = pytest.importorskip("numpy")
 pytest.importorskip("scipy.optimize")
 Image = pytest.importorskip("PIL.Image")
 
-import solvers  # noqa: E402  (after the skips above)
+import clues  # noqa: E402  (after the skips above)
 import ui  # noqa: E402
 from boards import random_solvable  # noqa: E402
-from solvers.puzzle_box import SOLVED  # noqa: E402
+from clues.puzzle_box.solvers.puzzle_box import SOLVED  # noqa: E402
 from synthetic import BACKGROUND, _decoy_grid, lattice, render_board  # noqa: E402
 
 
-# -- reading screenshots: web/offline/puzzle-box-recognize.js -----------------
+# -- reading screenshots: clues/puzzle_box/solvers/puzzle-box-recognize.js -----
 
 VISION_SCRIPT = "puzzle-box-recognize.js"
 RECOGNIZE = "puzzle-box-recognize"
@@ -48,7 +48,7 @@ EXACT_KEYS = ("puzzle", "board", "blank", "uncertain", "solvable", "warnings", "
 
 @pytest.fixture(scope="module")
 def vision():
-    from solvers import puzzle_box_vision
+    from clues.puzzle_box.solvers import puzzle_box_vision
     return puzzle_box_vision
 
 
@@ -188,7 +188,7 @@ def mixed(top: str, bottom: str, cut: int) -> tuple:
     close, so the "might be the other puzzle" warning comes up."""
     def sprite_pixels(pid: str) -> np.ndarray:
         entry = next(e for e in ui.PUZZLE_BOXES if e["id"] == pid)
-        return pixels(Image.open(ROOT / "docs" / entry["sprite"].lstrip("/")))
+        return pixels(Image.open(ui.asset_path(entry["sprite"])))
 
     shot = sprite_pixels(top).copy()
     shot[cut:] = sprite_pixels(bottom)[cut:]
@@ -201,7 +201,7 @@ READING_CASES = {
     "real-composite-crop": lambda: (pixels(Image.open(REAL / "examples_source.jpg")),
                                     TRUTH["cerberus_scrambled.png"]["crop"]),
     **{"synthetic-{}".format(i): (lambda i=i: synthetic(i)) for i in range(SYNTHETIC_COUNT)},
-    "sprites-castle": lambda: (pixels(Image.open(ROOT / "docs" / ui.PUZZLE_BOXES[0]["sprite"].lstrip("/"))), None),
+    "sprites-castle": lambda: (pixels(Image.open(ui.asset_path(ui.PUZZLE_BOXES[0]["sprite"]))), None),
     "twins-castle-game": lambda: (pixels(render_board(
         "castle", swapped([(6, 10), (21, 24)]), 1.0, offset=(10, 10), style="game")), None),
     "twins-tree-sprite": lambda: (pixels(render_board(
@@ -301,7 +301,7 @@ def test_js_not_found_matches(node, vision, references, reference_payload):
 
 def test_reader_strings_come_from_ui():
     """Every message is a {{pb_...}} placeholder, and each value fits in a "..." string."""
-    source = (ROOT / "web" / "offline" / VISION_SCRIPT).read_text(encoding="utf-8")
+    source = ui.offline_script(VISION_SCRIPT).read_text(encoding="utf-8")
     keys = re.findall(r'"[{][{](pb_[a-z0-9_]+)[}][}]"', source)
     assert set(keys) >= {"pb_err_no_puzzle", "pb_err_no_blank", "pb_err_bad_upload",
                          "pb_err_format", "pb_err_damaged", "pb_err_too_large", "pb_err_bad_crop",
@@ -311,7 +311,7 @@ def test_reader_strings_come_from_ui():
     for key in keys:
         assert not re.search(r'["\\\n\r]', ui.VALUES[key]), key
     # No sprite route is named in the reader: the build would inline every picture again.
-    assert "/images/" not in source and "puzzle_boxes_json" not in source
+    assert "/clues/" not in source and "puzzle_boxes_json" not in source
 
 
 # -- the Hungarian method: the same assignment as scipy, ties included ----------
@@ -390,7 +390,7 @@ def png_header(width: int, height: int) -> bytes:
 
 def python_answer_for(request: dict) -> dict:
     try:
-        return solvers.run(RECOGNIZE, request)
+        return clues.run(RECOGNIZE, request)
     except ValueError as exc:
         return {"ok": False, "error": str(exc)}
 

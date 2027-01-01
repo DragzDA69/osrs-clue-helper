@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/images/clue_scroll_%28master%29.png" alt="Clue Helper icon" width="84">
+  <img src="clues/shared/images/clue_scroll_%28master%29.png" alt="Clue Helper icon" width="84">
   <h1>Clue Helper</h1>
   <p><em>Developed by Dragz</em></p>
   <h3>An all-in-one helper for Old School RuneScape clue scrolls!</h3>
@@ -85,9 +85,9 @@ A puzzle box is a 5×5 sliding tile puzzle. The helper reads yours from a screen
 
 #### How to use it
 
-1. Take a screenshot with the scrambled puzzle box open. Press **Upload Screenshot**, or drop the picture onto the page. PNG, JPEG and WebP work. With no screenshot, press **Enter board by hand**.
+1. Take a screenshot with the scrambled puzzle box open. Press **Upload Image**, or drop the picture onto the page. PNG, JPEG and WebP work. With no screenshot, press **Enter board by hand**.
 2. If it can't find the puzzle, press **Crop by hand**, drag the square over the puzzle box, frame and all (drag its corner to resize it), and press **Read This Area**.
-3. Check the board against your puzzle. Tap two tiles to swap them, or drag one tile onto another. To change a tile's number, tap it, then tap it again and pick from the list. After a screenshot, what was read is shown beside the board; **Retry** picks a different screenshot and **Crop** lets you crop this one by hand. On a board entered by hand, **Upload Screenshot** goes back to the start to upload one. **Cancel** goes back to the start.
+3. Check the board against your puzzle. Tap two tiles to swap them, or drag one tile onto another. To change a tile's number, tap it, then tap it again and pick from the list. After a screenshot, what was read is shown beside the board; **Retry** picks a different screenshot and **Crop** lets you crop this one by hand. On a board entered by hand, **Upload Image** picks a screenshot to read instead, and carries on from there as an upload from the start would. **Cancel** goes back to the start.
 4. Make sure the right puzzle type is selected. On a board entered by hand, switching the puzzle type puts the tiles back in order, as **Enter board by hand** starts them; a board read from a screenshot is kept.
 5. Press **Solve**.
 6. Make each move in the game, then press **Next**. Tapping the highlighted tile does the same. **Previous** goes back a move, and **Restart** goes back to the first (once you have made 3 or more moves, it asks first). When the puzzle is solved, a green ring appears round the board. **Cancel**, at the bottom under the speed slider, clears the board, the screenshot and the solution and takes you back to the start; it always asks first.
@@ -99,7 +99,7 @@ A puzzle box is a 5×5 sliding tile puzzle. The helper reads yours from a screen
 - Only half of all arrangements can be solved. If yours can't be, two tiles are probably the wrong way round.
 - **Show All Moves**, at the bottom, opens a list of the whole solution. Tap a move in the list to jump to it.
 - If you find you solved the wrong board, say one tile was misread, press **Modify**. It takes you back one step, to the board as you solved it, with your screenshot and corrections still there. Fix it and press **Solve** to start again from the first move. **Cancel** on that screen returns you to where you were in the solution.
-- **Cancel**, **Retry**, **Upload Screenshot** and **Enter board by hand** ask before they clear a board you have set up, with the button that clears it in red. **Retry** asks once you have chosen the new screenshot, so closing the file picker changes nothing, and a file that can't be used leaves your board as it was.
+- **Cancel**, **Retry**, **Upload Image** and **Enter board by hand** ask before they clear a board you have set up, with the button that clears it in red. **Retry**, and **Upload Image** on a board entered by hand, ask once you have chosen the new screenshot, so closing the file picker changes nothing, and a file that can't be used leaves your board as it was.
 - A solution often runs to a couple of hundred moves. It is not the shortest possible one.
 - With sounds enabled, a move makes a sound, and so does finishing the puzzle.
 - Your screenshot is not saved anywhere.

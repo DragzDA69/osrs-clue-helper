@@ -2,7 +2,7 @@
 """Local web app for Clue Helper.
 
 Serves web/index.html and answers its requests by calling the solvers in
-solvers/, so the page and the Python behind it can never drift apart.
+clues/, so the page and the Python behind it can never drift apart.
 
     python server.py             ->  http://127.0.0.1:8000
     python server.py --port 9000 --no-browser
@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE))
 
 import terminal  # noqa: E402
 import ui  # noqa: E402  (needs HERE on sys.path first)
-import solvers  # noqa: E402
+import clues  # noqa: E402
 
 MAX_BODY = 256 * 1024
 # The most of a refused body that is read before the 413 goes out, and the
@@ -186,16 +186,16 @@ def rebuild_standalone() -> None:
 
 
 def reload_sources() -> None:
-    """Reloads ui.py, then every module under solvers/ imported so far, then the package."""
+    """Reloads ui.py, then every module under clues/ imported so far, then the package."""
     global _ui_stamp, STATIC
     with _ui_lock:
         _ui_stamp = None
     # ui first: the solvers read their messages from it.
     importlib.reload(ui)
     # The modules before the package: reloading the package starts its record
-    # of the loaded modules afresh, after which solvers.reload() had nothing to do.
-    solvers.reload()
-    importlib.reload(solvers)
+    # of the loaded modules afresh, after which clues.reload() had nothing to do.
+    clues.reload()
+    importlib.reload(clues)
     STATIC = build_static()
 
 
@@ -268,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
         if not (declared.isascii() and declared.isdigit()):
             return self.send_json(400, {"ok": False, "error": "Bad request."})
         length = int(declared)
-        if length > solvers.max_body(tool, MAX_BODY):
+        if length > clues.max_body(tool, MAX_BODY):
             # Read and drop the body first: closing with it unread resets the
             # connection on Windows, and the page never sees this answer. A
             # sender that trickles is given DRAIN_SECONDS in all, not per read.
@@ -297,7 +297,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Malformed request body.") from None
             if not isinstance(req, dict):
                 raise ValueError("Malformed request body.")
-            return self.send_json(200, solvers.run(tool, req))
+            return self.send_json(200, clues.run(tool, req))
         except (ValueError, LookupError) as exc:
             return self.send_json(200, {"ok": False, "error": str(exc)})
         except Exception:  # noqa: BLE001 - never kill the server on one request

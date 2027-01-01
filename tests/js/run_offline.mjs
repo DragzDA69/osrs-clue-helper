@@ -1,4 +1,4 @@
-// Runs one web/offline solver under node, for the parity tests.
+// Runs one offline solver (clues/<clue>/solvers/*.js) under node, for the parity tests.
 //
 //   node run_offline.mjs <offline-file> <tool>          request JSON in, answer JSON out
 //   node run_offline.mjs <offline-file> --pixels        {img, refs, crop} in: the reading

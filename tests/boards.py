@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 
-from solvers.puzzle_box import CELLS, SIZE, SOLVED, is_solvable
+from clues.puzzle_box.solvers.puzzle_box import CELLS, SIZE, SOLVED, is_solvable
 
 
 def neighbours(position: int) -> list[int]:

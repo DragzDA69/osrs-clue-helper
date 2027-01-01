@@ -1,4 +1,4 @@
-"""The sound library, web/sounds.js: it lists every sound in docs/audio/, it is
+"""The sound library, web/sounds.js: it lists every sound in clues/*/audio/, it is
 the only place in the page that knows about sound, and the standalone build
 inlines each sound once."""
 
@@ -14,8 +14,7 @@ from conftest import ROOT
 
 WEB = ROOT / "web"
 LIBRARY_FILE = WEB / "sounds.js"
-AUDIO = ROOT / "docs" / "audio"
-ROUTE = re.compile(r'"(/audio/[^"]+)"')
+ROUTE = re.compile(r'"(/clues/[^"]+?/audio/[^"]+)"')
 
 # What only the sound library may do: name a sound's route, make an audio
 # element or context, or keep the sound setting. "/audio/" is a route; ui.py's
@@ -37,7 +36,7 @@ def library_routes() -> list[str]:
 
 def test_library_and_audio_folder_match():
     routes = library_routes()
-    files = sorted("/audio/" + p.name for p in AUDIO.iterdir() if p.is_file())
+    files = sorted(route for route in ui.assets() if "/audio/" in route)
     assert sorted(routes) == files
 
 
@@ -69,7 +68,7 @@ def test_the_ban_lets_through(line):
 
 def test_nothing_about_sound_is_defined_outside_the_library():
     scanned = [p for p in WEB.rglob("*.js") if p != LIBRARY_FILE]
-    scanned += [WEB / "index.html", ROOT / "ui.py"]
+    scanned += [WEB / "index.html", ROOT / "ui.py"] + ui.offline_scripts()
     found = [
         "{}:{}: {}".format(path.relative_to(ROOT).as_posix(), number, line.strip())
         for path in scanned
@@ -84,7 +83,7 @@ def test_standalone_inlines_each_sound_once(tmp_path):
     build_standalone.main(["--out", str(out)])
     page = out.read_text(encoding="utf-8")
 
-    assert '"/audio/' not in page
+    assert '"/clues/' not in page
     assert 'src="/sounds.js"' not in page
     routes = library_routes()
     assert routes

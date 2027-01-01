@@ -25,7 +25,7 @@ import pytest
 from PIL import Image
 
 import server
-import solvers
+import clues
 import ui
 from boards import random_solvable, scramble
 from synthetic import BACKGROUND, render_board
@@ -263,8 +263,8 @@ def test_missing_packages(port, monkeypatch, missing):
 
 
 def test_registry_reads_the_limit_without_the_packages():
-    script = ("import sys, solvers\n"
-              "assert solvers.max_body('puzzle-box-recognize', 1) == 4 * 1024 * 1024\n"
+    script = ("import sys, clues\n"
+              "assert clues.max_body('puzzle-box-recognize', 1) == 4 * 1024 * 1024\n"
               "print([n for n in ('numpy', 'scipy', 'PIL') if n in sys.modules])\n")
     done = subprocess.run([sys.executable, "-c", script], cwd=ROOT, capture_output=True,
                           encoding="utf-8", timeout=60)
@@ -275,10 +275,10 @@ def test_registry_reads_the_limit_without_the_packages():
 # -- body limits --------------------------------------------------------------
 
 def test_max_body():
-    assert solvers.max_body(RECOGNIZE, 10) == 4 * MIB
-    assert solvers.max_body("light-box", 10) == 10
-    assert solvers.max_body("puzzle-box", 10) == 10
-    assert solvers.max_body("no-such-tool", 10) == 10
+    assert clues.max_body(RECOGNIZE, 10) == 4 * MIB
+    assert clues.max_body("light-box", 10) == 10
+    assert clues.max_body("puzzle-box", 10) == 10
+    assert clues.max_body("no-such-tool", 10) == 10
 
 
 def test_oversized_body(port):
@@ -377,7 +377,7 @@ def test_unexpected_solver_error_is_not_shown(port, monkeypatch, capsys):
     def broken(request):
         raise RuntimeError(r"C:\Users\someone\secret\solver.py went wrong")
 
-    monkeypatch.setattr(solvers.get("puzzle-box"), "solve", broken)
+    monkeypatch.setattr(clues.get("puzzle-box"), "solve", broken)
     answer = post(port, "puzzle-box", {"board": list(random_solvable(4))})
     assert answer == {"ok": False, "error": ui.VALUES["err_solver"]}
     # The details are on the server's console instead.
@@ -385,7 +385,7 @@ def test_unexpected_solver_error_is_not_shown(port, monkeypatch, capsys):
 
 
 def test_restart_reloads_solver_modules_before_the_package(monkeypatch):
-    solvers.get("puzzle-box")   # loaded, so there is a module to reload
+    clues.get("puzzle-box")   # loaded, so there is a module to reload
     calls = []
 
     def reload(module):
@@ -395,8 +395,8 @@ def test_restart_reloads_solver_modules_before_the_package(monkeypatch):
     monkeypatch.setattr(importlib, "reload", reload)
     monkeypatch.setattr(server, "STATIC", server.STATIC)   # put back afterwards
     server.reload_sources()
-    assert "solvers.puzzle_box" in calls
-    assert calls.index("ui") < calls.index("solvers.puzzle_box") < calls.index("solvers")
+    assert "clues.puzzle_box.solvers.puzzle_box" in calls
+    assert calls.index("ui") < calls.index("clues.puzzle_box.solvers.puzzle_box") < calls.index("clues")
 
 
 # -- the other solvers over HTTP ----------------------------------------------
@@ -405,7 +405,7 @@ def test_solve_endpoint_ok(port):
     request = {"puzzle": "zulrah", "board": list(random_solvable(4))}
     answer = post(port, "puzzle-box", request)
     assert answer["ok"] is True
-    assert answer == solvers.run("puzzle-box", request)
+    assert answer == clues.run("puzzle-box", request)
     assert answer["totalMoves"] == len(answer["steps"]) > 0
 
 
@@ -417,7 +417,7 @@ def test_solve_endpoint_invalid_board(port):
 
 
 def test_solver_limit_over_http(port, monkeypatch):
-    monkeypatch.setattr(solvers.get("puzzle-box"), "MAX_STAGE_STATES", 10)
+    monkeypatch.setattr(clues.get("puzzle-box"), "MAX_STAGE_STATES", 10)
     answer = post(port, "puzzle-box", {"board": list(random_solvable(4))})
     assert answer["ok"] is False
     assert "gave up" in answer["error"]
@@ -425,10 +425,10 @@ def test_solver_limit_over_http(port, monkeypatch):
 
 
 def test_light_box_still_answers(port):
-    light_box = solvers.get("light-box")
+    light_box = clues.get("light-box")
     off = [[0] * light_box.GRID for _ in range(light_box.GRID)]
     lit = [[1] * light_box.GRID for _ in range(light_box.GRID)]
     request = {"state": off, "switches": {light_box.LETTERS[0]: lit}}
     answer = post(port, "light-box", request)
     assert answer["ok"] is True
-    assert answer == json.loads(json.dumps(solvers.run("light-box", request)))
+    assert answer == json.loads(json.dumps(clues.run("light-box", request)))

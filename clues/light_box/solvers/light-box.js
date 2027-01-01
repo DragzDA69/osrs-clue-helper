@@ -4,7 +4,7 @@
  *
  * server.py never serves this file: it is inlined only into the standalone
  * index.html, the one that runs from GitHub Pages or straight off a phone.
- * Locally, solvers/light_box.py answers instead, and app.js's solve() prefers
+ * Locally, clues/light_box/solvers/light_box.py answers instead, and app.js's solve() prefers
  * the server whenever there is one -- so the two never both run.
  *
  * It is a port of the same comparison.js the Python is a port of, and it

@@ -3,7 +3,7 @@
 /* The sound library: everything about sound is defined here and nowhere else.
  *
  * A tool picks a sound from Sounds.LIBRARY, a directory of every file in
- * docs/audio/, and hands it to Sounds.play():
+ * each clue's audio folder (clues/<clue>/audio/), and hands it to Sounds.play():
  *
  *     Sounds.play(Sounds.LIBRARY.shared.boardReset);
  *
@@ -16,17 +16,17 @@
   /* Grouped by the feature that owns each sound; `shared` is for any of them. */
   const LIBRARY = deepFreeze({
     shared: {
-      buttonSelected: "/audio/btn_selected.wav",
-      buttonDeselected: "/audio/btn_deselected.wav",
-      boardReset: "/audio/board_reset.wav",
+      buttonSelected: "/clues/shared/audio/btn_selected.wav",
+      buttonDeselected: "/clues/shared/audio/btn_deselected.wav",
+      boardReset: "/clues/shared/audio/board_reset.wav",
     },
     lightBox: {
-      press: "/audio/light_box_press.mp3",
-      solved: "/audio/light_box_solved.mp3",
+      press: "/clues/light_box/audio/light_box_press.mp3",
+      solved: "/clues/light_box/audio/light_box_solved.mp3",
     },
     puzzleBox: {
-      tileMoved: "/audio/puzzle_box_tile_moved.wav",
-      completed: "/audio/puzzle_box_completed.wav",
+      tileMoved: "/clues/puzzle_box/audio/puzzle_box_tile_moved.wav",
+      completed: "/clues/puzzle_box/audio/puzzle_box_completed.wav",
     },
   });
 

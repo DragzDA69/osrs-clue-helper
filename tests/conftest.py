@@ -1,4 +1,4 @@
-"""Puts the repo root on sys.path, so tests import `solvers` the way server.py does.
+"""Puts the repo root on sys.path, so tests import `clues` the way server.py does.
 
 Also holds the `node` fixture, which runs the offline JavaScript solvers so their
 answers can be compared with the Python ones.
@@ -29,7 +29,7 @@ def _node_runner(directory: Path):
 
     def run(script: str, tool: str, payload: dict, append: str = "", stderr: bool = False):
         # The build fills in the {{...}} placeholders, so node gets the file the same way.
-        source = (ROOT / "web" / "offline" / script).read_text(encoding="utf-8")
+        source = ui.offline_script(script).read_text(encoding="utf-8")
         rendered = directory / script
         rendered.write_text(ui.render(source, script) + "\n" + append, encoding="utf-8")
         done = subprocess.run([executable, str(RUNNER), str(rendered), tool],
@@ -44,7 +44,7 @@ def _node_runner(directory: Path):
 
 @pytest.fixture
 def node(tmp_path):
-    """`node(script, tool, payload)` asks `tool` of web/offline/`script` to answer `payload`.
+    """`node(script, tool, payload)` asks `tool` of the offline solver `script` to answer `payload`.
 
     `append` is extra JavaScript added after the file, for changing a setting.
     `tool` may also be one of run_offline.mjs's modes, such as "--pixels". With

@@ -4,11 +4,11 @@
 Takes web/index.html -- the same page server.py serves -- and inlines what it
 would otherwise fetch: style.css, sounds.js, app.js, every tool script, and
 every sprite and sound the page refers to, each as a data URI straight from
-docs/. The result is one file that runs offline in any browser: open it from the Files app
+clues/. The result is one file that runs offline in any browser: open it from the Files app
 on iOS, or let GitHub Pages serve it.
 
 Only the assets the page actually names are carried, so an unused sprite sitting
-in docs/ costs the page nothing.
+in clues/ costs the page nothing.
 
 Building from the served page rather than a second template is deliberate: the
 two used to be separate documents, and they drifted.
@@ -34,7 +34,6 @@ STYLES = HERE / "web" / "style.css"
 SOUNDS = HERE / "web" / "sounds.js"
 APP = HERE / "web" / "app.js"
 TOOLS_DIR = HERE / "web" / "tools"
-OFFLINE_DIR = HERE / "web" / "offline"
 OUT = HERE / "index.html"
 STYLESHEET_TAG = '<link rel="stylesheet" href="/style.css">'
 SOUNDS_TAG = '<script src="/sounds.js"></script>'
@@ -45,10 +44,10 @@ BANNER = """<!--
 
   Built by build_standalone.py from:
       web/index.html   markup        web/tools/*.js    the tools
-      web/style.css    styles        web/offline/*.js  solvers, in JS
+      web/style.css    styles        ui.py             every label, tool and timing
       web/sounds.js    sound library
-      ui.py            every label, tool and timing
-      docs/*           sprites and sounds
+      clues/<clue>/images/, audio/   sprites and sounds
+      clues/<clue>/solvers/*.js      solvers, in JS
 
   Edit those, then run:  python build_standalone.py
 -->
@@ -71,14 +70,11 @@ def tool_scripts() -> list[tuple[str, str]]:
 
 
 def offline_solvers() -> list[tuple[str, str]]:
-    if not OFFLINE_DIR.is_dir():
-        return []
-    return [(p.name, p.read_text(encoding="utf-8"))
-            for p in sorted(OFFLINE_DIR.glob("*.js"))]
+    return [(p.name, p.read_text(encoding="utf-8")) for p in ui.offline_scripts()]
 
 
 ASSET_REFERENCE = re.compile(
-    r"/(?:images|audio)/[\w()./-]+?(?:" +
+    r"/clues/[\w()./-]+?(?:" +
     "|".join(suffix.replace(".", r"\.") for suffix in ASSET_SUFFIXES) + ")")
 
 
@@ -135,7 +131,7 @@ def _build(argv=None) -> None:
 
     missing = check_assets(page)
     if missing:
-        fail("Could not rebuild the page. Nothing under docs/ answers to: {}".format(
+        fail("Could not rebuild the page. Nothing under clues/ answers to: {}".format(
             ", ".join(missing)))
     for route, path in sorted(ui.assets().items(), key=lambda item: -len(item[0])):
         if route in page:

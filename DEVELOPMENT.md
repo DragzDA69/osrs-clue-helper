@@ -36,7 +36,7 @@ own colours back. `TAB_TITLE` and `TAB_COLOR` in `terminal.py`.
 
 Most edits need only a browser refresh: files in `web/` are read on every
 request, and `ui.py` is reloaded as soon as it changes. Restart for what the
-server loads once — a change to a solver in `solvers/`, and any *new* file (a
+server loads once — a change to a solver in `clues/<clue>/solvers/`, and any *new* file (a
 tool script, an image, a sound), because the list of what it serves is built at
 start.
 
@@ -83,18 +83,23 @@ web/style.css       the theme
 web/sounds.js       the sound library: every sound, and playing them
 web/app.js          the router, the menu, toasts, the solver bridge
 web/tools/*.js      one file per tool's UI
-web/offline/*.js    the same solvers in JS, for the page with no Python
-solvers/            the Python behind the tools, one module per tool
-server.py           serves web/ and docs/, answers /api/solve/<tool>
+server.py           serves web/ and clues/, answers /api/solve/<tool>
 terminal.py         how server.py looks in a terminal: colours, box, tab
 build_standalone.py bundles all of the above into index.html
 index.html          GENERATED — never edit it by hand
 comparison.js       the original solver, the reference the ports follow
-docs/images/<tool>/ that tool's sprites
-docs/images/*.png   loose images: the app's icons (app_icon.png is the Home
-                    Screen one) and the empty scroll
-docs/images/font/   the interface font as a sprite sheet
-docs/audio/         sounds
+clues/              one folder per clue, every clue whether built yet or not:
+  __init__.py         the solver registry, MODULES
+  <clue>/images/      that clue's sprites
+  <clue>/audio/       that clue's sounds
+  <clue>/solvers/     its Python solver, and the same solver in JS for the
+                      page with no Python
+  <clue>/steps.json   its step data, for the clues that have any
+  shared/images/      what no one clue owns: the app's icons (app_icon.png is
+                      the Home Screen one), buttons/, and font/, the interface
+                      font as a sprite sheet
+  shared/audio/       the sounds any clue may play
+docs/superpowers/   plans and specs
 screenshots/        the README's pictures; the site never loads them
 tests/              pytest, and the node tests in tests/js/
 tools/              build-time and measuring scripts; nothing the site needs at runtime
@@ -119,21 +124,25 @@ built `index.html`.
 
 ## Adding a tool
 
-1. Put its sprites in `docs/images/<tool>/`. Anything under `docs/` is served
-   at the matching URL — `docs/images/light_box/light_on.png` is
-   `/images/light_box/light_on.png` — with no code change.
+1. Its folder, `clues/<clue>/` (the id with `_` for `-`), already exists with
+   `images/`, `audio/` and `solvers/`. Put its sprites in `images/`. Anything
+   under a clue's `images/` or `audio/` is served at its own path in the repo —
+   `clues/light_box/images/light_on.png` is `/clues/light_box/images/light_on.png`
+   — with no code change. Nothing else in `clues/` is served.
 2. Add an entry to `TOOLS` in `ui.py` — `id`, `title`, `icon`, `blurb`. That
    alone gives it a card on the home screen and a page at `#/<id>`, showing a
    placeholder.
 3. Write `web/tools/<id>.js`, ending with
    `registerTool("<id>", { mount(page, tool) { ... } })`. `mount` is handed the
    tool's own empty element and may return a teardown function.
-4. If it needs Python, add `solvers/<id>.py` with `solve(request) -> dict` and
-   name it in `solvers.MODULES`. The page reaches it with
+4. If it needs Python, add `clues/<clue>/solvers/<clue>.py` with
+   `solve(request) -> dict`, give that folder and `clues/<clue>/` an empty
+   `__init__.py`, and name it in `clues.MODULES` (`"<clue>.solvers.<clue>"`). The page reaches it with
    `await solve("<id>", payload)`, which posts to the server when one is there
    and calls `window.LOCAL_SOLVERS["<id>"]` in the standalone build.
 5. For that standalone build to solve anything, the solver needs a twin in
-   `web/offline/<id>.js` answering in the same shape. `server.py` never serves
+   `clues/<clue>/solvers/<id>.js` answering in the same shape. Its file name
+   must not match another clue's: scripts are found by name. `server.py` never serves
    those, so locally the Python always answers. The two are separate
    implementations of one algorithm: change one, change both.
 6. Add it to the **Tools** table in `README.md`, linked to a section of its own.
@@ -153,7 +162,7 @@ nothing to it:
   `after`. It is never sent on its own: it is already inside A's mask.
 - `state` is the board after H, the one the answer is worked out from.
 
-`solvers/light_box.py` and `web/offline/light-box.js` read that identically, and
+`light_box.py` and `light-box.js` in `clues/light_box/solvers/` read that identically, and
 agree field for field on the same request. The shape follows `comparison.js`,
 which asks for the starting board first and then once after each lever.
 
@@ -238,7 +247,7 @@ the traceback to its own console, so no path on the PC reaches the page.
 
 ## Reading a Puzzle Box screenshot
 
-`solvers/puzzle_box_vision.py` finds the grid by its brown lines and matches
+`clues/puzzle_box/solvers/puzzle_box_vision.py` finds the grid by its brown lines and matches
 each cell against the seven solved sprites. A scrambled board is drawn as small
 bordered tiles with wide brown gaps and a solved one with thin lines, so every
 cell is sampled for both looks and the look the sprites match better wins. Its
@@ -317,7 +326,7 @@ synthetic renders of `tests/synthetic.py` plus a 224-case stress run (scales
   deviations / 144), and the three channels' stds are averaged as ((R + G) + B) / 3.
 - **Hungarian**: mirror scipy 1.18's `linear_sum_assignment`
   (`rectangular_lsap.cpp`, a shortest augmenting path, Crouse 2016), as
-  `hungarian()` in `web/offline/puzzle-box-recognize.js` does step for step.
+  `hungarian()` in `puzzle-box-recognize.js`, beside it, does step for step.
   Rows are augmented in order. The `remaining` columns start in reverse order
   (`nc - 1 .. 0`) and a chosen one is removed by moving the last one into its
   place. The path cost is `((minVal + cost) - u[i]) - v[j]`. A column takes over
@@ -413,14 +422,15 @@ Sounds.play(Sounds.LIBRARY.shared.boardReset);
 ```
 
 **Nothing sound-related is defined per feature.** `tests/test_sounds.py` reads
-every other script under `web/`, `web/index.html` and `ui.py` line by line, and
-fails on an `/audio/` route, `new Audio` or `new window.Audio`,
+every other script under `web/`, every offline solver script under `clues/`,
+`web/index.html` and `ui.py` line by line, and fails on an `/audio/` route, `new Audio` or `new window.Audio`,
 `createElement("audio")`, an `<audio>` tag, an `AudioContext`, or a sound setting
 kept in `localStorage`. (`ui.py`'s MIME types, such as `"audio/mpeg"`, have no
 `/` in front and are allowed.) It matches those spellings only, so it is a
 guard against the usual ways in, not a proof.
 
-`Sounds.LIBRARY` is a frozen directory of every file in `docs/audio/`:
+`Sounds.LIBRARY` is a frozen directory of every file in a clue's `audio/` folder
+(`shared` ones in `clues/shared/audio/`):
 
 | Sound | File | Used for |
 | --- | --- | --- |
@@ -432,8 +442,9 @@ guard against the usual ways in, not a proof.
 | `puzzleBox.tileMoved` | `puzzle_box_tile_moved.wav` | a step along the solution |
 | `puzzleBox.completed` | `puzzle_box_completed.wav` | the last step |
 
-To add a sound, drop the file in `docs/audio/`, add one `LIBRARY` entry (under
-`shared` if more than one feature could use it) and call `Sounds.play(...)`.
+To add a sound, drop the file in its clue's `audio/` folder, or in
+`clues/shared/audio/` if more than one feature could use it, add one `LIBRARY`
+entry (under `shared` for the shared ones) and call `Sounds.play(...)`.
 Restart `server.py`, which lists the files it serves when it starts.
 
 The rest of `window.Sounds`:
@@ -488,8 +499,8 @@ button and its letter stay on the same grid at any size.
 
 ## The generated page
 
-`index.html` is built from `web/`, `docs/` and `ui.py`. It carries only the
-assets the page actually refers to, so an unused sprite under `docs/` costs it
+`index.html` is built from `web/`, `clues/` and `ui.py`. It carries only the
+assets the page actually refers to, so an unused sprite under `clues/` costs it
 nothing, and a reference to a file that is not there fails the build rather
 than shipping a broken image. It is rebuilt and staged
 automatically by the `pre-commit` hook, and `pre-push` refuses to push one that

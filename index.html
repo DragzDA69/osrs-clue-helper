@@ -4,10 +4,10 @@
 
   Built by build_standalone.py from:
       web/index.html   markup        web/tools/*.js    the tools
-      web/style.css    styles        web/offline/*.js  solvers, in JS
+      web/style.css    styles        ui.py             every label, tool and timing
       web/sounds.js    sound library
-      ui.py            every label, tool and timing
-      docs/*           sprites and sounds
+      clues/<clue>/images/, audio/   sprites and sounds
+      clues/<clue>/solvers/*.js      solvers, in JS
 
   Edit those, then run:  python build_standalone.py
 -->
@@ -1359,7 +1359,7 @@ button.secondary-btn {
 /* The sound library: everything about sound is defined here and nowhere else.
  *
  * A tool picks a sound from Sounds.LIBRARY, a directory of every file in
- * docs/audio/, and hands it to Sounds.play():
+ * each clue's audio folder (clues/<clue>/audio/), and hands it to Sounds.play():
  *
  *     Sounds.play(Sounds.LIBRARY.shared.boardReset);
  *
@@ -2097,7 +2097,7 @@ window.addEventListener("hashchange", render);
  *
  * server.py never serves this file: it is inlined only into the standalone
  * index.html, the one that runs from GitHub Pages or straight off a phone.
- * Locally, solvers/light_box.py answers instead, and app.js's solve() prefers
+ * Locally, clues/light_box/solvers/light_box.py answers instead, and app.js's solve() prefers
  * the server whenever there is one -- so the two never both run.
  *
  * It is a port of the same comparison.js the Python is a port of, and it
@@ -2211,10 +2211,10 @@ window.addEventListener("hashchange", render);
 /* Reading a Puzzle Box screenshot, for the build that has no Python behind it.
  *
  * Like puzzle-box.js, this is inlined only into the standalone index.html, so it
- * is what a phone runs. Locally, solvers/puzzle_box_recognize.py answers
- * instead. It ports that file (the upload checks) and
- * solvers/puzzle_box_vision.py (the reading), which explain how and why it
- * works. It keeps the same constants and steps, and runs every sum in the same
+ * is what a phone runs. Locally, puzzle_box_recognize.py answers instead. It
+ * ports that file (the upload checks) and puzzle_box_vision.py (the reading),
+ * both in clues/puzzle_box/solvers/, which explain how and why it works. It
+ * keeps the same constants and steps, and runs every sum in the same
  * order, so the same pixels give the same reading on both sides, down to the
  * last bit of each float. DEVELOPMENT.md ("Porting it to JS") lists those
  * orders, and tests/test_puzzle_box_recognize_parity.py checks them. A change
@@ -2925,7 +2925,7 @@ window.addEventListener("hashchange", render);
     return along / squares;
   }
 
-  // solvers/puzzle_box.is_solvable: an even number of inversions.
+  // puzzle_box.is_solvable: an even number of inversions.
   function isSolvable(board) {
     const tiles = board.filter((tile) => tile);
     let inversions = 0;
@@ -3271,7 +3271,7 @@ window.addEventListener("hashchange", render);
 /* The Puzzle Box solver, for the build that has no Python behind it.
  *
  * Like light-box.js, this is inlined only into the standalone index.html.
- * Locally, solvers/puzzle_box.py answers instead. It is a port of that file,
+ * Locally, clues/puzzle_box/solvers/puzzle_box.py answers instead. It is a port of that file,
  * which explains how and why it works: the same checks, the same stages, the
  * same search order and the same messages, so a board gets the same moves from
  * either side. Keep the two in step: a change to one is a change to both.

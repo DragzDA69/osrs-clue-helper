@@ -3,10 +3,10 @@
 /* Reading a Puzzle Box screenshot, for the build that has no Python behind it.
  *
  * Like puzzle-box.js, this is inlined only into the standalone index.html, so it
- * is what a phone runs. Locally, solvers/puzzle_box_recognize.py answers
- * instead. It ports that file (the upload checks) and
- * solvers/puzzle_box_vision.py (the reading), which explain how and why it
- * works. It keeps the same constants and steps, and runs every sum in the same
+ * is what a phone runs. Locally, puzzle_box_recognize.py answers instead. It
+ * ports that file (the upload checks) and puzzle_box_vision.py (the reading),
+ * both in clues/puzzle_box/solvers/, which explain how and why it works. It
+ * keeps the same constants and steps, and runs every sum in the same
  * order, so the same pixels give the same reading on both sides, down to the
  * last bit of each float. DEVELOPMENT.md ("Porting it to JS") lists those
  * orders, and tests/test_puzzle_box_recognize_parity.py checks them. A change
@@ -717,7 +717,7 @@
     return along / squares;
   }
 
-  // solvers/puzzle_box.is_solvable: an even number of inversions.
+  // puzzle_box.is_solvable: an even number of inversions.
   function isSolvable(board) {
     const tiles = board.filter((tile) => tile);
     let inversions = 0;
