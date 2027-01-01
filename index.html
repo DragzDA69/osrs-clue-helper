@@ -1091,8 +1091,22 @@ button.secondary-btn {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* Likewise the second row under Cancel and Solve on verify. */
-.pb-verify .pb-verify-more { margin-top: 10px; }
+/* Verify's buttons: one row of options (Cancel, Retry, Crop, or Cancel and
+   Upload Image), and Solve under them, exactly as wide as that row. The grid's
+   one column is as wide as the row, and Solve fills it. */
+.pb-verify-actions {
+  display: grid;
+  grid-template-columns: max-content;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.pb-verify-options {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.pb-verify-actions .pb-solve { width: 100%; }
 /* The walkthrough rarely has a status message: an empty status line takes no
    room above Show All Moves. It still shows when there is one. */
 .pb-solution .status:empty { margin: 0; min-height: 0; }
@@ -4374,7 +4388,8 @@ window.addEventListener("hashchange", render);
     damaged: "That image couldn't be opened. It may be damaged, so try another screenshot.",
   };
   const FORMAT_ERROR = "That file type isn't supported. Upload a PNG, JPEG or WebP screenshot.";
-  // What askingFirst asks: before a fresh start, and before Retry's new file.
+  // What askingFirst asks: before a fresh start, and before a new file chosen
+  // on verify (Retry, or Upload Image on a board entered by hand).
   const START_OVER_WORDS = Object.freeze({
     title: "Start over?",
     message: "This clears your board so you can begin again.",
@@ -4596,11 +4611,12 @@ window.addEventListener("hashchange", render);
           takeFile(file);
           return;
         }
-        // Chosen through Retry on verify: asked only now, with a file in hand.
+        // Chosen through Retry or Upload Image on verify: asked only now, with
+        // a file in hand.
         askingFirst(() => retryWith(file), RETRY_WORDS)();
       });
       const uploadBtn = el("label", "primary-btn pb-upload-btn");
-      uploadBtn.append(fileInput, el("span", "", "Upload Screenshot"));
+      uploadBtn.append(fileInput, el("span", "", "Upload Image"));
 
       const preview = el("img", "pb-preview");
       preview.alt = "Your screenshot";
@@ -4757,8 +4773,9 @@ window.addEventListener("hashchange", render);
 
       const warnings = el("ul", "pb-warnings");
 
-      /* Two rows: Cancel and Solve, then Retry and Crop when the board came
-         from a screenshot, or Upload Screenshot when it was entered by hand. */
+      /* Two rows: Cancel, then Retry and Crop when the board came from a
+         screenshot, or Upload Image when it was entered by hand; under them,
+         Solve, as wide as the row above it. */
       const solveBtn = button("primary-btn pb-solve", "Solve", runSolve);
       // After Modify Board, back to the walkthrough where it was, unsolved.
       // Otherwise back to the start, which gives up the board, so it asks.
@@ -4769,28 +4786,29 @@ window.addEventListener("hashchange", render);
       });
       /* Another screenshot: straight to the file picker. Nothing is given up
          until a file has been chosen, and then only after asking (the file
-         input's change handler); closing the picker changes nothing. */
-      const verifyRetry = button("secondary-btn pb-retry", "Retry", () => {
+         input's change handler); closing the picker changes nothing. Upload
+         Image on a board entered by hand does the same. */
+      const pickAnotherShot = () => {
         if (!requests.busy) fileInput.click();
-      });
+      };
+      const verifyRetry = button("secondary-btn pb-retry", "Retry", pickAnotherShot);
       verifyRetry.setAttribute("aria-label", "Retry screenshot");
       // For a reading that worked but found the wrong part of the screenshot:
       // the square starts on the part that was read.
       const verifyCropBtn = button("secondary-btn pb-crop-hand", "Crop",
         () => showCrop(reading && reading.crop));
       verifyCropBtn.setAttribute("aria-label", "Crop by hand");
-      // A board entered by hand: a screenshot after all, from the start.
-      const verifyUpload = button("secondary-btn pb-new", "Upload Screenshot",
-        askingFirst(startOver));
-      const verifyActions = el("div", "toolactions pb-verify-main");
-      verifyActions.append(verifyCancel, solveBtn);
-      const moreActions = el("div", "toolactions pb-verify-more");
-      moreActions.append(verifyRetry, verifyCropBtn, verifyUpload);
+      // A board entered by hand: a screenshot after all, read as Retry's is.
+      const verifyUpload = button("secondary-btn pb-new", "Upload Image", pickAnotherShot);
+      const verifyOptions = el("div", "pb-verify-options");
+      verifyOptions.append(verifyCancel, verifyRetry, verifyCropBtn, verifyUpload);
+      const verifyActions = el("div", "pb-verify-actions");
+      verifyActions.append(verifyOptions, solveBtn);
 
       screen("verify").append(
         el("p", "dict pagehint", "Check this matches your puzzle box. Drag one tile onto another, or tap both, to swap them. Tap one tile twice to change it."),
         types, typeName, compare, warnings,
-        el("div", "pb-status-slot"), verifyActions, moreActions);
+        el("div", "pb-status-slot"), verifyActions);
 
       // --- the tile picker -------------------------------------------------
 
@@ -5145,6 +5163,7 @@ window.addEventListener("hashchange", render);
         verifyUpload.hidden = fromShot;
         verifyRetry.disabled = busy;
         verifyCropBtn.disabled = busy;
+        verifyUpload.disabled = busy;
         solveBtn.disabled = busy || !Model.problems(board).ok;
       }
 
@@ -5159,8 +5178,9 @@ window.addEventListener("hashchange", render);
         if (prepared) useShot(prepared);
       }
 
-      /* Retry's file, after a yes: the board, screenshot and reading on verify
-         stay until the new file has been checked and shrunk. One that is
+      /* Retry's file (or Upload Image's), after a yes: the board, screenshot
+         and reading on verify stay until the new file has been checked and
+         shrunk. One that is
          refused leaves them as they were, with its message in the status
          line; one that is good starts over with it, as a fresh upload. */
       async function retryWith(file) {
