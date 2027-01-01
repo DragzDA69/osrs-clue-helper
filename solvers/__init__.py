@@ -17,19 +17,30 @@ Adding a tool means dropping a module in here and naming it in MODULES below.
 from __future__ import annotations
 
 import importlib
+import sys
 
 # id -> the module under solvers/ that answers for it.
 MODULES: dict[str, str] = {
     "light-box": "light_box",
-    # "puzzle-box": "puzzle_box",
+    "puzzle-box": "puzzle_box",
+    "puzzle-box-recognize": "puzzle_box_recognize",
 }
 
 _loaded: dict[str, object] = {}
 
 
 def reload() -> None:
-    for module in _loaded.values():
-        importlib.reload(module)
+    """Reloads every module under solvers/ imported so far, helpers included.
+
+    Runs before the package itself is reloaded (server.reload_sources), since
+    that starts `_loaded` afresh. Sorted, so puzzle_box is reloaded before
+    puzzle_box_vision, which imports from it.
+    """
+    prefix = __name__ + "."
+    for name in sorted(sys.modules):
+        module = sys.modules[name]
+        if name.startswith(prefix) and module is not None:
+            importlib.reload(module)
     _loaded.clear()
 
 
@@ -39,6 +50,15 @@ def get(tool: str):
     if tool not in _loaded:
         _loaded[tool] = importlib.import_module(__name__ + "." + MODULES[tool])
     return _loaded[tool]
+
+
+def max_body(tool: str, default: int) -> int:
+    """The largest request body `tool` takes: its MAX_REQUEST_BYTES, if it names one."""
+    try:
+        module = get(tool)
+    except Exception:  # noqa: BLE001 - unknown or broken: run() reports it
+        return default
+    return getattr(module, "MAX_REQUEST_BYTES", default)
 
 
 def run(tool: str, request: dict) -> dict:

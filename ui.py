@@ -164,6 +164,28 @@ TOOLS: list[dict[str, str]] = [
     }
 ]
 
+# The boxes the game has, each with a picture of its solved state.
+PUZZLE_BOXES: list[dict[str, str]] = [
+    {"id": ident, "title": title,
+     "sprite": "/images/puzzle_box/puzzle_box_{}_solved.png".format(ident)}
+    for ident, title in (
+        ("castle", "Castle"),
+        ("cerberus", "Cerberus"),
+        ("gnome_child", "Gnome Child"),
+        ("tob", "Theatre of Blood"),
+        ("tree", "Tree"),
+        ("troll", "Troll"),
+        ("zulrah", "Zulrah"),
+    )
+]
+
+# Where the tiles sit inside a sprite, in its own pixels. All seven share it.
+PUZZLE_BOX_SPRITE: dict[str, float] = {
+    "width": 284, "height": 283,
+    "cellX": 19, "cellY": 18, "pitch": 50, "cell": 46,
+    "latticeX": 16.5, "latticeY": 15.5,
+}
+
 VALUES: dict[str, object] = {
     # -- identity ----------------------------------------------------------
     "app_name": "{} {}".format(BRAND_LEAD, BRAND_TAIL),
@@ -186,10 +208,13 @@ VALUES: dict[str, object] = {
     "tool_placeholder_heading": "Nothing here yet",
     "tool_placeholder_body": "This tool is still being built. The page, the route and the layout are in place, so the solver can drop straight in.",
     "msg_unknown_tool": "That tool does not exist.",
+    # The local server's answer to a solver that failed unexpectedly. The
+    # details go to the server's console, never to the page.
+    "err_solver": "Something went wrong working that out. Try again, and if it keeps happening, restart the server.",
 
     # -- light box ---------------------------------------------------------
     "lb_prompt": "Use this step by step interactive light box to mimic lights and levers in game to find the final solution.",
-    "lb_enter_start": "Enter your starting combination",
+    "lb_enter_start": "Enter your starting combination, then press lever A",
     "lb_step": "Lever {label}: tap every light that is on after pressing it.",
     "lb_step_count": "{n} lit",
     "lb_ready": "All eight levers recorded. Press Solve.",
@@ -203,8 +228,105 @@ VALUES: dict[str, object] = {
     "lb_light_label": "Light, row {r}, column {c}",
     "lb_lever_label": "Lever {label}",
     "btn_reset": "Reset",
-    "btn_set_start": "Set Start",
     "btn_solve": "Solve",
+
+    # -- puzzle box --------------------------------------------------------
+    "pb_upload": "Upload Screenshot",
+    "pb_upload_hint": "Upload a screenshot of your scrambled puzzle box, or drop one here. You can also enter the board by hand.",
+    "pb_enter_hand": "Enter board by hand",
+    "pb_reading": "Reading…",
+    "pb_shot_alt": "Your screenshot",
+    "pb_crop_by_hand": "Crop by hand",
+    "pb_crop_hint": "Drag the square over the puzzle box, frame and all. Drag its corner to resize it.",
+    "pb_crop_label": "Crop square. Arrow keys move it; Shift and the arrow keys resize it.",
+    "pb_crop_read": "Read This Area",
+    "pb_retry": "Retry screenshot",
+    # Verify's second row, after a reading; each has the long name above as
+    # its aria-label.
+    "pb_retry_short": "Retry",
+    "pb_crop_short": "Crop",
+    # Asked once a new screenshot has been chosen through Retry.
+    "pb_retry_confirm_title": "Use this screenshot?",
+    "pb_retry_confirm_message": "This replaces your current board with a reading of the new screenshot.",
+    "pb_retry_confirm": "Use it",
+    "pb_what_we_saw": "What we saw",
+    "pb_what_we_read": "What we read",
+    "pb_saw_label": "The part of your screenshot that was read",
+    # Asked before a board that was set up is thrown away for a fresh start.
+    "pb_start_over_title": "Start over?",
+    "pb_start_over_message": "This clears your board so you can begin again.",
+    "pb_start_over_confirm": "Start over",
+    # Checked in the page before a screenshot is decoded or sent.
+    "pb_err_file_too_big": "That file is too large. Choose a screenshot under 15 MB.",
+    "pb_err_too_many_pixels": "That image is too large. Choose one under 30 megapixels, such as an ordinary screenshot.",
+    "pb_puzzle_type": "Puzzle type",
+    "pb_verify_hint": "Check this matches your puzzle box. Drag one tile onto another, or tap both, to swap them. Tap one tile twice to change it.",
+    "pb_picker_title": "Which tile goes here?",
+    "pb_empty_space": "Empty space",
+    "pb_cell_label": "Row {r}, column {c}: {tile}",
+    "pb_tile_label": "Tile {n}",
+    "pb_next_tile_label": "Move tile {n} (next move)",
+    "pb_duplicates": "Entered more than once: {tiles}",
+    "pb_missing": "Missing: {tiles}",
+    "pb_unsolvable": "This board cannot be solved. Two tiles are probably the wrong way round.",
+    "pb_solving": "Solving…",
+    "pb_already_solved": "This puzzle is already solved.",
+    "pb_solved": "Puzzle solved!",
+    "pb_move_of": "Move {x} of {y}",
+    "btn_previous": "Previous",
+    "btn_next": "Next",
+    "btn_restart": "Restart",
+    # Asked before Restart once 3 or more moves have been made.
+    "pb_restart_title": "Restart?",
+    "pb_restart_message": "This takes you back to the first move.",
+    "pb_restart_confirm": "Restart",
+    # Cancel on the walkthrough: everything goes, back to the start screen.
+    "pb_cancel_puzzle_title": "Cancel this puzzle?",
+    "pb_cancel_puzzle_message": "This clears your board, screenshot and solution and takes you back to the start.",
+    "pb_cancel_puzzle_confirm": "Clear everything",
+    "pb_show_all": "Show All Moves",
+    "pb_modify_board": "Modify",
+    "pb_modify_board_title": "Go back to the board you solved, to correct it and solve again",
+    # Autoplay: makes the moves by itself, at the speed slider's pace.
+    "pb_autoplay": "Autoplay",
+    "pb_autoplay_stop": "Stop",
+    # The countdown on the Autoplay button; {n} is 3, then 2, then 1.
+    "pb_autoplay_count": "{n}...",
+    # {n} is where the countdown starts (PuzzleBoxModel.autoplay's countFrom).
+    "pb_autoplay_starting": "Autoplay starts after a count of {n}.",
+    "pb_speed_label": "Autoplay speed",
+    "pb_speed_slow": "Slow",
+    "pb_speed_medium": "Medium",
+    "pb_speed_fast": "Fast",
+    # The slider's value as read out: the nearest stop's name, then the time.
+    "pb_speed_valuetext": "{speed}, {s} seconds between moves",
+    "pb_speed_valuetext_one": "{speed}, 1 second between moves",
+    "pb_summary": "Solved in {n} moves.",
+    "pb_summary_one": "Solved in 1 move.",
+    "pb_next_move": "Slide tile {tile} {direction}",
+    "pb_move_label": "Move {n}: tile {tile} {direction}",
+    "pb_dir_up": "up",
+    "pb_dir_down": "down",
+    "pb_dir_left": "left",
+    "pb_dir_right": "right",
+    # Screenshot reading (solvers/puzzle_box_vision.py and its JS twin).
+    "pb_err_no_puzzle": "Couldn't find a puzzle box in this screenshot. Crop it by hand.",
+    "pb_err_no_blank": "Couldn't find the empty square. Crop the puzzle by hand, or enter the board by hand.",
+    # Screenshot uploads to the local server (solvers/puzzle_box_recognize.py).
+    "pb_err_needs_packages": "Reading screenshots on the local server needs numpy, scipy and Pillow: pip install -r requirements.txt",
+    "pb_err_bad_upload": "The screenshot didn't upload properly. Choose it again.",
+    "pb_err_format": "That file type isn't supported. Upload a PNG, JPEG or WebP screenshot.",
+    "pb_err_damaged": "That image couldn't be opened. It may be damaged, so try another screenshot.",
+    "pb_err_too_large": "That image is too large. Use one with no more than 4 million pixels, such as an ordinary screenshot.",
+    "pb_err_bad_crop": "That crop doesn't fit inside the screenshot. Crop it again.",
+    "pb_err_crop_no_puzzle": "Couldn't find the puzzle inside your crop. Try a tighter crop around the puzzle's frame, or enter the board by hand.",
+    "pb_err_crop_no_blank": "Couldn't find the empty square inside your crop. Try a tighter crop around the puzzle's frame, or enter the board by hand.",
+    # Only the page with no server behind it reads the sprites itself.
+    "pb_err_references": "Couldn't load the puzzle pictures needed to read a screenshot. Reload the page and try again.",
+    "pb_err_reading": "Something went wrong reading this screenshot. Try again, or enter the board by hand.",
+    "pb_warn_unsolvable": "This reading can't be solved. Check the highlighted tiles.",
+    "pb_warn_two_blanks": "More than one tile looks like the empty square. Check the highlighted tiles.",
+    "pb_warn_puzzle_close": "This might be the {other} puzzle rather than {best}. Check the puzzle type.",
 
     # -- confirming something that throws work away ------------------------
     "btn_cancel": "Cancel",
@@ -229,6 +351,14 @@ VALUES: dict[str, object] = {
     # would end a string early and take the whole page down. "<" is escaped so no
     # value can close the <script> tag the standalone build inlines app.js into.
     "tools_json": json.dumps(TOOLS, separators=(",", ":")).replace("<", "\\u003c"),
+    "puzzle_boxes_json": json.dumps(
+        {"puzzles": PUZZLE_BOXES, "sprite": PUZZLE_BOX_SPRITE},
+        separators=(",", ":")).replace("<", "\\u003c"),
+    # The ids alone, for a script that draws nothing: the build inlines the
+    # picture behind every sprite route, once for each place it is named.
+    "puzzle_box_ids_json": json.dumps(
+        [entry["id"] for entry in PUZZLE_BOXES],
+        separators=(",", ":")).replace("<", "\\u003c"),
 }
 
 PLACEHOLDER = re.compile("[{]{2}([a-z0-9_]+)[}]{2}")
