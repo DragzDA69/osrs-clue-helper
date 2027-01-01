@@ -57,11 +57,11 @@ test("autoplayDelay: off the track is clamped to its ends", { skip }, () => {
   assert.equal(M.autoplayDelay(Infinity), 360);
 });
 
-test("autoplayDelay: what is not a number is the default, Fast", { skip }, () => {
-  assert.equal(M.AUTOPLAY_DEFAULT, 1);
-  assert.equal(M.autoplayDelay(NaN), 360);
-  assert.equal(M.autoplayDelay(undefined), 360);
-  assert.equal(M.autoplayDelay("0.5"), 360);
+test("autoplayDelay: what is not a number is the default, 75% of the way to Fast", { skip }, () => {
+  assert.equal(M.AUTOPLAY_DEFAULT, 0.75);
+  assert.equal(M.autoplayDelay(NaN), 720);
+  assert.equal(M.autoplayDelay(undefined), 720);
+  assert.equal(M.autoplayDelay("0.5"), 720);
 });
 
 test("autoplaySpeed: the name of the nearest stop", { skip }, () => {
@@ -74,10 +74,12 @@ test("autoplaySpeed: the name of the nearest stop", { skip }, () => {
   assert.equal(M.autoplaySpeed(1), "fast");
 });
 
-test("autoplaySpeed: off the track is its end; not a number is Fast", { skip }, () => {
+test("autoplaySpeed: off the track is its end; not a number is the default", { skip }, () => {
   assert.equal(M.autoplaySpeed(-3), "slow");
   assert.equal(M.autoplaySpeed(7), "fast");
-  assert.equal(M.autoplaySpeed(NaN), "fast");
+  // The default sits exactly halfway between Medium and Fast; a tie is named
+  // for the slower stop.
+  assert.equal(M.autoplaySpeed(NaN), "medium");
 });
 
 // --- the controller ----------------------------------------------------------

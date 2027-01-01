@@ -48,7 +48,8 @@
     damaged: "{{pb_err_damaged}}",
   };
   const FORMAT_ERROR = "{{pb_err_format}}";
-  // What askingFirst asks: before a fresh start, and before Retry's new file.
+  // What askingFirst asks: before a fresh start, and before a new file chosen
+  // on verify (Retry, or Upload Image on a board entered by hand).
   const START_OVER_WORDS = Object.freeze({
     title: "{{pb_start_over_title}}",
     message: "{{pb_start_over_message}}",
@@ -270,7 +271,8 @@
           takeFile(file);
           return;
         }
-        // Chosen through Retry on verify: asked only now, with a file in hand.
+        // Chosen through Retry or Upload Image on verify: asked only now, with
+        // a file in hand.
         askingFirst(() => retryWith(file), RETRY_WORDS)();
       });
       const uploadBtn = el("label", "primary-btn pb-upload-btn");
@@ -431,8 +433,9 @@
 
       const warnings = el("ul", "pb-warnings");
 
-      /* Two rows: Cancel and Solve, then Retry and Crop when the board came
-         from a screenshot, or Upload Screenshot when it was entered by hand. */
+      /* Two rows: Cancel, then Retry and Crop when the board came from a
+         screenshot, or Upload Image when it was entered by hand; under them,
+         Solve, as wide as the row above it. */
       const solveBtn = button("primary-btn pb-solve", "{{btn_solve}}", runSolve);
       // After Modify Board, back to the walkthrough where it was, unsolved.
       // Otherwise back to the start, which gives up the board, so it asks.
@@ -443,28 +446,29 @@
       });
       /* Another screenshot: straight to the file picker. Nothing is given up
          until a file has been chosen, and then only after asking (the file
-         input's change handler); closing the picker changes nothing. */
-      const verifyRetry = button("secondary-btn pb-retry", "{{pb_retry_short}}", () => {
+         input's change handler); closing the picker changes nothing. Upload
+         Image on a board entered by hand does the same. */
+      const pickAnotherShot = () => {
         if (!requests.busy) fileInput.click();
-      });
+      };
+      const verifyRetry = button("secondary-btn pb-retry", "{{pb_retry_short}}", pickAnotherShot);
       verifyRetry.setAttribute("aria-label", "{{pb_retry}}");
       // For a reading that worked but found the wrong part of the screenshot:
       // the square starts on the part that was read.
       const verifyCropBtn = button("secondary-btn pb-crop-hand", "{{pb_crop_short}}",
         () => showCrop(reading && reading.crop));
       verifyCropBtn.setAttribute("aria-label", "{{pb_crop_by_hand}}");
-      // A board entered by hand: a screenshot after all, from the start.
-      const verifyUpload = button("secondary-btn pb-new", "{{pb_upload}}",
-        askingFirst(startOver));
-      const verifyActions = el("div", "toolactions pb-verify-main");
-      verifyActions.append(verifyCancel, solveBtn);
-      const moreActions = el("div", "toolactions pb-verify-more");
-      moreActions.append(verifyRetry, verifyCropBtn, verifyUpload);
+      // A board entered by hand: a screenshot after all, read as Retry's is.
+      const verifyUpload = button("secondary-btn pb-new", "{{pb_upload}}", pickAnotherShot);
+      const verifyOptions = el("div", "pb-verify-options");
+      verifyOptions.append(verifyCancel, verifyRetry, verifyCropBtn, verifyUpload);
+      const verifyActions = el("div", "pb-verify-actions");
+      verifyActions.append(verifyOptions, solveBtn);
 
       screen("verify").append(
         el("p", "dict pagehint", "{{pb_verify_hint}}"),
         types, typeName, compare, warnings,
-        el("div", "pb-status-slot"), verifyActions, moreActions);
+        el("div", "pb-status-slot"), verifyActions);
 
       // --- the tile picker -------------------------------------------------
 
@@ -819,6 +823,7 @@
         verifyUpload.hidden = fromShot;
         verifyRetry.disabled = busy;
         verifyCropBtn.disabled = busy;
+        verifyUpload.disabled = busy;
         solveBtn.disabled = busy || !Model.problems(board).ok;
       }
 
@@ -833,8 +838,9 @@
         if (prepared) useShot(prepared);
       }
 
-      /* Retry's file, after a yes: the board, screenshot and reading on verify
-         stay until the new file has been checked and shrunk. One that is
+      /* Retry's file (or Upload Image's), after a yes: the board, screenshot
+         and reading on verify stay until the new file has been checked and
+         shrunk. One that is
          refused leaves them as they were, with its message in the status
          line; one that is good starts over with it, as a fresh upload. */
       async function retryWith(file) {

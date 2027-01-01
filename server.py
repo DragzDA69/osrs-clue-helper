@@ -2,7 +2,7 @@
 """Local web app for Clue Helper.
 
 Serves web/index.html and answers its requests by calling the solvers in
-solvers/, so the page and the Python behind it can never drift apart.
+clues/, so the page and the Python behind it can never drift apart.
 
     python server.py             ->  http://127.0.0.1:8000
     python server.py --port 9000 --no-browser
@@ -43,8 +43,9 @@ HERE = Path(__file__).resolve().parent
 WEB = HERE / "web"
 sys.path.insert(0, str(HERE))
 
+import terminal  # noqa: E402
 import ui  # noqa: E402  (needs HERE on sys.path first)
-import solvers  # noqa: E402
+import clues  # noqa: E402
 
 MAX_BODY = 256 * 1024
 # The most of a refused body that is read before the 413 goes out, and the
@@ -53,12 +54,31 @@ DRAIN_LIMIT = 16 * 1024 * 1024
 DRAIN_SECONDS = 10.0
 
 
+def style() -> terminal.Style:
+    """How standard output looks: colours and a box in a terminal, plain text otherwise."""
+    global _style
+    if _style is None:
+        _style = terminal.Style(sys.stdout)
+    return _style
+
+
+_style: terminal.Style | None = None
+
+
 def info(message: str) -> None:
-    print(message, flush=True)
+    print("  " + style().paint(message, terminal.INK_DIM), flush=True)
+
+
+def news(message: str, color, mark: str = "") -> None:
+    """A line that says the server changed state: running, restarting, stopped."""
+    text = (mark + " " + message) if mark and style().box else message
+    print("  " + style().paint(text, color, bold=True), flush=True)
 
 
 def fail(message: str):
-    raise SystemExit("Error: " + message)
+    err = terminal.Style(sys.stderr)
+    print(err.paint("Error: " + message, terminal.DANGER, bold=True), file=sys.stderr, flush=True)
+    raise SystemExit(1)
 
 
 class LocalHTTPServer(ThreadingHTTPServer):
@@ -150,27 +170,32 @@ def keyboard_listener(events: "queue.Queue", stop: threading.Event) -> None:
 
 
 def rebuild_standalone() -> None:
-    info("Recompiling the web page...")
+    """Rebuilds index.html; its own output is shown only when it fails."""
+    info("Rebuilding index.html...")
     try:
-        subprocess.run(
+        done = subprocess.run(
             [sys.executable, str(HERE / "build_standalone.py")],
-            cwd=HERE, check=True,
+            cwd=HERE, capture_output=True, text=True,
         )
-    except (OSError, subprocess.CalledProcessError) as exc:
+    except OSError as exc:
         fail("Could not rebuild the page; server not started.\nDetails: {}".format(exc))
+    if done.returncode:
+        output = (done.stdout + done.stderr).strip()
+        fail("Could not rebuild the page; server not started.\nDetails: {}".format(
+            output or "build_standalone.py exited with code {}".format(done.returncode)))
 
 
 def reload_sources() -> None:
-    """Reloads ui.py, then every module under solvers/ imported so far, then the package."""
+    """Reloads ui.py, then every module under clues/ imported so far, then the package."""
     global _ui_stamp, STATIC
     with _ui_lock:
         _ui_stamp = None
     # ui first: the solvers read their messages from it.
     importlib.reload(ui)
     # The modules before the package: reloading the package starts its record
-    # of the loaded modules afresh, after which solvers.reload() had nothing to do.
-    solvers.reload()
-    importlib.reload(solvers)
+    # of the loaded modules afresh, after which clues.reload() had nothing to do.
+    clues.reload()
+    importlib.reload(clues)
     STATIC = build_static()
 
 
@@ -243,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
         if not (declared.isascii() and declared.isdigit()):
             return self.send_json(400, {"ok": False, "error": "Bad request."})
         length = int(declared)
-        if length > solvers.max_body(tool, MAX_BODY):
+        if length > clues.max_body(tool, MAX_BODY):
             # Read and drop the body first: closing with it unread resets the
             # connection on Windows, and the page never sees this answer. A
             # sender that trickles is given DRAIN_SECONDS in all, not per read.
@@ -272,7 +297,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Malformed request body.") from None
             if not isinstance(req, dict):
                 raise ValueError("Malformed request body.")
-            return self.send_json(200, solvers.run(tool, req))
+            return self.send_json(200, clues.run(tool, req))
         except (ValueError, LookupError) as exc:
             return self.send_json(200, {"ok": False, "error": str(exc)})
         except Exception:  # noqa: BLE001 - never kill the server on one request
@@ -291,6 +316,59 @@ def parse_args(argv=None):
     return ap.parse_args(argv)
 
 
+def option_args(args) -> list[str]:
+    """The options given, for the header."""
+    given = ["--lan"] if args.lan else []
+    given += ["--port {}".format(args.port)] if args.port != 8000 else []
+    return given + (["--no-browser"] if args.no_browser else [])
+
+
+def print_header(args) -> None:
+    out = style()
+    lines = [out.paint("Local web app: the helper page and its solvers", terminal.INK_DIM)]
+    if option_args(args):
+        lines.append(out.paint("Options: ", terminal.INK_DIM)
+                     + out.paint(" ".join(option_args(args)), terminal.INK_FAINT, italic=True))
+    print(terminal.header(out, terminal.TAB_TITLE, lines), flush=True)
+    print(flush=True)
+
+
+def print_details(args, url: str, hotkeys: bool, opening: bool) -> None:
+    """Where the app is, and the keys that work while it runs."""
+    out = style()
+    label = lambda text: out.paint(text, terminal.ACCENT, bold=True)  # noqa: E731
+    address = lambda text: out.paint(text, terminal.INK, bold=True)  # noqa: E731
+    aside = lambda text: out.paint(text, terminal.INK_FAINT, italic=True)  # noqa: E731
+
+    where = [(label("This PC"), address(url))]
+    if args.lan:
+        found = lan_addresses()
+        for i, ip in enumerate(found):
+            where.append((label("LAN" if i == 0 else ""),
+                          address("http://{}:{}".format(ip, args.port))
+                          + ("  " + aside("phones on the same Wi-Fi") if i == 0 else "")))
+        if not found:
+            where.append((label("LAN"), aside(
+                "no network address found: this PC's IPv4 address, port {}".format(args.port))))
+    else:
+        where.append((label("LAN"), aside("off: ")
+                      + out.paint("python server.py --lan", terminal.INK_DIM)
+                      + aside(" serves phones on the same Wi-Fi")))
+    if opening:
+        where.append((label("Browser"), aside("opening the page...")))
+
+    keys = [(label("Ctrl+C"), out.paint("stop", terminal.INK_DIM))]
+    if hotkeys:
+        keys = [
+            (label("Ctrl+R"), out.paint("restart: reload ui.py and every solver", terminal.INK_DIM)),
+            (label("Ctrl+O"), out.paint("restart, then open the page again", terminal.INK_DIM)),
+        ] + keys
+
+    print(flush=True)
+    print(terminal.rows(where + [None] + keys), flush=True)
+    print(flush=True)
+
+
 def run(argv=None) -> None:
     args = parse_args(argv)
 
@@ -307,6 +385,9 @@ def run(argv=None) -> None:
     key_thread = None
 
     open_browser = not args.no_browser
+    first = True
+    style().style_tab()
+    print_header(args)
     try:
         while True:
             try:
@@ -330,15 +411,14 @@ def run(argv=None) -> None:
 
             threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
-            info("The app is ready at {}.".format(url))
-            if args.lan:
-                lan_urls = " or ".join(
-                    "http://{}:{}".format(address, args.port) for address in lan_addresses())
-                info("LAN: open {} on the phone (same Wi-Fi).".format(
-                    lan_urls or "this PC's IPv4 address on port {}".format(args.port)))
-            info(
-                "Ctrl+R restarts, Ctrl+O reopens, Ctrl+C stops."
-                if hotkeys else "Press Ctrl+C to stop the server.")
+            if first:
+                print_details(args, url, hotkeys, open_browser)
+                news("Running", terminal.SUCCESS, "●")
+                first = False
+            else:
+                if open_browser:
+                    info("Opening the page...")
+                news("Running again at {}".format(url), terminal.SUCCESS, "●")
             if open_browser:
                 threading.Timer(0.4, webbrowser.open, (url,)).start()
                 open_browser = False   # a restart reuses the tab already open
@@ -355,17 +435,20 @@ def run(argv=None) -> None:
                 key_thread.join()
 
             if action not in ("restart", "reopen"):
-                info("The server has stopped.")
+                print(flush=True)
+                news("Stopped", terminal.INK_DIM, "■")
                 return
 
             # Ctrl+O is Ctrl+R plus the browser hand-off the first run does.
             open_browser = action == "reopen"
-            info("Restarting the app...")
+            print(flush=True)
+            news("Restarting: reloading ui.py and every solver", terminal.WILD, "↻")
             reload_sources()
     finally:
         stop_keys.set()
         if key_thread is not None:
             key_thread.join()
+        style().unstyle_tab()
 
 
 def _wait_forever() -> str:

@@ -99,7 +99,7 @@ def solve(request: dict) -> dict:
         import PIL.Image  # noqa: F401
         import scipy.optimize  # noqa: F401 - the vision code imports it late
 
-        from solvers import puzzle_box_vision as vision
+        from clues.puzzle_box.solvers import puzzle_box_vision as vision
     except ImportError:
         raise ValueError(ui.VALUES["pb_err_needs_packages"]) from None
 

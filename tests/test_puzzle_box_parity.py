@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-import solvers
+import clues
 import ui
 from boards import apply_blank_moves, random_solvable, scramble
-from solvers.puzzle_box import SOLVED
+from clues.puzzle_box.solvers.puzzle_box import SOLVED
 
 SCRIPT, TOOL = "puzzle-box.js", "puzzle-box"
 
@@ -25,7 +25,7 @@ BOARDS = ([pytest.param(scramble(seed, [1, 5, 20, 100, 1000, 10000][seed % 6]), 
 def python_answer(request: dict) -> dict:
     """What server.py would send back for `request`."""
     try:
-        return solvers.run(TOOL, request)
+        return clues.run(TOOL, request)
     except ValueError as exc:
         return {"ok": False, "error": str(exc)}
 
@@ -64,7 +64,7 @@ INVALID = {
 @pytest.mark.parametrize("board, seed", BOARDS)
 def test_js_matches_python(node, board, seed):
     request = {"board": list(board), "puzzle": PUZZLES[seed % len(PUZZLES)]}
-    assert node(SCRIPT, TOOL, request) == solvers.run(TOOL, request)
+    assert node(SCRIPT, TOOL, request) == clues.run(TOOL, request)
 
 
 @pytest.mark.parametrize("request_", INVALID.values(), ids=INVALID.keys())
@@ -76,7 +76,7 @@ def test_js_errors_match(node, request_):
 
 def test_js_stage_limit_matches(node, monkeypatch):
     request = {"board": list(random_solvable(0))}
-    monkeypatch.setattr(solvers.get(TOOL), "MAX_STAGE_STATES", 10)
+    monkeypatch.setattr(clues.get(TOOL), "MAX_STAGE_STATES", 10)
     expected = python_answer(request)
     assert expected["ok"] is False
     assert node(SCRIPT, TOOL, request,

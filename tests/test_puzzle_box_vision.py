@@ -1,4 +1,4 @@
-"""Reading a Puzzle Box from a screenshot: solvers/puzzle_box_vision.py.
+"""Reading a Puzzle Box from a screenshot: clues/puzzle_box/solvers/puzzle_box_vision.py.
 
 Two kinds of picture are used, and their results mean different things:
 
@@ -24,8 +24,8 @@ from PIL import Image
 
 import ui
 from boards import random_solvable, scramble
-from solvers import puzzle_box_vision as vision
-from solvers.puzzle_box import SOLVED, is_solvable
+from clues.puzzle_box.solvers import puzzle_box_vision as vision
+from clues.puzzle_box.solvers.puzzle_box import SOLVED, is_solvable
 from synthetic import BACKGROUND, _decoy_grid, lattice, render_board, sprite
 
 ROOT = Path(__file__).resolve().parent.parent

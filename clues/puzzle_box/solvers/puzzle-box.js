@@ -3,7 +3,7 @@
 /* The Puzzle Box solver, for the build that has no Python behind it.
  *
  * Like light-box.js, this is inlined only into the standalone index.html.
- * Locally, solvers/puzzle_box.py answers instead. It is a port of that file,
+ * Locally, clues/puzzle_box/solvers/puzzle_box.py answers instead. It is a port of that file,
  * which explains how and why it works: the same checks, the same stages, the
  * same search order and the same messages, so a board gets the same moves from
  * either side. Keep the two in step: a change to one is a change to both.

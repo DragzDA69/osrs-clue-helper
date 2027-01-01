@@ -8,13 +8,12 @@ report it apart from the accuracy on the real fixtures.
 from __future__ import annotations
 
 import io
-from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 import ui
 
-SPRITES = Path(__file__).resolve().parent.parent / "docs" / "images" / "puzzle_box"
+SPRITES = ui.CLUES / "puzzle_box" / "images"
 
 BACKGROUND = (24, 24, 24)
 # The decoy stands in for the inventory and side panels: brown grid lines that

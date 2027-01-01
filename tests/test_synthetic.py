@@ -7,7 +7,7 @@ import pytest
 
 import ui
 from boards import scramble
-from solvers.puzzle_box import SOLVED
+from clues.puzzle_box.solvers.puzzle_box import SOLVED
 from synthetic import DECOY_LINE, GAME_BLANK, lattice, render_board, sprite
 
 

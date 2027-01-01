@@ -40,7 +40,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-ART = ROOT / "docs" / "images" / "buttons"
+ART = ROOT / "clues" / "shared" / "images" / "buttons"
 TEMPLATE = ART / "button_bg_md.svg"
 BTN_W, BTN_H = 35, 16
 ART_W, ART_H = 68, 31

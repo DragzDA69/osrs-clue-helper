@@ -32,7 +32,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WEB = HERE / "web"
-DOCS = HERE / "docs"
+CLUES = HERE / "clues"
+# The folders of a clue whose files are served; solvers/ and steps.json never are.
+ASSET_FOLDERS = ("images", "audio")
 BRAND_LEAD = "Clue"
 BRAND_TAIL = "Helper"
 TOAST_MS = 2000
@@ -51,13 +53,42 @@ ASSET_TYPES = {
 
 
 def assets() -> dict[str, Path]:
+    """Route -> file, for every sprite and sound under clues/<clue>/{images,audio}/.
+
+    A route is the file's path in the repo: clues/light_box/images/light_on.png
+    is /clues/light_box/images/light_on.png.
+    """
     found: dict[str, Path] = {}
-    if not DOCS.is_dir():
+    if not CLUES.is_dir():
         return found
-    for path in sorted(DOCS.rglob("*")):
-        if path.is_file() and path.suffix.lower() in ASSET_TYPES:
-            found["/" + path.relative_to(DOCS).as_posix()] = path
+    for path in sorted(CLUES.rglob("*")):
+        parts = path.relative_to(CLUES).parts   # (clue, folder, ..., name)
+        if (path.is_file() and path.suffix.lower() in ASSET_TYPES
+                and len(parts) > 2 and parts[1] in ASSET_FOLDERS):
+            found["/" + path.relative_to(HERE).as_posix()] = path
     return found
+
+
+def asset_path(route: str) -> Path:
+    """The file an asset route names: a route is its path in the repo."""
+    return HERE / route.lstrip("/")
+
+
+def offline_scripts() -> list[Path]:
+    """Every solver's JS twin, clues/<clue>/solvers/*.js, in file-name order.
+
+    The standalone build inlines them so it can solve with no Python behind it.
+    server.py never serves them.
+    """
+    return sorted(CLUES.glob("*/solvers/*.js"), key=lambda path: path.name)
+
+
+def offline_script(name: str) -> Path:
+    """The offline solver script called `name`, wherever its clue keeps it."""
+    for path in offline_scripts():
+        if path.name == name:
+            return path
+    raise KeyError("No offline solver script named '{}'.".format(name))
 
 
 def tool_scripts() -> list[str]:
@@ -105,61 +136,61 @@ def symbol_id(char: str) -> str:
     return char if not char.islower() else char.upper() + "-lower"
 
 
-APP_ICON = "/images/clue_scroll_(master).png"
-APP_ICON_MOBILE = "/images/app_icon.png"
+APP_ICON = "/clues/shared/images/clue_scroll_(master).png"
+APP_ICON_MOBILE = "/clues/shared/images/app_icon.png"
 TOOLS: list[dict[str, str]] = [
     {
         "id": "light-box",
         "title": "Light Box",
-        "icon": "/images/light_box/light_box.png",
+        "icon": "/clues/light_box/images/light_box.png",
         "blurb": "Work out the switch presses that light every panel.",
     },
     {
         "id": "puzzle-box",
         "title": "Puzzle Box",
-        "icon": "/images/puzzle_box/puzzle_box.png",
+        "icon": "/clues/puzzle_box/images/puzzle_box.png",
         "blurb": "Solve the sliding tile puzzle box, move by move.",
     },
     {
         "id": "anagram",
         "title": "Anagram",
-        "icon": "/images/empty_scroll.png",
+        "icon": "/clues/anagram/images/empty_scroll.png",
         "blurb": "Unscramble letters and phrases to find the correct NPC.",
     },
     {
         "id": "coordinates",
         "title": "Coordinates",
-        "icon": "/images/coordinates/sextant.png",
+        "icon": "/clues/coordinates/images/sextant.png",
         "blurb": "Find the correct location using the given coordinates.",
     },
     {
         "id": "cryptic-clue",
         "title": "Cryptic Clue",
-        "icon": "/images/cryptic_clue/cake_of_guidance.png",
+        "icon": "/clues/cryptic_clue/images/cake_of_guidance.png",
         "blurb": "Solve the cryptic clue to find the correct location.",
     },
     {
         "id": "falo-the-bard",
         "title": "Falo the Bard",
-        "icon": "/images/falo_the_bard/falo_the_bard.png",
+        "icon": "/clues/falo_the_bard/images/falo_the_bard.png",
         "blurb": "Find the correct item to bring to Falo the Bard.",
     },
     {
         "id": "emote-clue",
         "title": "Emote Clues",
-        "icon": "/images/emote_clue/mime.png",
+        "icon": "/clues/emote_clue/images/mime.png",
         "blurb": "Find location and gear needed for an emote clue.",
     },
     {
         "id": "sherlock",
         "title": "Sherlock",
-        "icon": "/images/sherlock/sherlock.png",
+        "icon": "/clues/sherlock/images/sherlock.png",
         "blurb": "Complete Sherlock challenge scrolls.",
     },
     {
         "id": "hot-cold",
         "title": "Hot & Cold",
-        "icon": "/images/hot_cold/strange_device.png",
+        "icon": "/clues/hot_cold/images/strange_device.png",
         "blurb": "Follow the hot and cold clues to find the treasure.",
     }
 ]
@@ -167,7 +198,7 @@ TOOLS: list[dict[str, str]] = [
 # The boxes the game has, each with a picture of its solved state.
 PUZZLE_BOXES: list[dict[str, str]] = [
     {"id": ident, "title": title,
-     "sprite": "/images/puzzle_box/puzzle_box_{}_solved.png".format(ident)}
+     "sprite": "/clues/puzzle_box/images/puzzle_box_{}_solved.png".format(ident)}
     for ident, title in (
         ("castle", "Castle"),
         ("cerberus", "Cerberus"),
@@ -231,7 +262,7 @@ VALUES: dict[str, object] = {
     "btn_solve": "Solve",
 
     # -- puzzle box --------------------------------------------------------
-    "pb_upload": "Upload Screenshot",
+    "pb_upload": "Upload Image",
     "pb_upload_hint": "Upload a screenshot of your scrambled puzzle box, or drop one here. You can also enter the board by hand.",
     "pb_enter_hand": "Enter board by hand",
     "pb_reading": "Reading…",

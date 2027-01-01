@@ -25,7 +25,7 @@ from PIL import Image  # noqa: E402
 
 import ui  # noqa: E402
 from boards import random_solvable  # noqa: E402
-from solvers import puzzle_box_vision as vision  # noqa: E402
+from clues.puzzle_box.solvers import puzzle_box_vision as vision  # noqa: E402
 from synthetic import render_board  # noqa: E402
 
 REAL = ROOT / "tests" / "fixtures" / "puzzle_box" / "real"
