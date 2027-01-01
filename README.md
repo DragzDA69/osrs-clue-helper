@@ -35,7 +35,7 @@ Open it on a desktop beside the game, or on your phone while you play.
 | Tool | |
 | :-- | :-- |
 | **[Light Box](#light-box)** | The 5×5 lights-and-levers puzzle on master clues |
-| **[Puzzle Box](#puzzle-box)** | Solve the sliding tile puzzle box, move by move. _Not built yet_ |
+| **[Puzzle Box](#puzzle-box)** | Solve the sliding tile puzzle box, move by move |
 | **[Anagram](#anagram)** | Unscramble letters and phrases to find the correct NPC. _Not built yet_ |
 | **[Coordinates](#coordinates)** | Find the correct location using the given coordinates. _Not built yet_ |
 | **[Cryptic Clue](#cryptic-clue)** | Solve the cryptic clue to find the correct location. _Not built yet_ |
@@ -81,7 +81,27 @@ One mis-noted light is enough to make a solvable box look unsolvable.
 
 ### Puzzle Box
 
-_Not built yet._ Solve the sliding tile puzzle box, move by move.
+A puzzle box is a 5×5 sliding tile puzzle. The helper reads yours from a screenshot, lets you correct what it read, and then walks you through every move on the puzzle's own artwork.
+
+#### How to use it
+
+1. Take a screenshot with the scrambled puzzle box open. Press **Upload Screenshot**, or drop the picture onto the page. PNG, JPEG and WebP work. With no screenshot, press **Enter board by hand**.
+2. If it can't find the puzzle, press **Crop by hand**, drag the square over the puzzle box, frame and all (drag its corner to resize it), and press **Read This Area**.
+3. Check the board against your puzzle. Tap two tiles to swap them, or drag one tile onto another. To change a tile's number, tap it, then tap it again and pick from the list. After a screenshot, what was read is shown beside the board; **Retry** picks a different screenshot and **Crop** lets you crop this one by hand. On a board entered by hand, **Upload Screenshot** goes back to the start to upload one. **Cancel** goes back to the start.
+4. Make sure the right puzzle type is selected. On a board entered by hand, switching the puzzle type puts the tiles back in order, as **Enter board by hand** starts them; a board read from a screenshot is kept.
+5. Press **Solve**.
+6. Make each move in the game, then press **Next**. Tapping the highlighted tile does the same. **Previous** goes back a move, and **Restart** goes back to the first (once you have made 3 or more moves, it asks first). When the puzzle is solved, a green ring appears round the board. **Cancel**, under the moves, clears the board, the screenshot and the solution and takes you back to the start; it always asks first.
+
+#### Worth knowing
+
+- Check the whole board before you solve it, not only the tiles outlined as unsure. A reading can be wrong.
+- Only half of all arrangements can be solved. If yours can't be, two tiles are probably the wrong way round.
+- **Show All Moves**, at the bottom, opens a list of the whole solution. Tap a move in the list to jump to it.
+- If you find you solved the wrong board, say one tile was misread, press **Modify Board**. It takes you back one step, to the board as you solved it, with your screenshot and corrections still there. Fix it and press **Solve** to start again from the first move. **Cancel** on that screen returns you to where you were in the solution.
+- **Cancel**, **Retry**, **Upload Screenshot** and **Enter board by hand** ask before they clear a board you have set up, with the button that clears it in red. **Retry** asks once you have chosen the new screenshot, so closing the file picker changes nothing, and a file that can't be used leaves your board as it was.
+- A solution often runs to a couple of hundred moves. It is not the shortest possible one.
+- With sounds enabled, a move makes a sound, and so does finishing the puzzle.
+- Your screenshot is not saved anywhere.
 
 ---
 
@@ -131,7 +151,7 @@ _Not built yet._ Follow the hot and cold clues to find the treasure.
 
 Sound effects are off by default. Turn them on with the **Enable Sounds** switch at the top right of any page, and the setting is remembered.
 
-On a phone, Safari's **Share → Add to Home Screen** gives it an icon that opens fullscreen, and it keeps working with no signal.
+On a phone, Safari's **Share → Add to Home Screen** gives it an icon that opens fullscreen. The page is a single self-contained file, with its pictures, sounds and solvers inside it. Reopening it from the Home Screen with no signal has not been tested on a device.
 
 ---
 

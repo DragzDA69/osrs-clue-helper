@@ -240,14 +240,19 @@ window.osrsChip = osrsChip;
 
 // --- confirming -----------------------------------------------------------
 
-function confirmAction({ title, message, note, confirm }) {
+/* `danger` colours the confirm button red, for an answer that throws work
+   away. The one dialog serves every call, so its label and colour are set
+   afresh each time: nothing carries over from the call before. */
+function confirmAction({ title, message, note, confirm, danger = false }) {
   const dialog = $("confirmDialog");
   const noteEl = $("confirmNote");
+  const go = $("confirmGo");
   $("confirmTitle").textContent = title;
   $("confirmMessage").textContent = message;
   noteEl.textContent = note || "";
   noteEl.hidden = !note;
-  if (confirm) $("confirmGo").textContent = confirm;
+  go.textContent = confirm || "{{btn_confirm}}";
+  go.classList.toggle("danger-btn", Boolean(danger));
 
   return new Promise((resolve) => {
     const buttons = [...dialog.querySelectorAll("button[value]")];
@@ -270,41 +275,6 @@ function confirmAction({ title, message, note, confirm }) {
   });
 }
 window.confirmAction = confirmAction;
-
-// --- sound ----------------------------------------------------------------
-
-/* Sounds are off until the switch is turned on, and the choice is remembered.
-   The key is new on purpose: the one it replaced (clue-helper.mute) stored the
-   opposite meaning, so reading it back would flip anyone's saved choice. */
-const SOUND_KEY = "clue-helper.sound";
-let soundOn = false;
-try {
-  soundOn = localStorage.getItem(SOUND_KEY) === "1";
-} catch {}
-
-const sounds = new Map();
-
-function playSound(url) {
-  if (!soundOn) return;
-  let source = sounds.get(url);
-  if (!source) {
-    source = new Audio(url);
-    source.preload = "auto";
-    sounds.set(url, source);
-  }
-  const play = source.cloneNode();
-  play.volume = 0.5;
-  const started = play.play();
-  if (started) started.catch(() => {});
-}
-window.playSound = playSound;
-
-$("sound").addEventListener("change", (event) => {
-  soundOn = event.target.checked;
-  try {
-    localStorage.setItem(SOUND_KEY, soundOn ? "1" : "0");
-  } catch {}
-});
 
 // --- copying --------------------------------------------------------------
 
@@ -405,9 +375,6 @@ function syncBrandLayout() {
 window.addEventListener("hashchange", render);
 
 (function init() {
-  // The switch starts where the remembered choice left it, not where the
-  // markup does.
-  $("sound").checked = soundOn;
   buildMenu();
   render();
   let headerWidth = null;

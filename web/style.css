@@ -13,6 +13,11 @@
   --accent: #6ea8fe;
   --accent-ink: #0d1117;
   --wild: #f0b45e;
+  --success: #3fb950;
+  --success-glow: rgba(63, 185, 80, 0.45);
+  --danger: #da3633;
+  --danger-hover: #b62324;
+  --danger-ink: #ffffff;
   --radius: 10px;
   --toast-fade: {{toast_fade_ms}}ms;
 }
@@ -30,6 +35,10 @@
     --accent: #2f6fe4;
     --accent-ink: #ffffff;
     --wild: #a96a12;
+    --success: #1f9d3a;
+    --success-glow: rgba(31, 157, 58, 0.35);
+    --danger: #cf222e;
+    --danger-hover: #a40e26;
   }
 }
 
@@ -399,6 +408,19 @@ button.secondary-btn {
 }
 .secondary-btn:hover:not(:disabled) { filter: brightness(1.08); color: var(--ink); }
 .secondary-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+/* A button whose action throws work away, such as the confirm dialog's
+   button for a fresh start. Red in both themes, white text on it. */
+.primary-btn.danger-btn, button.danger-btn {
+  background: var(--danger);
+  color: var(--danger-ink);
+  border-color: transparent;
+}
+.danger-btn:focus-visible { outline: 2px solid var(--danger); outline-offset: 2px; }
+/* Darker on hover, not brighter: white on it stays above 4.5:1. */
+.primary-btn.danger-btn:hover:not(:disabled), button.danger-btn:hover:not(:disabled) {
+  filter: none;
+  background: var(--danger-hover);
+}
 
 .status {
   margin: 18px 2px 0;
@@ -764,4 +786,360 @@ button.secondary-btn {
      what gives way when the row runs out of room. */
   .switch-label { font-size: 13px; }
   .pagebar { gap: 8px; }
+}
+
+/* --- the puzzle box ------------------------------------------------------
+   Every tile is a window onto the picture of the puzzle solved; the script
+   sizes and places that picture (PuzzleBoxModel.tileStyle). The browns are
+   the game's, taken from the artwork, so they are the same in both themes. */
+.puzzlebox { max-width: 520px; margin: 0 auto; }
+.puzzlebox .toolactions { flex-wrap: wrap; }
+
+.pb-types {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 420px;
+  margin: 14px auto 0;
+}
+.pb-type {
+  padding: 2px;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pb-type img { display: block; width: 100%; aspect-ratio: 1; }
+.pb-type[aria-pressed="true"] { border-color: var(--accent); background: var(--panel-2); }
+.pb-type-name { margin: 4px 0 8px; text-align: center; font-size: 13px; color: var(--ink-dim); }
+
+/* The frame is a border, so the width inside it is exactly five tiles. */
+.pb-board {
+  width: min(100%, 372px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 6px solid #5a3a0e;
+  border-radius: 6px;
+  background: #3b2200;
+  box-sizing: content-box;
+  max-width: calc(100% - 12px);
+  touch-action: manipulation;
+}
+.pb-verify .pb-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+.pb-cell {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pb-art {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+.pb-badge {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  min-width: 16px;
+  padding: 0 2px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+  pointer-events: none;
+}
+/* The tile's frame, drawn over the art so that it can change colour. */
+.pb-cell::after,
+.pb-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px #3b2200;
+  pointer-events: none;
+}
+.pb-cell.is-uncertain::after { box-shadow: inset 0 0 0 3px var(--wild); }
+.pb-cell.is-duplicate::after { box-shadow: inset 0 0 0 3px #ff8585; }
+.pb-cell[aria-pressed="true"]::after { box-shadow: inset 0 0 0 4px var(--accent); }
+.pb-cell:focus-visible { outline-offset: -2px; z-index: 1; }
+
+/* A press on a tile may become a drag, so the page must not take it for a
+   scroll. Only the tiles: a swipe anywhere else still scrolls. */
+.pb-verify .pb-cell {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pb-verify .pb-cell.is-dragged {
+  z-index: 2;
+  cursor: grabbing;
+  opacity: 0.92;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+/* Above the lifted tile, which would otherwise hide where it is going. */
+.pb-verify .pb-cell.is-drop::after { z-index: 3; box-shadow: inset 0 0 0 4px #ffe14d, 0 0 0 1px #000; }
+
+.pb-warnings {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 13px;
+  color: var(--wild);
+}
+
+.pb-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 46px);
+  grid-auto-rows: 46px;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 18px;
+}
+.pb-picker-grid .pb-cell { background: #3b2200; }
+
+.pb-summary { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--ink-dim); }
+.pb-count { margin: 4px 0 10px; text-align: center; font-size: 18px; font-weight: 650; }
+
+/* Tiles are placed by transform, a whole tile being 100%. */
+.pb-walk { position: relative; scroll-margin: 90px 0 20px; }
+.pb-tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20%;
+  height: 20%;
+  transition: transform 150ms ease;
+}
+.pb-tile.is-next { z-index: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Outside the tile: its picture would cover an outline drawn within it. */
+.pb-tile.is-next:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
+.pb-tile.is-next::after { box-shadow: inset 0 0 0 4px #ffe14d, 0 0 0 1px #000; }
+.pb-walk.no-anim .pb-tile { transition: none; }
+/* Solved: a green ring with a soft glow outside the frame. A shadow, so it
+   takes no room and nothing moves when it comes and goes. */
+.pb-walk { transition: box-shadow 200ms ease; }
+.pb-walk.is-solved { box-shadow: 0 0 0 3px var(--success), 0 0 14px 3px var(--success-glow); }
+.pb-walk.no-anim { transition: none; }
+.pb-arrow {
+  position: absolute;
+  inset: 18%;
+  width: 64%;
+  height: 64%;
+  fill: #ffe14d;
+  stroke: #000;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.pb-arrow[data-direction="right"] { transform: rotate(90deg); }
+.pb-arrow[data-direction="down"] { transform: rotate(180deg); }
+.pb-arrow[data-direction="left"] { transform: rotate(270deg); }
+@media (prefers-reduced-motion: reduce) {
+  .pb-tile,
+  .pb-walk { transition: none; }
+}
+
+/* Under Restart, Previous and Next, a second row a little closer to it. */
+.pb-solution .pb-editing { margin-top: 10px; }
+/* Likewise the second row under Cancel and Solve on verify. */
+.pb-verify .pb-verify-more { margin-top: 10px; }
+/* The walkthrough rarely has a status message: an empty status line takes no
+   room above Show All Moves. It still shows when there is one. */
+.pb-solution .status:empty { margin: 0; min-height: 0; }
+
+/* Show All Moves: a label, a rule across the rest of the row, and a chevron
+   at the end that turns down when the list is open. Always the last thing on
+   the walkthrough. */
+.pb-all-moves { margin-top: 16px; }
+.pb-all-moves > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 2px;
+  border-radius: 6px;
+  color: var(--ink-dim);
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pb-all-moves > summary::-webkit-details-marker { display: none; }
+.pb-all-moves > summary::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.pb-all-moves > summary::before {
+  content: "";
+  order: 1;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+.pb-all-moves[open] > summary::before { margin-bottom: 4px; transform: rotate(45deg); }
+.pb-all-moves > summary:hover { color: var(--ink); }
+.pb-all-moves > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .pb-all-moves > summary::before { transition: none; }
+}
+
+.pb-moves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pb-move {
+  width: 100%;
+  min-height: 36px;
+  padding: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pb-move[aria-current="step"] {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+
+/* Upload: the card takes a dropped screenshot as well as the button's. The
+   file input is inside the button's label, hidden but still the thing that
+   is focused and clicked, so the label shows its focus and its disabled state. */
+.pb-upload-card {
+  padding: 16px 14px;
+  background: var(--panel);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+.pb-upload-card.is-over { border-color: var(--accent); background: var(--panel-2); }
+.pb-upload-card .toolactions { margin-top: 14px; }
+.pb-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+  margin: 14px auto 0;
+  border-radius: 6px;
+}
+.pb-upload-btn { position: relative; display: inline-flex; align-items: center; }
+.pb-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+.pb-upload-btn:has(.pb-file:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pb-upload-btn:has(.pb-file:disabled) { opacity: 0.4; cursor: not-allowed; filter: none; }
+.puzzlebox.is-busy .pb-verify .pb-cell,
+.puzzlebox.is-busy .pb-type { cursor: progress; }
+
+/* Crop: the script sizes the stage to the picture's shape (layoutCrop), and
+   the square sits over it in percent. Everything outside the square is
+   dimmed by the square's own shadow, which the stage clips. */
+.pb-crop-frame { display: flex; justify-content: center; margin-top: 12px; }
+.pb-crop-stage {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pb-crop-image { display: block; width: 100%; height: 100%; pointer-events: none; }
+.pb-crop-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #ffe14d;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55);
+  cursor: move;
+}
+.pb-crop-box:focus { outline: none; }
+.pb-crop-box:focus-visible { border-color: #fff; }
+/* A finger-sized corner; only its inner square is drawn. */
+.pb-crop-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  cursor: nwse-resize;
+}
+.pb-crop-handle::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: #ffe14d;
+  box-shadow: 0 0 0 1px #000;
+}
+
+/* Verify, after a reading: what was read beside the board it was read as.
+   On a phone the picture sits small above the board, which keeps its size
+   for tapping; with room, the two stand side by side at the same size. */
+.pb-compare figure { margin: 0; }
+.pb-compare figcaption {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-dim);
+}
+.pb-compare .pb-saw { margin-bottom: 10px; }
+.pb-saw-image {
+  display: block;
+  width: 150px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 6px solid #5a3a0e;
+  border-radius: 6px;
+  background: #000;
+  box-sizing: content-box;
+}
+@media (min-width: 600px) {
+  .pb-compare.has-saw {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .pb-compare.has-saw .pb-saw { margin-bottom: 0; }
+  .pb-compare.has-saw .pb-saw-image { width: min(100%, 372px); max-width: calc(100% - 12px); }
 }

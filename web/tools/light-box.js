@@ -47,13 +47,6 @@
   const LEVER_TOP = [71.414, 82.987];
   const FEW_LIGHTS = 4;
 
-  const SOUND = {
-    light: "/audio/light_box_press.mp3",
-    leverIn: "/audio/btn_selected.wav",
-    leverOut: "/audio/btn_deselected.wav",
-    reset: "/audio/board_reset.wav",
-  };
-
   registerTool("light-box", {
     mount(page, tool) {
       const lights = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
@@ -116,7 +109,7 @@
 
       function toggle(r, c) {
         set(r, c, !lights[r][c]);
-        playSound(SOUND.light);
+        Sounds.play(Sounds.LIBRARY.lightBox.press);
         refresh();
       }
 
@@ -184,7 +177,7 @@
         }
 
         current = label;
-        playSound(SOUND.leverIn);
+        Sounds.play(Sounds.LIBRARY.shared.buttonSelected);
         refresh();
       }
 
@@ -278,7 +271,7 @@
         current = null;
         solved = false;
         readings.clear();
-        playSound(SOUND.reset);
+        Sounds.play(Sounds.LIBRARY.shared.boardReset);
         refresh();
       }
 

@@ -2,9 +2,9 @@
 """Build index.html -- a single self-contained page with no server.
 
 Takes web/index.html -- the same page server.py serves -- and inlines what it
-would otherwise fetch: style.css, app.js, every tool script, and every sprite
-and sound the page refers to, each as a data URI straight from docs/. The
-result is one file that runs offline in any browser: open it from the Files app
+would otherwise fetch: style.css, sounds.js, app.js, every tool script, and
+every sprite and sound the page refers to, each as a data URI straight from
+docs/. The result is one file that runs offline in any browser: open it from the Files app
 on iOS, or let GitHub Pages serve it.
 
 Only the assets the page actually names are carried, so an unused sprite sitting
@@ -31,11 +31,13 @@ ASSET_SUFFIXES = tuple(ui.ASSET_TYPES)
 
 TEMPLATE = HERE / "web" / "index.html"
 STYLES = HERE / "web" / "style.css"
+SOUNDS = HERE / "web" / "sounds.js"
 APP = HERE / "web" / "app.js"
 TOOLS_DIR = HERE / "web" / "tools"
 OFFLINE_DIR = HERE / "web" / "offline"
 OUT = HERE / "index.html"
 STYLESHEET_TAG = '<link rel="stylesheet" href="/style.css">'
+SOUNDS_TAG = '<script src="/sounds.js"></script>'
 SCRIPT_TAG = '<script src="/app.js"></script>'
 DOCTYPE = "<!doctype html>"
 BANNER = """<!--
@@ -44,6 +46,7 @@ BANNER = """<!--
   Built by build_standalone.py from:
       web/index.html   markup        web/tools/*.js    the tools
       web/style.css    styles        web/offline/*.js  solvers, in JS
+      web/sounds.js    sound library
       ui.py            every label, tool and timing
       docs/*           sprites and sounds
 
@@ -90,12 +93,13 @@ def _build(argv=None) -> None:
     args = ap.parse_args(argv)
 
     page = TEMPLATE.read_text(encoding="utf-8")
-    for tag in (STYLESHEET_TAG, SCRIPT_TAG, DOCTYPE):
+    for tag in (STYLESHEET_TAG, SOUNDS_TAG, SCRIPT_TAG, DOCTYPE):
         if tag not in page:
             fail("Could not rebuild the page: {} is missing {}.".format(TEMPLATE.name, tag))
 
     try:
         styles = STYLES.read_text(encoding="utf-8")
+        sounds = SOUNDS.read_text(encoding="utf-8")
         app = APP.read_text(encoding="utf-8")
         tools = tool_scripts()
         offline = offline_solvers()
@@ -105,6 +109,7 @@ def _build(argv=None) -> None:
     try:
         page = ui.render(page, TEMPLATE.name)
         styles = ui.render(styles, STYLES.name)
+        sounds = ui.render(sounds, SOUNDS.name)
         app = ui.render(app, APP.name)
         tools = [(name, ui.render(text, name)) for name, text in tools]
         offline = [(name, ui.render(text, name)) for name, text in offline]
@@ -113,7 +118,7 @@ def _build(argv=None) -> None:
 
     if "</" in styles:
         fail("Could not rebuild the page: the stylesheet contains invalid HTML closing text.")
-    for name, text in [("app.js", app)] + tools + offline:
+    for name, text in [("sounds.js", sounds), ("app.js", app)] + tools + offline:
         if "</script" in text.lower():
             fail("Could not rebuild the page: {} contains invalid script closing text.".format(name))
 
@@ -122,6 +127,7 @@ def _build(argv=None) -> None:
                + "".join("<script>" + text + "</script>" for _, text in tools))
 
     page = page.replace(STYLESHEET_TAG, "<style>" + styles + "</style>", 1)
+    page = page.replace(SOUNDS_TAG, "<script>" + sounds + "</script>", 1)
     page = page.replace(SCRIPT_TAG, scripts, 1)
     tags = ui.tool_script_tags()
     if tags:

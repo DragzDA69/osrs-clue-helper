@@ -1,0 +1,706 @@
+PROJECT: OSRS Puzzle Box Solver
+FEATURE: Screenshot Recognition + Automated Solving + Visual Walkthrough
+
+OBJECTIVE
+=========
+
+I have an existing web application that provides tools for
+Old School RuneScape (OSRS).
+
+My application already includes a working Light Box puzzle solver.
+
+I want to add a completely independent OSRS Puzzle Box solver
+that allows users to:
+
+1. Open my website on their phone.
+2. Take a screenshot of an OSRS Puzzle Box.
+3. Upload that screenshot to my website.
+4. Automatically identify the puzzle and tile arrangement.
+5. Calculate a complete solution.
+6. Display visual, step-by-step instructions showing which
+   tiles to click and in what order.
+
+The entire system must be self-hosted.
+
+DO NOT rely on:
+- RuneLite APIs
+- Third-party puzzle-solving websites
+- External puzzle-solving services
+- Cloud AI APIs
+- Paid image-recognition APIs
+
+All calculations and image processing must use code running
+within my own application.
+
+Offline support is a secondary goal.
+
+============================================================
+PHASE 0: INSPECT MY EXISTING PROJECT
+============================================================
+
+Before implementing anything:
+
+1. Examine the current project structure.
+2. Identify the frontend framework.
+3. Identify the Python backend framework.
+4. Locate the existing Light Box solver.
+5. Identify how frontend components communicate with Python.
+6. Identify existing UI components, styling, and routing.
+7. Identify the existing testing framework.
+8. Identify existing deployment and build configurations.
+
+IMPORTANT:
+
+Do not rebuild the application.
+
+Do not replace existing architecture unnecessarily.
+
+Reuse existing components and patterns wherever possible.
+
+Do not modify the existing Light Box solver unless absolutely
+necessary.
+
+If architectural decisions are unclear, explain the options
+before making significant changes.
+
+Create a short implementation plan based on the actual
+repository before writing code.
+
+============================================================
+PHASE 1: IMPLEMENT THE PUZZLE-SOLVING ENGINE
+============================================================
+
+Build a standalone Python module capable of solving
+OSRS 5x5 sliding Puzzle Boxes.
+
+PUZZLE FORMAT:
+
+- Grid dimensions: 5 rows x 5 columns
+- Total positions: 25
+- Numbered tiles: 1 through 24
+- Empty position: 0
+
+The solved state is:
+
+[
+  1,  2,  3,  4,  5,
+  6,  7,  8,  9, 10,
+ 11, 12, 13, 14, 15,
+ 16, 17, 18, 19, 20,
+ 21, 22, 23, 24,  0
+]
+
+INPUT:
+
+A flattened array of 25 integers.
+
+OUTPUT:
+
+A complete sequence of valid tile movements that transforms
+the input board into the solved state.
+
+REQUIREMENTS:
+
+1. Validate that the board contains exactly 0 through 24.
+2. Reject duplicate or missing tiles.
+3. Detect mathematically unsolvable arrangements.
+4. Handle already-solved boards.
+5. Generate only legal moves.
+6. Never move tiles diagonally.
+7. Return the full solution sequence.
+8. Support deterministic results.
+9. Include safeguards against excessive computation.
+10. Never return a partial solution as a successful result.
+
+ALGORITHM:
+
+Do not use unrestricted full-board A* as the production solver.
+
+The 5x5 sliding puzzle has an enormous state space.
+
+Instead, investigate and implement a practical solver using
+one of these approaches:
+
+OPTION A:
+A staged row-by-row and column-by-column solver.
+
+OPTION B:
+IDA* with appropriate heuristics and resource limits.
+
+OPTION C:
+A hybrid solver that reduces the board into smaller
+subproblems before solving the remaining region.
+
+Preferred approach:
+
+A deterministic staged solver that prioritizes reliable,
+reasonably fast solutions over globally optimal move counts.
+
+IMPORTANT:
+
+Handle the final two tiles of each row or column together.
+
+Naive greedy placement can produce arrangements that cannot
+be completed without disturbing previously solved tiles.
+
+Completed regions must remain locked unless the algorithm
+explicitly handles a temporary unlock.
+
+Do not claim that the solver handles arbitrary valid boards
+until automated tests demonstrate this.
+
+============================================================
+PHASE 2: GENERATE STEP-BY-STEP INSTRUCTIONS
+============================================================
+
+The solving engine must return more than tile numbers.
+
+For each movement, return:
+
+- Step number
+- Tile number
+- Starting position
+- Destination position
+- Movement direction
+- Board state before movement
+- Board state after movement
+
+Example JSON structure:
+
+{
+  "success": true,
+  "totalMoves": 148,
+  "steps": [
+    {
+      "step": 1,
+      "tile": 8,
+      "from": 9,
+      "to": 8,
+      "direction": "left",
+      "boardBefore": [],
+      "boardAfter": []
+    }
+  ]
+}
+
+The example is a schema illustration, not a real solution.
+
+Position indices are zero-based.
+
+Directions describe the direction the tile moves,
+not the direction the empty space moves.
+
+Every returned movement must be validated by replaying
+the entire solution against the starting board.
+
+The final replayed board must exactly match the solved state.
+
+============================================================
+PHASE 3: SCREENSHOT RECOGNITION
+============================================================
+
+Implement screenshot recognition using Python and OpenCV.
+
+Recommended libraries:
+
+- opencv-python
+- numpy
+- scipy
+- Pillow, if needed
+
+GOAL:
+
+Convert an uploaded OSRS screenshot into the numbered
+5x5 board representation.
+
+The screenshot may contain:
+
+- The full OSRS mobile interface
+- The puzzle box
+- Other UI elements
+- Different screen resolutions
+- Different image scaling
+- Compression artifacts
+
+The system should identify and crop the puzzle automatically.
+
+IMPLEMENTATION PIPELINE:
+
+STEP 1: IMAGE VALIDATION
+
+- Accept PNG, JPEG, and WebP where supported.
+- Validate actual image content, not just the extension.
+- Enforce configurable upload-size and pixel-count limits.
+- Reject invalid or corrupt images.
+- Normalize image orientation.
+- Never execute uploaded content.
+
+STEP 2: PUZZLE DETECTION
+
+Identify the puzzle's rectangular grid region.
+
+Investigate:
+
+- OpenCV template matching
+- Edge detection
+- Contour detection
+- Known UI reference templates
+- Grid-line detection
+
+Use the most reliable approach for actual OSRS screenshots.
+
+Do not assume the puzzle is always centered.
+
+If automatic detection fails, allow manual cropping.
+
+STEP 3: GRID EXTRACTION
+
+Once the puzzle is located:
+
+- Correct perspective or alignment if necessary.
+- Normalize the puzzle dimensions.
+- Divide the board into exactly 25 cells.
+- Exclude borders and spacing between tiles.
+- Preserve enough detail for recognition.
+
+STEP 4: IDENTIFY PUZZLE TYPE
+
+Support the OSRS Treasure Trails Puzzle Box images:
+
+- Castle
+- Tree
+- Troll
+- Zulrah
+- Cerberus
+- Gnome Child
+- Theatre of Blood
+
+Use local reference images.
+
+Do not call external image-recognition services.
+
+Keep reference images in the project.
+
+If accurate reference assets are not already available,
+create the necessary directory structure and document
+exactly which assets are needed.
+
+Do not fabricate reference images.
+
+STEP 5: IDENTIFY INDIVIDUAL TILES
+
+Each puzzle uses the same 5x5 sliding-puzzle mechanics.
+
+Identify the numbered tile corresponding to each
+screenshot position.
+
+Use image comparison against the solved reference image.
+
+Investigate:
+
+- Normalized cross-correlation
+- Structural similarity
+- Color histograms
+- Feature matching where appropriate
+
+Do not rely solely on raw pixel equality.
+
+Use scipy.optimize.linear_sum_assignment to perform
+one-to-one tile assignment.
+
+Every numbered tile must appear exactly once.
+
+STEP 6: DETECT THE EMPTY SPACE
+
+Identify the empty position explicitly.
+
+Do not simply assume the least confidently matched tile
+is the empty position.
+
+Use visual characteristics of the known empty cell.
+
+STEP 7: CONFIDENCE VALIDATION
+
+Return confidence information.
+
+If the image is ambiguous:
+
+- Do not silently guess.
+- Flag uncertain positions.
+- Show the user the recognized board.
+- Allow manual correction.
+
+The user must be able to fix recognition mistakes without
+uploading another screenshot.
+
+STEP 8: BOARD VALIDATION
+
+After recognition:
+
+- Verify all tile numbers are unique.
+- Verify the blank position.
+- Verify mathematical solvability.
+- Return a useful error if recognition failed.
+
+Do not automatically alter tile assignments merely to
+force the board to pass the solvability test.
+
+============================================================
+PHASE 4: PYTHON API
+============================================================
+
+Integrate the new solver into my existing Python backend.
+
+Use the project's existing API framework and conventions.
+
+Suggested endpoints:
+
+POST /api/puzzlebox/recognize
+
+Accept:
+- Uploaded screenshot
+
+Return:
+- Detected puzzle type
+- Recognized board
+- Confidence information
+- Recognition warnings
+
+POST /api/puzzlebox/solve
+
+Accept:
+- Board array
+- Optional puzzle type
+
+Return:
+- Success status
+- Total moves
+- Complete move sequence
+- Board states for visualization
+
+Optionally:
+
+POST /api/puzzlebox/process
+
+Accept:
+- Screenshot
+
+Return:
+- Recognition results
+- Solution, if confidence is sufficient
+
+IMPORTANT:
+
+Keep image recognition separate from solving.
+
+Users must be able to solve manually entered boards
+without uploading an image.
+
+Use existing application error-handling conventions.
+
+Add appropriate request validation and processing limits.
+
+Avoid storing user screenshots unless necessary.
+
+============================================================
+PHASE 5: MOBILE-FRIENDLY FRONTEND
+============================================================
+
+Create a new Puzzle Box tool within my existing website.
+
+Match the current application's:
+
+- Styling
+- Navigation
+- Component structure
+- Theme
+- Responsive layout
+
+Do not introduce an unrelated UI framework.
+
+USER EXPERIENCE:
+
+SCREEN 1: UPLOAD
+
+Display:
+
+- Puzzle Box Solver title
+- Screenshot upload button
+- Optional drag-and-drop support
+- Screenshot preview
+- Processing indicator
+
+Mobile users must be able to upload screenshots directly
+from their photo library.
+
+SCREEN 2: VERIFY PUZZLE
+
+After recognition:
+
+Display the detected puzzle type.
+
+Render the recognized 5x5 arrangement.
+
+Use the corresponding image fragments where available.
+
+Allow the user to:
+
+- Correct individual tiles
+- Swap incorrectly identified positions
+- Select a different puzzle type
+- Retry screenshot recognition
+- Solve the verified board
+
+Include a manual-entry fallback.
+
+SCREEN 3: VISUAL SOLUTION
+
+Display an interactive 5x5 puzzle.
+
+The visual should represent the actual puzzle image,
+not just numbered squares, whenever reference assets exist.
+
+Highlight the next tile to click.
+
+Show an arrow indicating the movement direction.
+
+Display:
+
+Move X of Y
+
+Provide:
+
+- Previous
+- Next
+- Restart
+- Show All Moves
+- Upload New Screenshot
+
+Each movement should update the displayed board.
+
+Animations should be smooth and mobile-friendly.
+
+Avoid unnecessary backend requests.
+
+The complete solution should be calculated once.
+
+The frontend should handle stepping through the solution.
+
+If the user moves the wrong tile in-game, allow them to
+return to board verification or enter the current board
+and calculate a new solution.
+
+============================================================
+PHASE 6: AUTOMATED TESTING
+============================================================
+
+Create automated tests using the project's existing
+testing framework.
+
+Use pytest if no framework exists.
+
+SOLVER TESTS:
+
+1. Already-solved puzzle.
+2. Puzzle one move away from completion.
+3. Puzzle several moves away.
+4. Invalid board length.
+5. Duplicate tiles.
+6. Missing tiles.
+7. Unsolvable permutation.
+8. Randomized valid puzzles.
+9. Difficult scrambles.
+10. Solution replay validation.
+
+Generate valid randomized test boards by starting from
+the solved state and applying legal random moves.
+
+Use deterministic random seeds.
+
+Test at least:
+
+- 100 randomized valid boards
+- Multiple scramble lengths
+- Cases with the blank in different positions
+
+For every successful solution:
+
+- Replay every move.
+- Verify each move is legal.
+- Verify the final board is solved.
+
+Measure execution time and memory usage.
+
+Do not hide failed tests.
+
+IMAGE RECOGNITION TESTS:
+
+Test against actual OSRS screenshots when available.
+
+Include:
+
+- Different screenshot resolutions
+- Different puzzle images
+- Cropped screenshots
+- Full-screen screenshots
+- Compressed images
+- Incorrect or ambiguous screenshots
+
+Do not invent recognition accuracy metrics.
+
+Report actual measured accuracy.
+
+If screenshot fixtures are unavailable, implement the
+recognition framework and tests using clearly labeled
+synthetic transformations of valid reference assets,
+then identify real screenshot testing as incomplete.
+
+API TESTS:
+
+- Valid uploads
+- Invalid files
+- Oversized files
+- Invalid boards
+- Successful solving
+- Solver timeout or resource-limit behavior
+
+FRONTEND TESTS:
+
+- Upload workflow
+- Manual board correction
+- Step navigation
+- Reset behavior
+- Mobile layout
+- Error messages
+
+============================================================
+PHASE 7: OFFLINE SUPPORT
+============================================================
+
+Offline functionality is a secondary objective.
+
+Do not delay the working online version to implement it.
+
+First, complete the Python implementation.
+
+Then evaluate converting the application into a
+Progressive Web App.
+
+Potential technologies:
+
+- Service workers
+- IndexedDB
+- OpenCV.js
+- JavaScript or WebAssembly puzzle solver
+
+The offline implementation should:
+
+- Cache required application assets.
+- Store puzzle reference images locally.
+- Process screenshots on the user's device.
+- Calculate puzzle solutions without internet access.
+- Work after the application has been installed and cached.
+
+Do not assume that caching the frontend makes a
+Python-backed application work offline.
+
+The image-recognition and solving logic must also execute
+locally for true offline functionality.
+
+Provide an assessment of the effort required before
+implementing this phase.
+
+============================================================
+PHASE 8: PERFORMANCE AND SECURITY
+============================================================
+
+Optimize for mobile users.
+
+Requirements:
+
+- Avoid unnecessarily large uploads.
+- Resize images before expensive processing when appropriate.
+- Limit image decoding memory usage.
+- Prevent unbounded puzzle searches.
+- Return clear errors for unsupported screenshots.
+- Avoid retaining screenshots unnecessarily.
+- Do not block the application indefinitely.
+- Avoid excessive frontend rendering.
+- Preserve existing application functionality.
+
+Keep the system completely self-hosted.
+
+============================================================
+IMPLEMENTATION ORDER
+============================================================
+
+Follow this order:
+
+1. Inspect existing repository.
+2. Present repository-specific implementation plan.
+3. Implement the standalone puzzle solver.
+4. Add comprehensive solver tests.
+5. Implement move-by-move solution generation.
+6. Add backend solving endpoint.
+7. Build manual board entry and visual walkthrough.
+8. Implement screenshot cropping and grid extraction.
+9. Implement reference-image tile recognition.
+10. Add confidence checking and manual corrections.
+11. Connect screenshot upload to the complete workflow.
+12. Test the application on mobile layouts.
+13. Evaluate offline/PWA support.
+
+Do not start with screenshot recognition before the
+underlying puzzle solver is proven reliable.
+
+============================================================
+DEFINITION OF DONE
+============================================================
+
+The feature is complete when:
+
+1. A user can open my website on a phone.
+2. The user can upload an OSRS Puzzle Box screenshot.
+3. The application identifies the puzzle type.
+4. The application reconstructs the tile arrangement.
+5. The user can correct recognition mistakes.
+6. The Python solver calculates a complete valid solution.
+7. The frontend visually highlights each required move.
+8. The user can navigate backward and forward.
+9. The solution ends in the correct solved state.
+10. Existing Light Box functionality remains unchanged.
+11. No third-party solving service is required.
+12. Automated tests pass.
+
+If a phase is blocked by missing screenshots, reference
+images, or other required assets, complete the independent
+parts and report the exact missing inputs.
+
+Do not claim the entire feature is complete while those
+requirements remain unverified.
+
+============================================================
+FINAL INSTRUCTIONS
+============================================================
+
+Work directly within my existing repository.
+
+Reuse my current architecture.
+
+Implement actual working code, not pseudocode.
+
+Make incremental changes.
+
+Run tests after implementing each major component.
+
+Fix test failures before moving forward.
+
+Explain important architectural decisions briefly.
+
+Do not unnecessarily rewrite existing code.
+
+Prioritize correctness and reliability over shortest
+possible puzzle solutions.
+
+Start by inspecting my project and identifying the best
+integration points for this feature.

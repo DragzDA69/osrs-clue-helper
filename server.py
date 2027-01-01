@@ -6,6 +6,7 @@ solvers/, so the page and the Python behind it can never drift apart.
 
     python server.py             ->  http://127.0.0.1:8000
     python server.py --port 9000 --no-browser
+    python server.py --lan       ->  also on this network (phones on the same Wi-Fi)
 
 While it is running:
 
@@ -13,8 +14,9 @@ While it is running:
     Ctrl+O   the same, and reopen the page in a browser
     Ctrl+C   stop
 
-Standard library only, and it binds to localhost: nothing is exposed off
-this machine.
+Standard library only. It binds to localhost, so nothing is exposed off
+this machine, unless --lan is given: then it listens on every IPv4 interface
+and prints the address a phone on the same network opens.
 """
 
 from __future__ import annotations
@@ -26,6 +28,8 @@ import socket
 import subprocess
 import sys
 import threading
+import time
+import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -43,6 +47,10 @@ import ui  # noqa: E402  (needs HERE on sys.path first)
 import solvers  # noqa: E402
 
 MAX_BODY = 256 * 1024
+# The most of a refused body that is read before the 413 goes out, and the
+# longest that reading it may take, however slowly it arrives.
+DRAIN_LIMIT = 16 * 1024 * 1024
+DRAIN_SECONDS = 10.0
 
 
 def info(message: str) -> None:
@@ -63,11 +71,34 @@ class LocalHTTPServer(ThreadingHTTPServer):
         super().server_bind()
 
 
+def lan_addresses() -> list[str]:
+    """
+    This PC's IPv4 addresses, as assigned now (looked up, never hardcoded): first the one its
+    network traffic leaves from (the Wi-Fi or Ethernet a phone shares), then any others (e.g. a
+    second adapter).
+    """
+    addresses = []
+    try:
+        # Picks the interface for an outside address; a UDP "connect" sends nothing.
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.connect(("192.0.2.1", 9))
+            addresses.append(probe.getsockname()[0])
+    except OSError:
+        pass
+    try:
+        addresses += socket.gethostbyname_ex(socket.gethostname())[2]
+    except OSError:
+        pass
+    usable = [address for address in addresses if not address.startswith(("0.", "127.", "169.254."))]
+    return list(dict.fromkeys(usable))
+
+
 def build_static() -> dict:
     routes = {
         "/": (WEB / "index.html", "text/html; charset=utf-8", True),
         "/index.html": (WEB / "index.html", "text/html; charset=utf-8", True),
         "/style.css": (WEB / "style.css", "text/css; charset=utf-8", True),
+        "/sounds.js": (WEB / "sounds.js", "text/javascript; charset=utf-8", True),
         "/app.js": (WEB / "app.js", "text/javascript; charset=utf-8", True),
     }
     routes.update({
@@ -130,12 +161,16 @@ def rebuild_standalone() -> None:
 
 
 def reload_sources() -> None:
-    importlib.reload(solvers)
-    solvers.reload()
+    """Reloads ui.py, then every module under solvers/ imported so far, then the package."""
     global _ui_stamp, STATIC
     with _ui_lock:
         _ui_stamp = None
+    # ui first: the solvers read their messages from it.
     importlib.reload(ui)
+    # The modules before the package: reloading the package starts its record
+    # of the loaded modules afresh, after which solvers.reload() had nothing to do.
+    solvers.reload()
+    importlib.reload(solvers)
     STATIC = build_static()
 
 
@@ -202,8 +237,32 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(404, b"Not found", "text/plain; charset=utf-8")
         tool = route[len(prefix):]
 
-        length = int(self.headers.get("Content-Length") or 0)
-        if length > MAX_BODY:
+        # Whole, non-negative digits only: int() alone would also take "-5",
+        # " 7 " and "1_000".
+        declared = (self.headers.get("Content-Length") or "0").strip()
+        if not (declared.isascii() and declared.isdigit()):
+            return self.send_json(400, {"ok": False, "error": "Bad request."})
+        length = int(declared)
+        if length > solvers.max_body(tool, MAX_BODY):
+            # Read and drop the body first: closing with it unread resets the
+            # connection on Windows, and the page never sees this answer. A
+            # sender that trickles is given DRAIN_SECONDS in all, not per read.
+            deadline = time.monotonic() + DRAIN_SECONDS
+            left = min(length, DRAIN_LIMIT)
+            try:
+                while left > 0:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        break
+                    self.connection.settimeout(min(5.0, remaining))
+                    # read1: one read of the socket, so a trickle cannot hold a
+                    # single call past the deadline.
+                    chunk = self.rfile.read1(min(left, 64 * 1024))
+                    if not chunk:
+                        break
+                    left -= len(chunk)
+            except OSError:
+                pass   # it stopped sending: answer anyway
             return self.send_json(413, {"ok": False, "error": "Request too large."})
 
         try:
@@ -216,8 +275,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, solvers.run(tool, req))
         except (ValueError, LookupError) as exc:
             return self.send_json(200, {"ok": False, "error": str(exc)})
-        except Exception as exc:  # noqa: BLE001 - never kill the server on one request
-            return self.send_json(200, {"ok": False, "error": "Solver error: {}".format(exc)})
+        except Exception:  # noqa: BLE001 - never kill the server on one request
+            # The details (which can name files on this PC) go to the console only.
+            traceback.print_exc()
+            return self.send_json(200, {"ok": False, "error": ui.VALUES["err_solver"]})
 
 
 def parse_args(argv=None):
@@ -225,6 +286,8 @@ def parse_args(argv=None):
     ap = argparse.ArgumentParser(description="Local web app for Clue Helper.")
     ap.add_argument("-p", "--port", type=int, default=8000)
     ap.add_argument("--no-browser", action="store_true", help="don't open a browser")
+    ap.add_argument("--lan", action="store_true",
+                    help="serve on this network too (phones on the same Wi-Fi)")
     return ap.parse_args(argv)
 
 
@@ -237,6 +300,7 @@ def run(argv=None) -> None:
             ", ".join(sorted(set(missing)))))
 
     url = "http://127.0.0.1:{}".format(args.port)
+    host = "0.0.0.0" if args.lan else "127.0.0.1"
     events: "queue.Queue[str]" = queue.Queue()
     stop_keys = threading.Event()
     hotkeys = has_console_keyboard()
@@ -252,7 +316,7 @@ def run(argv=None) -> None:
             rebuild_standalone()
 
             try:
-                httpd = LocalHTTPServer(("127.0.0.1", args.port), Handler)
+                httpd = LocalHTTPServer((host, args.port), Handler)
             except OSError as exc:
                 fail("Could not start the server on port {}. Stop any earlier server, "
                      "or use 'python server.py --port 8001'.\nDetails: {}".format(
@@ -267,6 +331,11 @@ def run(argv=None) -> None:
             threading.Thread(target=httpd.serve_forever, daemon=True).start()
 
             info("The app is ready at {}.".format(url))
+            if args.lan:
+                lan_urls = " or ".join(
+                    "http://{}:{}".format(address, args.port) for address in lan_addresses())
+                info("LAN: open {} on the phone (same Wi-Fi).".format(
+                    lan_urls or "this PC's IPv4 address on port {}".format(args.port)))
             info(
                 "Ctrl+R restarts, Ctrl+O reopens, Ctrl+C stops."
                 if hotkeys else "Press Ctrl+C to stop the server.")
